@@ -5,6 +5,7 @@ items:
   id: ViewModelBase
   parent: Benday.Presentation
   children:
+  - Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
   - Benday.Presentation.ViewModelBase.PropertyChanged
   - Benday.Presentation.ViewModelBase.RaisePropertyChanged(System.String)
   langs:
@@ -111,6 +112,35 @@ items:
     content.vb: Public Event PropertyChanged As PropertyChangedEventHandler
   implements:
   - System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+- uid: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  commentId: P:Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  id: HasPropertyChangedSubscriber
+  parent: Benday.Presentation.ViewModelBase
+  langs:
+  - csharp
+  - vb
+  name: HasPropertyChangedSubscriber
+  nameWithType: ViewModelBase.HasPropertyChangedSubscriber
+  fullName: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  type: Property
+  source:
+    remote:
+      path: Benday.Presentation/ViewModelBase.cs
+      branch: master
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: HasPropertyChangedSubscriber
+    path: ../Benday.Presentation/ViewModelBase.cs
+    startLine: 26
+  assemblies:
+  - Benday.Presentation
+  namespace: Benday.Presentation
+  syntax:
+    content: public bool HasPropertyChangedSubscriber { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property HasPropertyChangedSubscriber As Boolean
+  overload: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber*
 references:
 - uid: Benday.Presentation
   commentId: N:Benday.Presentation
@@ -439,3 +469,20 @@ references:
   name: PropertyChangedEventHandler
   nameWithType: PropertyChangedEventHandler
   fullName: System.ComponentModel.PropertyChangedEventHandler
+- uid: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber*
+  commentId: Overload:Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  href: Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_HasPropertyChangedSubscriber
+  name: HasPropertyChangedSubscriber
+  nameWithType: ViewModelBase.HasPropertyChangedSubscriber
+  fullName: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

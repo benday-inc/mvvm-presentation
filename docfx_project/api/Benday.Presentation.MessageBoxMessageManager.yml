@@ -28,7 +28,7 @@ items:
   summary: >-
     Message manager that shows a message box to the user.
 
-    This implementation uses the Shell.Current.CurrentPage.DisplayAlert() method.
+    This implementation uses the Shell.Current.CurrentPage.DisplayAlertAsync() method.
   example: []
   syntax:
     content: 'public class MessageBoxMessageManager : IMessageManager'

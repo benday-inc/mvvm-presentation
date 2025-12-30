@@ -113,7 +113,7 @@ items:
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
-  summary: Occurs when changes occur that affect whether or not the command should execute.
+  summary: Occurs when changes take place that affect whether or not the command should execute.
   example: []
   syntax:
     content: public event EventHandler? CanExecuteChanged

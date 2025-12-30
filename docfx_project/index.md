@@ -1,29 +1,32 @@
-# mvvm-presentation
+# Benday.Presentation & Benday.Presentation.Controls
 
-A collection of classes for supporting the domain model pattern in .NET Core.
+MVVM toolkit and controls for .NET MAUI that reduce boilerplate and simplify data binding.
 
 ## About
 
-Written by Benjamin Day  
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer  
-https://www.benday.com  
-info@benday.com 
+Written by Benjamin Day
+Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer
+https://www.benday.com
+https://www.slidespeaker.ai
+info@benday.com
+YouTube: https://www.youtube.com/@_benday
 
-*Got ideas for git repo sync features you'd like to see? Found a bug? 
-Let us know by submitting an [issue](https://github.com/benday-inc/mvvm-presentation/issues)*. *Want to contribute? Submit a pull request.*
+*Got ideas for features you'd like to see? Found a bug? Let us know by submitting an [issue](https://github.com/benday-inc/mvvm-presentation/issues)*. *Want to contribute? Submit a pull request.*
 
 [Source code](https://github.com/benday-inc/mvvm-presentation)
 
 ## Benday.Presentation
 
-[API Documentation for Benday.Presentation](api/Benday.Presentation.html)
+Core MVVM toolkit featuring ViewModelField, SelectableCollectionViewModel, MessagingViewModelBase, and value converters.
 
-[NuGet Package for Benday.Presentation](https://www.nuget.org/packages/Benday.Presentation/)
+[API Documentation](xref:Benday.Presentation)
+
+[NuGet Package](https://www.nuget.org/packages/Benday.Presentation/)
 
 ## Benday.Presentation.Controls
 
-[API Documentation for Benday.Presentation.Controls](api/Benday.Presentation.Controls.html)
+Ready-to-use MAUI controls including TextboxField, ComboboxField, ListboxField, and LabelField.
 
-[NuGet Package for Benday.Presentation.Controls](https://www.nuget.org/packages/Benday.Presentation.Controls/)
+[API Documentation](xref:Benday.Presentation.Controls)
 
-
+[NuGet Package](https://www.nuget.org/packages/Benday.Presentation.Controls/)

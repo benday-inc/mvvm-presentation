@@ -2,87 +2,128 @@
 items:
 - uid: Benday.Presentation
   name: Benday.Presentation
+  type: Namespace
   items:
   - uid: Benday.Presentation.ExceptionHandlingRelayCommand
     name: ExceptionHandlingRelayCommand
+    type: Class
   - uid: Benday.Presentation.FilterableListViewModel`1
     name: FilterableListViewModel<T>
+    type: Class
   - uid: Benday.Presentation.ILabeledField
     name: ILabeledField
+    type: Interface
   - uid: Benday.Presentation.IMessageManager
     name: IMessageManager
+    type: Interface
   - uid: Benday.Presentation.IProgressBarViewModel
     name: IProgressBarViewModel
+    type: Interface
   - uid: Benday.Presentation.ISelectable
     name: ISelectable
+    type: Interface
   - uid: Benday.Presentation.ISelectableItem
     name: ISelectableItem
+    type: Interface
   - uid: Benday.Presentation.IViewModelBase
     name: IViewModelBase
+    type: Interface
   - uid: Benday.Presentation.IVisibleField
     name: IVisibleField
+    type: Interface
   - uid: Benday.Presentation.MessageBoxEventArgs
     name: MessageBoxEventArgs
+    type: Class
   - uid: Benday.Presentation.MessageBoxEventHandler
     name: MessageBoxEventHandler
+    type: Delegate
   - uid: Benday.Presentation.MessageBoxMessageManager
     name: MessageBoxMessageManager
+    type: Class
   - uid: Benday.Presentation.MessageBoxRequestedEventArgs
     name: MessageBoxRequestedEventArgs
+    type: Class
   - uid: Benday.Presentation.MessagingViewModelBase
     name: MessagingViewModelBase
+    type: Class
   - uid: Benday.Presentation.MultiSelectListViewModel
     name: MultiSelectListViewModel
+    type: Class
   - uid: Benday.Presentation.NavigatableList`1
     name: NavigatableList<T>
+    type: Class
   - uid: Benday.Presentation.PresentationExtensionMethods
     name: PresentationExtensionMethods
+    type: Class
   - uid: Benday.Presentation.ProgressBarViewModel
     name: ProgressBarViewModel
+    type: Class
   - uid: Benday.Presentation.SelectableCollectionViewModel`1
     name: SelectableCollectionViewModel<T>
+    type: Class
   - uid: Benday.Presentation.SelectableItem
     name: SelectableItem
+    type: Class
   - uid: Benday.Presentation.SingleSelectListViewModel
     name: SingleSelectListViewModel
+    type: Class
   - uid: Benday.Presentation.ViewModelBase
     name: ViewModelBase
+    type: Class
   - uid: Benday.Presentation.ViewModelField`1
     name: ViewModelField<T>
+    type: Class
 - uid: Benday.Presentation.Controls
   name: Benday.Presentation.Controls
+  type: Namespace
   items:
   - uid: Benday.Presentation.Controls.ComboboxField
     name: ComboboxField
+    type: Class
   - uid: Benday.Presentation.Controls.DependencyPropertyUtility
     name: DependencyPropertyUtility
+    type: Class
   - uid: Benday.Presentation.Controls.LabelField
     name: LabelField
+    type: Class
   - uid: Benday.Presentation.Controls.ListboxField
     name: ListboxField
+    type: Class
   - uid: Benday.Presentation.Controls.PlatformClass1
     name: PlatformClass1
+    type: Class
   - uid: Benday.Presentation.Controls.Resource
     name: Resource
+    type: Class
   - uid: Benday.Presentation.Controls.TextboxField
     name: TextboxField
+    type: Class
 - uid: Benday.Presentation.ValueConverters
   name: Benday.Presentation.ValueConverters
+  type: Namespace
   items:
   - uid: Benday.Presentation.ValueConverters.BendayValueConverterBase
     name: BendayValueConverterBase
+    type: Class
   - uid: Benday.Presentation.ValueConverters.NotVisibilityValueConverter
     name: NotVisibilityValueConverter
+    type: Class
   - uid: Benday.Presentation.ValueConverters.ShortDateValueConverter
     name: ShortDateValueConverter
+    type: Class
   - uid: Benday.Presentation.ValueConverters.SmartValueConverter
     name: SmartValueConverter
+    type: Class
   - uid: Benday.Presentation.ValueConverters.StringFormatValueConverter
     name: StringFormatValueConverter
+    type: Class
   - uid: Benday.Presentation.ValueConverters.StringOrInt32ValueConverter
     name: StringOrInt32ValueConverter
+    type: Class
   - uid: Benday.Presentation.ValueConverters.ToUpperCaseValueConverter
     name: ToUpperCaseValueConverter
+    type: Class
   - uid: Benday.Presentation.ValueConverters.VisibilityValueConverter
     name: VisibilityValueConverter
+    type: Class
 memberLayout: SamePage

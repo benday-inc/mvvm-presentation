@@ -17,9 +17,13 @@ items:
   fullName: Benday.Presentation.Controls.ListboxField
   type: Class
   source:
+    remote:
+      path: Benday.Presentation.Controls/obj/Release/net10.0-android/Microsoft.Maui.Controls.SourceGen/Microsoft.Maui.Controls.SourceGen.XamlGenerator/ListboxField.xaml.sg.cs
+      branch: master
+      repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ListboxField
-    path: Microsoft.Maui.Controls.SourceGen/Microsoft.Maui.Controls.SourceGen.CodeBehindGenerator/ListboxField.xaml.sg.cs
-    startLine: 13
+    path: ../Benday.Presentation.Controls/obj/Release/net10.0-android/Microsoft.Maui.Controls.SourceGen/Microsoft.Maui.Controls.SourceGen.XamlGenerator/ListboxField.xaml.sg.cs
+    startLine: 12
   assemblies:
   - Benday.Presentation.Controls
   namespace: Benday.Presentation.Controls
@@ -41,6 +45,7 @@ items:
   - System.Object
   - Microsoft.Maui.Controls.BindableObject
   - Microsoft.Maui.Controls.Element
+  - Microsoft.Maui.Controls.StyleableElement
   - Microsoft.Maui.Controls.NavigableElement
   - Microsoft.Maui.Controls.VisualElement
   - Microsoft.Maui.Controls.View
@@ -73,39 +78,42 @@ items:
   - Benday.Presentation.ILabeledField
   inheritedMembers:
   - Microsoft.Maui.Controls.ContentView.ContentProperty
+  - Microsoft.Maui.Controls.ContentView.SafeAreaEdgesProperty
   - Microsoft.Maui.Controls.ContentView.OnBindingContextChanged
   - Microsoft.Maui.Controls.ContentView.Content
+  - Microsoft.Maui.Controls.ContentView.SafeAreaEdges
   - Microsoft.Maui.Controls.TemplatedView.ControlTemplateProperty
-  - Microsoft.Maui.Controls.TemplatedView.LayoutChildren(System.Double,System.Double,System.Double,System.Double)
-  - Microsoft.Maui.Controls.TemplatedView.OnMeasure(System.Double,System.Double)
+  - Microsoft.Maui.Controls.TemplatedView.IsClippedToBoundsProperty
+  - Microsoft.Maui.Controls.TemplatedView.CascadeInputTransparentProperty
+  - Microsoft.Maui.Controls.TemplatedView.PaddingProperty
+  - Microsoft.Maui.Controls.TemplatedView.ComputeConstraintForView(Microsoft.Maui.Controls.View)
   - Microsoft.Maui.Controls.TemplatedView.OnApplyTemplate
   - Microsoft.Maui.Controls.TemplatedView.OnChildRemoved(Microsoft.Maui.Controls.Element,System.Int32)
   - Microsoft.Maui.Controls.TemplatedView.GetTemplateChild(System.String)
   - Microsoft.Maui.Controls.TemplatedView.ResolveControlTemplate
   - Microsoft.Maui.Controls.TemplatedView.MeasureOverride(System.Double,System.Double)
+  - Microsoft.Maui.Controls.TemplatedView.OnSizeAllocated(System.Double,System.Double)
   - Microsoft.Maui.Controls.TemplatedView.ArrangeOverride(Microsoft.Maui.Graphics.Rect)
+  - Microsoft.Maui.Controls.TemplatedView.LowerChild(Microsoft.Maui.Controls.View)
+  - Microsoft.Maui.Controls.TemplatedView.RaiseChild(Microsoft.Maui.Controls.View)
+  - Microsoft.Maui.Controls.TemplatedView.InvalidateLayout
+  - Microsoft.Maui.Controls.TemplatedView.OnChildMeasureInvalidated
+  - Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
+  - Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
+  - Microsoft.Maui.Controls.TemplatedView.UpdateChildrenLayout
+  - Microsoft.Maui.Controls.TemplatedView.LayoutChildren(System.Double,System.Double,System.Double,System.Double)
+  - Microsoft.Maui.Controls.TemplatedView.OnMeasure(System.Double,System.Double)
+  - Microsoft.Maui.Controls.TemplatedView.IsClippedToBounds
   - Microsoft.Maui.Controls.TemplatedView.ControlTemplate
-  - Microsoft.Maui.Controls.Compatibility.Layout.IsClippedToBoundsProperty
-  - Microsoft.Maui.Controls.Compatibility.Layout.CascadeInputTransparentProperty
-  - Microsoft.Maui.Controls.Compatibility.Layout.PaddingProperty
+  - Microsoft.Maui.Controls.TemplatedView.CascadeInputTransparent
+  - Microsoft.Maui.Controls.TemplatedView.Padding
   - Microsoft.Maui.Controls.Compatibility.Layout.ForceLayout
   - Microsoft.Maui.Controls.Compatibility.Layout.Measure(System.Double,System.Double,Microsoft.Maui.Controls.MeasureFlags)
   - Microsoft.Maui.Controls.Compatibility.Layout.LayoutChildIntoBoundingRegion(Microsoft.Maui.Controls.VisualElement,Microsoft.Maui.Graphics.Rect)
-  - Microsoft.Maui.Controls.Compatibility.Layout.LowerChild(Microsoft.Maui.Controls.View)
-  - Microsoft.Maui.Controls.Compatibility.Layout.RaiseChild(Microsoft.Maui.Controls.View)
-  - Microsoft.Maui.Controls.Compatibility.Layout.InvalidateLayout
   - Microsoft.Maui.Controls.Compatibility.Layout.OnChildMeasureInvalidated(System.Object,System.EventArgs)
-  - Microsoft.Maui.Controls.Compatibility.Layout.OnChildMeasureInvalidated
-  - Microsoft.Maui.Controls.Compatibility.Layout.OnSizeAllocated(System.Double,System.Double)
-  - Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
-  - Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
-  - Microsoft.Maui.Controls.Compatibility.Layout.UpdateChildrenLayout
-  - Microsoft.Maui.Controls.Compatibility.Layout.InvalidateMeasureOverride
+  - Microsoft.Maui.Controls.Compatibility.Layout.OnChildAdded(Microsoft.Maui.Controls.Element)
   - Microsoft.Maui.Controls.Compatibility.Layout.CrossPlatformMeasure(System.Double,System.Double)
   - Microsoft.Maui.Controls.Compatibility.Layout.CrossPlatformArrange(Microsoft.Maui.Graphics.Rect)
-  - Microsoft.Maui.Controls.Compatibility.Layout.IsClippedToBounds
-  - Microsoft.Maui.Controls.Compatibility.Layout.Padding
-  - Microsoft.Maui.Controls.Compatibility.Layout.CascadeInputTransparent
   - Microsoft.Maui.Controls.Compatibility.Layout.LayoutChanged
   - Microsoft.Maui.Controls.View.VerticalOptionsProperty
   - Microsoft.Maui.Controls.View.HorizontalOptionsProperty
@@ -156,18 +164,18 @@ items:
   - Microsoft.Maui.Controls.VisualElement.WindowProperty
   - Microsoft.Maui.Controls.VisualElement.ShadowProperty
   - Microsoft.Maui.Controls.VisualElement.ZIndexProperty
-  - Microsoft.Maui.Controls.VisualElement.ControlsVisualElementMapper
   - Microsoft.Maui.Controls.VisualElement.BatchBegin
   - Microsoft.Maui.Controls.VisualElement.BatchCommit
   - Microsoft.Maui.Controls.VisualElement.Focus
+  - Microsoft.Maui.Controls.VisualElement.Measure(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.Unfocus
   - Microsoft.Maui.Controls.VisualElement.InvalidateMeasure
-  - Microsoft.Maui.Controls.VisualElement.OnChildAdded(Microsoft.Maui.Controls.Element)
   - Microsoft.Maui.Controls.VisualElement.OnChildrenReordered
   - Microsoft.Maui.Controls.VisualElement.SizeAllocated(System.Double,System.Double)
   - Microsoft.Maui.Controls.VisualElement.RefreshIsEnabledProperty
   - Microsoft.Maui.Controls.VisualElement.Arrange(Microsoft.Maui.Graphics.Rect)
   - Microsoft.Maui.Controls.VisualElement.Layout(Microsoft.Maui.Graphics.Rect)
+  - Microsoft.Maui.Controls.VisualElement.InvalidateMeasureOverride
   - Microsoft.Maui.Controls.VisualElement.MapBackgroundColor(Microsoft.Maui.IViewHandler,Microsoft.Maui.IView)
   - Microsoft.Maui.Controls.VisualElement.MapBackgroundImageSource(Microsoft.Maui.IViewHandler,Microsoft.Maui.IView)
   - Microsoft.Maui.Controls.VisualElement.Visual
@@ -221,12 +229,11 @@ items:
   - Microsoft.Maui.Controls.VisualElement.Unloaded
   - Microsoft.Maui.Controls.NavigableElement.OnParentSet
   - Microsoft.Maui.Controls.NavigableElement.Navigation
-  - Microsoft.Maui.Controls.NavigableElement.Style
-  - Microsoft.Maui.Controls.NavigableElement.StyleClass
-  - Microsoft.Maui.Controls.NavigableElement.class
+  - Microsoft.Maui.Controls.StyleableElement.Style
+  - Microsoft.Maui.Controls.StyleableElement.StyleClass
+  - Microsoft.Maui.Controls.StyleableElement.class
   - Microsoft.Maui.Controls.Element.AutomationIdProperty
   - Microsoft.Maui.Controls.Element.ClassIdProperty
-  - Microsoft.Maui.Controls.Element.ControlsElementMapper
   - Microsoft.Maui.Controls.Element.MapAutomationPropertiesIsInAccessibleTree(Microsoft.Maui.IElementHandler,Microsoft.Maui.Controls.Element)
   - Microsoft.Maui.Controls.Element.MapAutomationPropertiesExcludedWithChildren(Microsoft.Maui.IElementHandler,Microsoft.Maui.Controls.Element)
   - Microsoft.Maui.Controls.Element.InsertLogicalChild(System.Int32,Microsoft.Maui.Controls.Element)
@@ -467,6 +474,14 @@ references:
   name: Element
   nameWithType: Element
   fullName: Microsoft.Maui.Controls.Element
+- uid: Microsoft.Maui.Controls.StyleableElement
+  commentId: T:Microsoft.Maui.Controls.StyleableElement
+  parent: Microsoft.Maui.Controls
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.styleableelement
+  name: StyleableElement
+  nameWithType: StyleableElement
+  fullName: Microsoft.Maui.Controls.StyleableElement
 - uid: Microsoft.Maui.Controls.NavigableElement
   commentId: T:Microsoft.Maui.Controls.NavigableElement
   parent: Microsoft.Maui.Controls
@@ -706,6 +721,14 @@ references:
   name: ContentProperty
   nameWithType: ContentView.ContentProperty
   fullName: Microsoft.Maui.Controls.ContentView.ContentProperty
+- uid: Microsoft.Maui.Controls.ContentView.SafeAreaEdgesProperty
+  commentId: F:Microsoft.Maui.Controls.ContentView.SafeAreaEdgesProperty
+  parent: Microsoft.Maui.Controls.ContentView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.contentview.safeareaedgesproperty
+  name: SafeAreaEdgesProperty
+  nameWithType: ContentView.SafeAreaEdgesProperty
+  fullName: Microsoft.Maui.Controls.ContentView.SafeAreaEdgesProperty
 - uid: Microsoft.Maui.Controls.ContentView.OnBindingContextChanged
   commentId: M:Microsoft.Maui.Controls.ContentView.OnBindingContextChanged
   parent: Microsoft.Maui.Controls.ContentView
@@ -736,6 +759,14 @@ references:
   name: Content
   nameWithType: ContentView.Content
   fullName: Microsoft.Maui.Controls.ContentView.Content
+- uid: Microsoft.Maui.Controls.ContentView.SafeAreaEdges
+  commentId: P:Microsoft.Maui.Controls.ContentView.SafeAreaEdges
+  parent: Microsoft.Maui.Controls.ContentView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.contentview.safeareaedges
+  name: SafeAreaEdges
+  nameWithType: ContentView.SafeAreaEdges
+  fullName: Microsoft.Maui.Controls.ContentView.SafeAreaEdges
 - uid: Microsoft.Maui.Controls.TemplatedView.ControlTemplateProperty
   commentId: F:Microsoft.Maui.Controls.TemplatedView.ControlTemplateProperty
   parent: Microsoft.Maui.Controls.TemplatedView
@@ -744,119 +775,59 @@ references:
   name: ControlTemplateProperty
   nameWithType: TemplatedView.ControlTemplateProperty
   fullName: Microsoft.Maui.Controls.TemplatedView.ControlTemplateProperty
-- uid: Microsoft.Maui.Controls.TemplatedView.LayoutChildren(System.Double,System.Double,System.Double,System.Double)
-  commentId: M:Microsoft.Maui.Controls.TemplatedView.LayoutChildren(System.Double,System.Double,System.Double,System.Double)
+- uid: Microsoft.Maui.Controls.TemplatedView.IsClippedToBoundsProperty
+  commentId: F:Microsoft.Maui.Controls.TemplatedView.IsClippedToBoundsProperty
   parent: Microsoft.Maui.Controls.TemplatedView
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.layoutchildren
-  name: LayoutChildren(double, double, double, double)
-  nameWithType: TemplatedView.LayoutChildren(double, double, double, double)
-  fullName: Microsoft.Maui.Controls.TemplatedView.LayoutChildren(double, double, double, double)
-  nameWithType.vb: TemplatedView.LayoutChildren(Double, Double, Double, Double)
-  fullName.vb: Microsoft.Maui.Controls.TemplatedView.LayoutChildren(Double, Double, Double, Double)
-  name.vb: LayoutChildren(Double, Double, Double, Double)
-  spec.csharp:
-  - uid: Microsoft.Maui.Controls.TemplatedView.LayoutChildren(System.Double,System.Double,System.Double,System.Double)
-    name: LayoutChildren
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.layoutchildren
-  - name: (
-  - uid: System.Double
-    name: double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: )
-  spec.vb:
-  - uid: Microsoft.Maui.Controls.TemplatedView.LayoutChildren(System.Double,System.Double,System.Double,System.Double)
-    name: LayoutChildren
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.layoutchildren
-  - name: (
-  - uid: System.Double
-    name: Double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: Double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: Double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: Double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: )
-- uid: Microsoft.Maui.Controls.TemplatedView.OnMeasure(System.Double,System.Double)
-  commentId: M:Microsoft.Maui.Controls.TemplatedView.OnMeasure(System.Double,System.Double)
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.isclippedtoboundsproperty
+  name: IsClippedToBoundsProperty
+  nameWithType: TemplatedView.IsClippedToBoundsProperty
+  fullName: Microsoft.Maui.Controls.TemplatedView.IsClippedToBoundsProperty
+- uid: Microsoft.Maui.Controls.TemplatedView.CascadeInputTransparentProperty
+  commentId: F:Microsoft.Maui.Controls.TemplatedView.CascadeInputTransparentProperty
   parent: Microsoft.Maui.Controls.TemplatedView
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onmeasure
-  name: OnMeasure(double, double)
-  nameWithType: TemplatedView.OnMeasure(double, double)
-  fullName: Microsoft.Maui.Controls.TemplatedView.OnMeasure(double, double)
-  nameWithType.vb: TemplatedView.OnMeasure(Double, Double)
-  fullName.vb: Microsoft.Maui.Controls.TemplatedView.OnMeasure(Double, Double)
-  name.vb: OnMeasure(Double, Double)
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.cascadeinputtransparentproperty
+  name: CascadeInputTransparentProperty
+  nameWithType: TemplatedView.CascadeInputTransparentProperty
+  fullName: Microsoft.Maui.Controls.TemplatedView.CascadeInputTransparentProperty
+- uid: Microsoft.Maui.Controls.TemplatedView.PaddingProperty
+  commentId: F:Microsoft.Maui.Controls.TemplatedView.PaddingProperty
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.paddingproperty
+  name: PaddingProperty
+  nameWithType: TemplatedView.PaddingProperty
+  fullName: Microsoft.Maui.Controls.TemplatedView.PaddingProperty
+- uid: Microsoft.Maui.Controls.TemplatedView.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  commentId: M:Microsoft.Maui.Controls.TemplatedView.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.computeconstraintforview
+  name: ComputeConstraintForView(View)
+  nameWithType: TemplatedView.ComputeConstraintForView(View)
+  fullName: Microsoft.Maui.Controls.TemplatedView.ComputeConstraintForView(Microsoft.Maui.Controls.View)
   spec.csharp:
-  - uid: Microsoft.Maui.Controls.TemplatedView.OnMeasure(System.Double,System.Double)
-    name: OnMeasure
+  - uid: Microsoft.Maui.Controls.TemplatedView.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
     isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onmeasure
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.computeconstraintforview
   - name: (
-  - uid: System.Double
-    name: double
+  - uid: Microsoft.Maui.Controls.View
+    name: View
     isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
   - name: )
   spec.vb:
-  - uid: Microsoft.Maui.Controls.TemplatedView.OnMeasure(System.Double,System.Double)
-    name: OnMeasure
+  - uid: Microsoft.Maui.Controls.TemplatedView.ComputeConstraintForView(Microsoft.Maui.Controls.View)
+    name: ComputeConstraintForView
     isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onmeasure
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.computeconstraintforview
   - name: (
-  - uid: System.Double
-    name: Double
+  - uid: Microsoft.Maui.Controls.View
+    name: View
     isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: Double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
   - name: )
 - uid: Microsoft.Maui.Controls.TemplatedView.OnApplyTemplate
   commentId: M:Microsoft.Maui.Controls.TemplatedView.OnApplyTemplate
@@ -1025,6 +996,51 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
   - name: )
+- uid: Microsoft.Maui.Controls.TemplatedView.OnSizeAllocated(System.Double,System.Double)
+  commentId: M:Microsoft.Maui.Controls.TemplatedView.OnSizeAllocated(System.Double,System.Double)
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onsizeallocated
+  name: OnSizeAllocated(double, double)
+  nameWithType: TemplatedView.OnSizeAllocated(double, double)
+  fullName: Microsoft.Maui.Controls.TemplatedView.OnSizeAllocated(double, double)
+  nameWithType.vb: TemplatedView.OnSizeAllocated(Double, Double)
+  fullName.vb: Microsoft.Maui.Controls.TemplatedView.OnSizeAllocated(Double, Double)
+  name.vb: OnSizeAllocated(Double, Double)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.TemplatedView.OnSizeAllocated(System.Double,System.Double)
+    name: OnSizeAllocated
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onsizeallocated
+  - name: (
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.TemplatedView.OnSizeAllocated(System.Double,System.Double)
+    name: OnSizeAllocated
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onsizeallocated
+  - name: (
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
 - uid: Microsoft.Maui.Controls.TemplatedView.ArrangeOverride(Microsoft.Maui.Graphics.Rect)
   commentId: M:Microsoft.Maui.Controls.TemplatedView.ArrangeOverride(Microsoft.Maui.Graphics.Rect)
   parent: Microsoft.Maui.Controls.TemplatedView
@@ -1055,6 +1071,314 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.rect
   - name: )
+- uid: Microsoft.Maui.Controls.TemplatedView.LowerChild(Microsoft.Maui.Controls.View)
+  commentId: M:Microsoft.Maui.Controls.TemplatedView.LowerChild(Microsoft.Maui.Controls.View)
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.lowerchild
+  name: LowerChild(View)
+  nameWithType: TemplatedView.LowerChild(View)
+  fullName: Microsoft.Maui.Controls.TemplatedView.LowerChild(Microsoft.Maui.Controls.View)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.TemplatedView.LowerChild(Microsoft.Maui.Controls.View)
+    name: LowerChild
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.lowerchild
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.TemplatedView.LowerChild(Microsoft.Maui.Controls.View)
+    name: LowerChild
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.lowerchild
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+- uid: Microsoft.Maui.Controls.TemplatedView.RaiseChild(Microsoft.Maui.Controls.View)
+  commentId: M:Microsoft.Maui.Controls.TemplatedView.RaiseChild(Microsoft.Maui.Controls.View)
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.raisechild
+  name: RaiseChild(View)
+  nameWithType: TemplatedView.RaiseChild(View)
+  fullName: Microsoft.Maui.Controls.TemplatedView.RaiseChild(Microsoft.Maui.Controls.View)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.TemplatedView.RaiseChild(Microsoft.Maui.Controls.View)
+    name: RaiseChild
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.raisechild
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.TemplatedView.RaiseChild(Microsoft.Maui.Controls.View)
+    name: RaiseChild
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.raisechild
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+- uid: Microsoft.Maui.Controls.TemplatedView.InvalidateLayout
+  commentId: M:Microsoft.Maui.Controls.TemplatedView.InvalidateLayout
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.invalidatelayout
+  name: InvalidateLayout()
+  nameWithType: TemplatedView.InvalidateLayout()
+  fullName: Microsoft.Maui.Controls.TemplatedView.InvalidateLayout()
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.TemplatedView.InvalidateLayout
+    name: InvalidateLayout
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.invalidatelayout
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.TemplatedView.InvalidateLayout
+    name: InvalidateLayout
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.invalidatelayout
+  - name: (
+  - name: )
+- uid: Microsoft.Maui.Controls.TemplatedView.OnChildMeasureInvalidated
+  commentId: M:Microsoft.Maui.Controls.TemplatedView.OnChildMeasureInvalidated
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onchildmeasureinvalidated
+  name: OnChildMeasureInvalidated()
+  nameWithType: TemplatedView.OnChildMeasureInvalidated()
+  fullName: Microsoft.Maui.Controls.TemplatedView.OnChildMeasureInvalidated()
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.TemplatedView.OnChildMeasureInvalidated
+    name: OnChildMeasureInvalidated
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onchildmeasureinvalidated
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.TemplatedView.OnChildMeasureInvalidated
+    name: OnChildMeasureInvalidated
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onchildmeasureinvalidated
+  - name: (
+  - name: )
+- uid: Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
+  commentId: M:Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.shouldinvalidateonchildadded
+  name: ShouldInvalidateOnChildAdded(View)
+  nameWithType: TemplatedView.ShouldInvalidateOnChildAdded(View)
+  fullName: Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
+    name: ShouldInvalidateOnChildAdded
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.shouldinvalidateonchildadded
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
+    name: ShouldInvalidateOnChildAdded
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.shouldinvalidateonchildadded
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+- uid: Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
+  commentId: M:Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.shouldinvalidateonchildremoved
+  name: ShouldInvalidateOnChildRemoved(View)
+  nameWithType: TemplatedView.ShouldInvalidateOnChildRemoved(View)
+  fullName: Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
+    name: ShouldInvalidateOnChildRemoved
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.shouldinvalidateonchildremoved
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.TemplatedView.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
+    name: ShouldInvalidateOnChildRemoved
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.shouldinvalidateonchildremoved
+  - name: (
+  - uid: Microsoft.Maui.Controls.View
+    name: View
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
+  - name: )
+- uid: Microsoft.Maui.Controls.TemplatedView.UpdateChildrenLayout
+  commentId: M:Microsoft.Maui.Controls.TemplatedView.UpdateChildrenLayout
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.updatechildrenlayout
+  name: UpdateChildrenLayout()
+  nameWithType: TemplatedView.UpdateChildrenLayout()
+  fullName: Microsoft.Maui.Controls.TemplatedView.UpdateChildrenLayout()
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.TemplatedView.UpdateChildrenLayout
+    name: UpdateChildrenLayout
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.updatechildrenlayout
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.TemplatedView.UpdateChildrenLayout
+    name: UpdateChildrenLayout
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.updatechildrenlayout
+  - name: (
+  - name: )
+- uid: Microsoft.Maui.Controls.TemplatedView.LayoutChildren(System.Double,System.Double,System.Double,System.Double)
+  commentId: M:Microsoft.Maui.Controls.TemplatedView.LayoutChildren(System.Double,System.Double,System.Double,System.Double)
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.layoutchildren
+  name: LayoutChildren(double, double, double, double)
+  nameWithType: TemplatedView.LayoutChildren(double, double, double, double)
+  fullName: Microsoft.Maui.Controls.TemplatedView.LayoutChildren(double, double, double, double)
+  nameWithType.vb: TemplatedView.LayoutChildren(Double, Double, Double, Double)
+  fullName.vb: Microsoft.Maui.Controls.TemplatedView.LayoutChildren(Double, Double, Double, Double)
+  name.vb: LayoutChildren(Double, Double, Double, Double)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.TemplatedView.LayoutChildren(System.Double,System.Double,System.Double,System.Double)
+    name: LayoutChildren
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.layoutchildren
+  - name: (
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.TemplatedView.LayoutChildren(System.Double,System.Double,System.Double,System.Double)
+    name: LayoutChildren
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.layoutchildren
+  - name: (
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: Microsoft.Maui.Controls.TemplatedView.OnMeasure(System.Double,System.Double)
+  commentId: M:Microsoft.Maui.Controls.TemplatedView.OnMeasure(System.Double,System.Double)
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onmeasure
+  name: OnMeasure(double, double)
+  nameWithType: TemplatedView.OnMeasure(double, double)
+  fullName: Microsoft.Maui.Controls.TemplatedView.OnMeasure(double, double)
+  nameWithType.vb: TemplatedView.OnMeasure(Double, Double)
+  fullName.vb: Microsoft.Maui.Controls.TemplatedView.OnMeasure(Double, Double)
+  name.vb: OnMeasure(Double, Double)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.TemplatedView.OnMeasure(System.Double,System.Double)
+    name: OnMeasure
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onmeasure
+  - name: (
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.TemplatedView.OnMeasure(System.Double,System.Double)
+    name: OnMeasure
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.onmeasure
+  - name: (
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: Microsoft.Maui.Controls.TemplatedView.IsClippedToBounds
+  commentId: P:Microsoft.Maui.Controls.TemplatedView.IsClippedToBounds
+  parent: Microsoft.Maui.Controls.TemplatedView
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.isclippedtobounds
+  name: IsClippedToBounds
+  nameWithType: TemplatedView.IsClippedToBounds
+  fullName: Microsoft.Maui.Controls.TemplatedView.IsClippedToBounds
 - uid: Microsoft.Maui.Controls.TemplatedView.ControlTemplate
   commentId: P:Microsoft.Maui.Controls.TemplatedView.ControlTemplate
   parent: Microsoft.Maui.Controls.TemplatedView
@@ -1063,30 +1387,22 @@ references:
   name: ControlTemplate
   nameWithType: TemplatedView.ControlTemplate
   fullName: Microsoft.Maui.Controls.TemplatedView.ControlTemplate
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.IsClippedToBoundsProperty
-  commentId: F:Microsoft.Maui.Controls.Compatibility.Layout.IsClippedToBoundsProperty
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
+- uid: Microsoft.Maui.Controls.TemplatedView.CascadeInputTransparent
+  commentId: P:Microsoft.Maui.Controls.TemplatedView.CascadeInputTransparent
+  parent: Microsoft.Maui.Controls.TemplatedView
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.isclippedtoboundsproperty
-  name: IsClippedToBoundsProperty
-  nameWithType: Layout.IsClippedToBoundsProperty
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.IsClippedToBoundsProperty
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.CascadeInputTransparentProperty
-  commentId: F:Microsoft.Maui.Controls.Compatibility.Layout.CascadeInputTransparentProperty
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.cascadeinputtransparent
+  name: CascadeInputTransparent
+  nameWithType: TemplatedView.CascadeInputTransparent
+  fullName: Microsoft.Maui.Controls.TemplatedView.CascadeInputTransparent
+- uid: Microsoft.Maui.Controls.TemplatedView.Padding
+  commentId: P:Microsoft.Maui.Controls.TemplatedView.Padding
+  parent: Microsoft.Maui.Controls.TemplatedView
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.cascadeinputtransparentproperty
-  name: CascadeInputTransparentProperty
-  nameWithType: Layout.CascadeInputTransparentProperty
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.CascadeInputTransparentProperty
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.PaddingProperty
-  commentId: F:Microsoft.Maui.Controls.Compatibility.Layout.PaddingProperty
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.paddingproperty
-  name: PaddingProperty
-  nameWithType: Layout.PaddingProperty
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.PaddingProperty
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.templatedview.padding
+  name: Padding
+  nameWithType: TemplatedView.Padding
+  fullName: Microsoft.Maui.Controls.TemplatedView.Padding
 - uid: Microsoft.Maui.Controls.Compatibility.Layout.ForceLayout
   commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.ForceLayout
   parent: Microsoft.Maui.Controls.Compatibility.Layout
@@ -1208,88 +1524,6 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.rect
   - name: )
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.LowerChild(Microsoft.Maui.Controls.View)
-  commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.LowerChild(Microsoft.Maui.Controls.View)
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.lowerchild
-  name: LowerChild(View)
-  nameWithType: Layout.LowerChild(View)
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.LowerChild(Microsoft.Maui.Controls.View)
-  spec.csharp:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.LowerChild(Microsoft.Maui.Controls.View)
-    name: LowerChild
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.lowerchild
-  - name: (
-  - uid: Microsoft.Maui.Controls.View
-    name: View
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
-  - name: )
-  spec.vb:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.LowerChild(Microsoft.Maui.Controls.View)
-    name: LowerChild
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.lowerchild
-  - name: (
-  - uid: Microsoft.Maui.Controls.View
-    name: View
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
-  - name: )
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.RaiseChild(Microsoft.Maui.Controls.View)
-  commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.RaiseChild(Microsoft.Maui.Controls.View)
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.raisechild
-  name: RaiseChild(View)
-  nameWithType: Layout.RaiseChild(View)
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.RaiseChild(Microsoft.Maui.Controls.View)
-  spec.csharp:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.RaiseChild(Microsoft.Maui.Controls.View)
-    name: RaiseChild
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.raisechild
-  - name: (
-  - uid: Microsoft.Maui.Controls.View
-    name: View
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
-  - name: )
-  spec.vb:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.RaiseChild(Microsoft.Maui.Controls.View)
-    name: RaiseChild
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.raisechild
-  - name: (
-  - uid: Microsoft.Maui.Controls.View
-    name: View
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
-  - name: )
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.InvalidateLayout
-  commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.InvalidateLayout
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.invalidatelayout
-  name: InvalidateLayout()
-  nameWithType: Layout.InvalidateLayout()
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.InvalidateLayout()
-  spec.csharp:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.InvalidateLayout
-    name: InvalidateLayout
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.invalidatelayout
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.InvalidateLayout
-    name: InvalidateLayout
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.invalidatelayout
-  - name: (
-  - name: )
 - uid: Microsoft.Maui.Controls.Compatibility.Layout.OnChildMeasureInvalidated(System.Object,System.EventArgs)
   commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.OnChildMeasureInvalidated(System.Object,System.EventArgs)
   parent: Microsoft.Maui.Controls.Compatibility.Layout
@@ -1335,176 +1569,35 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.eventargs
   - name: )
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.OnChildMeasureInvalidated
-  commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.OnChildMeasureInvalidated
+- uid: Microsoft.Maui.Controls.Compatibility.Layout.OnChildAdded(Microsoft.Maui.Controls.Element)
+  commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.OnChildAdded(Microsoft.Maui.Controls.Element)
   parent: Microsoft.Maui.Controls.Compatibility.Layout
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.onchildmeasureinvalidated#microsoft-maui-controls-compatibility-layout-onchildmeasureinvalidated
-  name: OnChildMeasureInvalidated()
-  nameWithType: Layout.OnChildMeasureInvalidated()
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.OnChildMeasureInvalidated()
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.onchildadded
+  name: OnChildAdded(Element)
+  nameWithType: Layout.OnChildAdded(Element)
+  fullName: Microsoft.Maui.Controls.Compatibility.Layout.OnChildAdded(Microsoft.Maui.Controls.Element)
   spec.csharp:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.OnChildMeasureInvalidated
-    name: OnChildMeasureInvalidated
+  - uid: Microsoft.Maui.Controls.Compatibility.Layout.OnChildAdded(Microsoft.Maui.Controls.Element)
+    name: OnChildAdded
     isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.onchildmeasureinvalidated#microsoft-maui-controls-compatibility-layout-onchildmeasureinvalidated
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.onchildadded
   - name: (
+  - uid: Microsoft.Maui.Controls.Element
+    name: Element
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.element
   - name: )
   spec.vb:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.OnChildMeasureInvalidated
-    name: OnChildMeasureInvalidated
+  - uid: Microsoft.Maui.Controls.Compatibility.Layout.OnChildAdded(Microsoft.Maui.Controls.Element)
+    name: OnChildAdded
     isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.onchildmeasureinvalidated#microsoft-maui-controls-compatibility-layout-onchildmeasureinvalidated
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.onchildadded
   - name: (
-  - name: )
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.OnSizeAllocated(System.Double,System.Double)
-  commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.OnSizeAllocated(System.Double,System.Double)
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.onsizeallocated
-  name: OnSizeAllocated(double, double)
-  nameWithType: Layout.OnSizeAllocated(double, double)
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.OnSizeAllocated(double, double)
-  nameWithType.vb: Layout.OnSizeAllocated(Double, Double)
-  fullName.vb: Microsoft.Maui.Controls.Compatibility.Layout.OnSizeAllocated(Double, Double)
-  name.vb: OnSizeAllocated(Double, Double)
-  spec.csharp:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.OnSizeAllocated(System.Double,System.Double)
-    name: OnSizeAllocated
+  - uid: Microsoft.Maui.Controls.Element
+    name: Element
     isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.onsizeallocated
-  - name: (
-  - uid: System.Double
-    name: double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: )
-  spec.vb:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.OnSizeAllocated(System.Double,System.Double)
-    name: OnSizeAllocated
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.onsizeallocated
-  - name: (
-  - uid: System.Double
-    name: Double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: ','
-  - name: " "
-  - uid: System.Double
-    name: Double
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.double
-  - name: )
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
-  commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.shouldinvalidateonchildadded
-  name: ShouldInvalidateOnChildAdded(View)
-  nameWithType: Layout.ShouldInvalidateOnChildAdded(View)
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
-  spec.csharp:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
-    name: ShouldInvalidateOnChildAdded
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.shouldinvalidateonchildadded
-  - name: (
-  - uid: Microsoft.Maui.Controls.View
-    name: View
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
-  - name: )
-  spec.vb:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildAdded(Microsoft.Maui.Controls.View)
-    name: ShouldInvalidateOnChildAdded
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.shouldinvalidateonchildadded
-  - name: (
-  - uid: Microsoft.Maui.Controls.View
-    name: View
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
-  - name: )
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
-  commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.shouldinvalidateonchildremoved
-  name: ShouldInvalidateOnChildRemoved(View)
-  nameWithType: Layout.ShouldInvalidateOnChildRemoved(View)
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
-  spec.csharp:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
-    name: ShouldInvalidateOnChildRemoved
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.shouldinvalidateonchildremoved
-  - name: (
-  - uid: Microsoft.Maui.Controls.View
-    name: View
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
-  - name: )
-  spec.vb:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.ShouldInvalidateOnChildRemoved(Microsoft.Maui.Controls.View)
-    name: ShouldInvalidateOnChildRemoved
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.shouldinvalidateonchildremoved
-  - name: (
-  - uid: Microsoft.Maui.Controls.View
-    name: View
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view
-  - name: )
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.UpdateChildrenLayout
-  commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.UpdateChildrenLayout
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.updatechildrenlayout
-  name: UpdateChildrenLayout()
-  nameWithType: Layout.UpdateChildrenLayout()
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.UpdateChildrenLayout()
-  spec.csharp:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.UpdateChildrenLayout
-    name: UpdateChildrenLayout
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.updatechildrenlayout
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.UpdateChildrenLayout
-    name: UpdateChildrenLayout
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.updatechildrenlayout
-  - name: (
-  - name: )
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.InvalidateMeasureOverride
-  commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.InvalidateMeasureOverride
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.invalidatemeasureoverride
-  name: InvalidateMeasureOverride()
-  nameWithType: Layout.InvalidateMeasureOverride()
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.InvalidateMeasureOverride()
-  spec.csharp:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.InvalidateMeasureOverride
-    name: InvalidateMeasureOverride
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.invalidatemeasureoverride
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: Microsoft.Maui.Controls.Compatibility.Layout.InvalidateMeasureOverride
-    name: InvalidateMeasureOverride
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.invalidatemeasureoverride
-  - name: (
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.element
   - name: )
 - uid: Microsoft.Maui.Controls.Compatibility.Layout.CrossPlatformMeasure(System.Double,System.Double)
   commentId: M:Microsoft.Maui.Controls.Compatibility.Layout.CrossPlatformMeasure(System.Double,System.Double)
@@ -1581,30 +1674,6 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.rect
   - name: )
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.IsClippedToBounds
-  commentId: P:Microsoft.Maui.Controls.Compatibility.Layout.IsClippedToBounds
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.isclippedtobounds
-  name: IsClippedToBounds
-  nameWithType: Layout.IsClippedToBounds
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.IsClippedToBounds
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.Padding
-  commentId: P:Microsoft.Maui.Controls.Compatibility.Layout.Padding
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.padding
-  name: Padding
-  nameWithType: Layout.Padding
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.Padding
-- uid: Microsoft.Maui.Controls.Compatibility.Layout.CascadeInputTransparent
-  commentId: P:Microsoft.Maui.Controls.Compatibility.Layout.CascadeInputTransparent
-  parent: Microsoft.Maui.Controls.Compatibility.Layout
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.compatibility.layout.cascadeinputtransparent
-  name: CascadeInputTransparent
-  nameWithType: Layout.CascadeInputTransparent
-  fullName: Microsoft.Maui.Controls.Compatibility.Layout.CascadeInputTransparent
 - uid: Microsoft.Maui.Controls.Compatibility.Layout.LayoutChanged
   commentId: E:Microsoft.Maui.Controls.Compatibility.Layout.LayoutChanged
   parent: Microsoft.Maui.Controls.Compatibility.Layout
@@ -2066,14 +2135,6 @@ references:
   name: ZIndexProperty
   nameWithType: VisualElement.ZIndexProperty
   fullName: Microsoft.Maui.Controls.VisualElement.ZIndexProperty
-- uid: Microsoft.Maui.Controls.VisualElement.ControlsVisualElementMapper
-  commentId: F:Microsoft.Maui.Controls.VisualElement.ControlsVisualElementMapper
-  parent: Microsoft.Maui.Controls.VisualElement
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.controlsvisualelementmapper
-  name: ControlsVisualElementMapper
-  nameWithType: VisualElement.ControlsVisualElementMapper
-  fullName: Microsoft.Maui.Controls.VisualElement.ControlsVisualElementMapper
 - uid: Microsoft.Maui.Controls.VisualElement.BatchBegin
   commentId: M:Microsoft.Maui.Controls.VisualElement.BatchBegin
   parent: Microsoft.Maui.Controls.VisualElement
@@ -2140,6 +2201,51 @@ references:
     href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.focus
   - name: (
   - name: )
+- uid: Microsoft.Maui.Controls.VisualElement.Measure(System.Double,System.Double)
+  commentId: M:Microsoft.Maui.Controls.VisualElement.Measure(System.Double,System.Double)
+  parent: Microsoft.Maui.Controls.VisualElement
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.measure#microsoft-maui-controls-visualelement-measure(system-double-system-double)
+  name: Measure(double, double)
+  nameWithType: VisualElement.Measure(double, double)
+  fullName: Microsoft.Maui.Controls.VisualElement.Measure(double, double)
+  nameWithType.vb: VisualElement.Measure(Double, Double)
+  fullName.vb: Microsoft.Maui.Controls.VisualElement.Measure(Double, Double)
+  name.vb: Measure(Double, Double)
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.VisualElement.Measure(System.Double,System.Double)
+    name: Measure
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.measure#microsoft-maui-controls-visualelement-measure(system-double-system-double)
+  - name: (
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.VisualElement.Measure(System.Double,System.Double)
+    name: Measure
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.measure#microsoft-maui-controls-visualelement-measure(system-double-system-double)
+  - name: (
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: ','
+  - name: " "
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
 - uid: Microsoft.Maui.Controls.VisualElement.Unfocus
   commentId: M:Microsoft.Maui.Controls.VisualElement.Unfocus
   parent: Microsoft.Maui.Controls.VisualElement
@@ -2183,36 +2289,6 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.invalidatemeasure
   - name: (
-  - name: )
-- uid: Microsoft.Maui.Controls.VisualElement.OnChildAdded(Microsoft.Maui.Controls.Element)
-  commentId: M:Microsoft.Maui.Controls.VisualElement.OnChildAdded(Microsoft.Maui.Controls.Element)
-  parent: Microsoft.Maui.Controls.VisualElement
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.onchildadded
-  name: OnChildAdded(Element)
-  nameWithType: VisualElement.OnChildAdded(Element)
-  fullName: Microsoft.Maui.Controls.VisualElement.OnChildAdded(Microsoft.Maui.Controls.Element)
-  spec.csharp:
-  - uid: Microsoft.Maui.Controls.VisualElement.OnChildAdded(Microsoft.Maui.Controls.Element)
-    name: OnChildAdded
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.onchildadded
-  - name: (
-  - uid: Microsoft.Maui.Controls.Element
-    name: Element
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.element
-  - name: )
-  spec.vb:
-  - uid: Microsoft.Maui.Controls.VisualElement.OnChildAdded(Microsoft.Maui.Controls.Element)
-    name: OnChildAdded
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.onchildadded
-  - name: (
-  - uid: Microsoft.Maui.Controls.Element
-    name: Element
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.element
   - name: )
 - uid: Microsoft.Maui.Controls.VisualElement.OnChildrenReordered
   commentId: M:Microsoft.Maui.Controls.VisualElement.OnChildrenReordered
@@ -2362,6 +2438,28 @@ references:
     name: Rect
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.rect
+  - name: )
+- uid: Microsoft.Maui.Controls.VisualElement.InvalidateMeasureOverride
+  commentId: M:Microsoft.Maui.Controls.VisualElement.InvalidateMeasureOverride
+  parent: Microsoft.Maui.Controls.VisualElement
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.invalidatemeasureoverride
+  name: InvalidateMeasureOverride()
+  nameWithType: VisualElement.InvalidateMeasureOverride()
+  fullName: Microsoft.Maui.Controls.VisualElement.InvalidateMeasureOverride()
+  spec.csharp:
+  - uid: Microsoft.Maui.Controls.VisualElement.InvalidateMeasureOverride
+    name: InvalidateMeasureOverride
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.invalidatemeasureoverride
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Microsoft.Maui.Controls.VisualElement.InvalidateMeasureOverride
+    name: InvalidateMeasureOverride
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.visualelement.invalidatemeasureoverride
+  - name: (
   - name: )
 - uid: Microsoft.Maui.Controls.VisualElement.MapBackgroundColor(Microsoft.Maui.IViewHandler,Microsoft.Maui.IView)
   commentId: M:Microsoft.Maui.Controls.VisualElement.MapBackgroundColor(Microsoft.Maui.IViewHandler,Microsoft.Maui.IView)
@@ -2869,30 +2967,30 @@ references:
   name: Navigation
   nameWithType: NavigableElement.Navigation
   fullName: Microsoft.Maui.Controls.NavigableElement.Navigation
-- uid: Microsoft.Maui.Controls.NavigableElement.Style
-  commentId: P:Microsoft.Maui.Controls.NavigableElement.Style
-  parent: Microsoft.Maui.Controls.NavigableElement
+- uid: Microsoft.Maui.Controls.StyleableElement.Style
+  commentId: P:Microsoft.Maui.Controls.StyleableElement.Style
+  parent: Microsoft.Maui.Controls.StyleableElement
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.navigableelement.style
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.styleableelement.style
   name: Style
-  nameWithType: NavigableElement.Style
-  fullName: Microsoft.Maui.Controls.NavigableElement.Style
-- uid: Microsoft.Maui.Controls.NavigableElement.StyleClass
-  commentId: P:Microsoft.Maui.Controls.NavigableElement.StyleClass
-  parent: Microsoft.Maui.Controls.NavigableElement
+  nameWithType: StyleableElement.Style
+  fullName: Microsoft.Maui.Controls.StyleableElement.Style
+- uid: Microsoft.Maui.Controls.StyleableElement.StyleClass
+  commentId: P:Microsoft.Maui.Controls.StyleableElement.StyleClass
+  parent: Microsoft.Maui.Controls.StyleableElement
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.navigableelement.styleclass
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.styleableelement.styleclass
   name: StyleClass
-  nameWithType: NavigableElement.StyleClass
-  fullName: Microsoft.Maui.Controls.NavigableElement.StyleClass
-- uid: Microsoft.Maui.Controls.NavigableElement.class
-  commentId: P:Microsoft.Maui.Controls.NavigableElement.class
-  parent: Microsoft.Maui.Controls.NavigableElement
+  nameWithType: StyleableElement.StyleClass
+  fullName: Microsoft.Maui.Controls.StyleableElement.StyleClass
+- uid: Microsoft.Maui.Controls.StyleableElement.class
+  commentId: P:Microsoft.Maui.Controls.StyleableElement.class
+  parent: Microsoft.Maui.Controls.StyleableElement
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.navigableelement.class
+  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.styleableelement.class
   name: class
-  nameWithType: NavigableElement.class
-  fullName: Microsoft.Maui.Controls.NavigableElement.class
+  nameWithType: StyleableElement.class
+  fullName: Microsoft.Maui.Controls.StyleableElement.class
 - uid: Microsoft.Maui.Controls.Element.AutomationIdProperty
   commentId: F:Microsoft.Maui.Controls.Element.AutomationIdProperty
   parent: Microsoft.Maui.Controls.Element
@@ -2909,14 +3007,6 @@ references:
   name: ClassIdProperty
   nameWithType: Element.ClassIdProperty
   fullName: Microsoft.Maui.Controls.Element.ClassIdProperty
-- uid: Microsoft.Maui.Controls.Element.ControlsElementMapper
-  commentId: F:Microsoft.Maui.Controls.Element.ControlsElementMapper
-  parent: Microsoft.Maui.Controls.Element
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.element.controlselementmapper
-  name: ControlsElementMapper
-  nameWithType: Element.ControlsElementMapper
-  fullName: Microsoft.Maui.Controls.Element.ControlsElementMapper
 - uid: Microsoft.Maui.Controls.Element.MapAutomationPropertiesIsInAccessibleTree(Microsoft.Maui.IElementHandler,Microsoft.Maui.Controls.Element)
   commentId: M:Microsoft.Maui.Controls.Element.MapAutomationPropertiesIsInAccessibleTree(Microsoft.Maui.IElementHandler,Microsoft.Maui.Controls.Element)
   parent: Microsoft.Maui.Controls.Element

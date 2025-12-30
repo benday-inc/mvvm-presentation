@@ -53,7 +53,6 @@ items:
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}._Items
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.HasOnItemSelectedSubscriber
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.OnItemSelected
-  - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.RefreshSelectedItem(System.Boolean)
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.Clear
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.Add(Benday.Presentation.ISelectableItem)
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.Remove(Benday.Presentation.ISelectableItem)
@@ -67,6 +66,7 @@ items:
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.IsEnabled
   - Benday.Presentation.ViewModelBase.RaisePropertyChanged(System.String)
   - Benday.Presentation.ViewModelBase.PropertyChanged
+  - Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
   - System.Object.Equals(System.Object)
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.GetHashCode
@@ -654,37 +654,6 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<Benday.Presentation.ISelectableItem>.OnItemSelected
   nameWithType.vb: SelectableCollectionViewModel(Of ISelectableItem).OnItemSelected
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of Benday.Presentation.ISelectableItem).OnItemSelected
-- uid: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.RefreshSelectedItem(System.Boolean)
-  commentId: M:Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.RefreshSelectedItem(System.Boolean)
-  parent: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}
-  definition: Benday.Presentation.SelectableCollectionViewModel`1.RefreshSelectedItem(System.Boolean)
-  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_System_Boolean_
-  name: RefreshSelectedItem(bool)
-  nameWithType: SelectableCollectionViewModel<ISelectableItem>.RefreshSelectedItem(bool)
-  fullName: Benday.Presentation.SelectableCollectionViewModel<Benday.Presentation.ISelectableItem>.RefreshSelectedItem(bool)
-  nameWithType.vb: SelectableCollectionViewModel(Of ISelectableItem).RefreshSelectedItem(Boolean)
-  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of Benday.Presentation.ISelectableItem).RefreshSelectedItem(Boolean)
-  name.vb: RefreshSelectedItem(Boolean)
-  spec.csharp:
-  - uid: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.RefreshSelectedItem(System.Boolean)
-    name: RefreshSelectedItem
-    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_System_Boolean_
-  - name: (
-  - uid: System.Boolean
-    name: bool
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.boolean
-  - name: )
-  spec.vb:
-  - uid: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.RefreshSelectedItem(System.Boolean)
-    name: RefreshSelectedItem
-    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_System_Boolean_
-  - name: (
-  - uid: System.Boolean
-    name: Boolean
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.boolean
-  - name: )
 - uid: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.Clear
   commentId: M:Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.Clear
   parent: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}
@@ -893,6 +862,13 @@ references:
   name: PropertyChanged
   nameWithType: ViewModelBase.PropertyChanged
   fullName: Benday.Presentation.ViewModelBase.PropertyChanged
+- uid: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  commentId: P:Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  parent: Benday.Presentation.ViewModelBase
+  href: Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_HasPropertyChangedSubscriber
+  name: HasPropertyChangedSubscriber
+  nameWithType: ViewModelBase.HasPropertyChangedSubscriber
+  fullName: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
 - uid: System.Object.Equals(System.Object)
   commentId: M:System.Object.Equals(System.Object)
   parent: System.Object
@@ -1195,36 +1171,6 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<T>.OnItemSelected
   nameWithType.vb: SelectableCollectionViewModel(Of T).OnItemSelected
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).OnItemSelected
-- uid: Benday.Presentation.SelectableCollectionViewModel`1.RefreshSelectedItem(System.Boolean)
-  commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.RefreshSelectedItem(System.Boolean)
-  isExternal: true
-  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_System_Boolean_
-  name: RefreshSelectedItem(bool)
-  nameWithType: SelectableCollectionViewModel<T>.RefreshSelectedItem(bool)
-  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.RefreshSelectedItem(bool)
-  nameWithType.vb: SelectableCollectionViewModel(Of T).RefreshSelectedItem(Boolean)
-  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).RefreshSelectedItem(Boolean)
-  name.vb: RefreshSelectedItem(Boolean)
-  spec.csharp:
-  - uid: Benday.Presentation.SelectableCollectionViewModel`1.RefreshSelectedItem(System.Boolean)
-    name: RefreshSelectedItem
-    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_System_Boolean_
-  - name: (
-  - uid: System.Boolean
-    name: bool
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.boolean
-  - name: )
-  spec.vb:
-  - uid: Benday.Presentation.SelectableCollectionViewModel`1.RefreshSelectedItem(System.Boolean)
-    name: RefreshSelectedItem
-    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_System_Boolean_
-  - name: (
-  - uid: System.Boolean
-    name: Boolean
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.boolean
-  - name: )
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.Clear
   commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.Clear
   href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Clear

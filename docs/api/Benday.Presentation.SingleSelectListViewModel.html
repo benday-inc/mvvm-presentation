@@ -1,17 +1,15 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <!--[if IE]><![endif]-->
 <html>
 
   <head>
     <meta charset="utf-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-      <title>Class SingleSelectListViewModel
- </title>
+      <title>Class SingleSelectListViewModel </title>
       <meta name="viewport" content="width=device-width">
-      <meta name="title" content="Class SingleSelectListViewModel
- ">
+      <meta name="title" content="Class SingleSelectListViewModel ">
     
-    
+    <meta name="description" content="A view model that can be selected. This is useful for list boxes and combo boxes when you want to bind to a list of items.">
       <link rel="shortcut icon" href="../favicon.ico">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -73,8 +71,7 @@
 
 
 
-  <h1 id="Benday_Presentation_SingleSelectListViewModel" data-uid="Benday.Presentation.SingleSelectListViewModel" class="text-break">Class SingleSelectListViewModel
-</h1>
+  <h1 id="Benday_Presentation_SingleSelectListViewModel" data-uid="Benday.Presentation.SingleSelectListViewModel" class="text-break">Class SingleSelectListViewModel</h1>
   <div class="markdown level0 summary"><p>A view model that can be selected. This is useful for list boxes and combo boxes when you want to bind to a list of items.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
@@ -84,6 +81,7 @@
     <div class="level1"><a class="xref" href="Benday.Presentation.ViewModelBase.html">ViewModelBase</a></div>
     <div class="level2"><a class="xref" href="Benday.Presentation.SelectableCollectionViewModel-1.html">SelectableCollectionViewModel</a>&lt;<a class="xref" href="Benday.Presentation.ISelectableItem.html">ISelectableItem</a>&gt;</div>
     <div class="level3"><span class="xref">SingleSelectListViewModel</span></div>
+      <div class="level4"><a class="xref" href="Benday.Presentation.MultiSelectListViewModel.html">MultiSelectListViewModel</a></div>
   </div>
   <div class="implements">
     <h5>Implements</h5>
@@ -100,9 +98,6 @@
     </div>
     <div>
       <a class="xref" href="Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_OnItemSelected">SelectableCollectionViewModel&lt;ISelectableItem&gt;.OnItemSelected</a>
-    </div>
-    <div>
-      <a class="xref" href="Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_System_Boolean_">SelectableCollectionViewModel&lt;ISelectableItem&gt;.RefreshSelectedItem(bool)</a>
     </div>
     <div>
       <a class="xref" href="Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Clear">SelectableCollectionViewModel&lt;ISelectableItem&gt;.Clear()</a>
@@ -145,6 +140,9 @@
     </div>
     <div>
       <a class="xref" href="Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_PropertyChanged">ViewModelBase.PropertyChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_HasPropertyChangedSubscriber">ViewModelBase.HasPropertyChangedSubscriber</a>
     </div>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
@@ -336,7 +334,7 @@
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SingleSelectListViewModel_IsVisible.md&amp;value=---%0Auid%3A%20Benday.Presentation.SingleSelectListViewModel.IsVisible%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L114">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L112">View Source</a>
   </span>
   <a id="Benday_Presentation_SingleSelectListViewModel_IsVisible_" data-uid="Benday.Presentation.SingleSelectListViewModel.IsVisible*"></a>
   <h4 id="Benday_Presentation_SingleSelectListViewModel_IsVisible" data-uid="Benday.Presentation.SingleSelectListViewModel.IsVisible">IsVisible</h4>
@@ -367,7 +365,7 @@
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SingleSelectListViewModel_ValidationMessage.md&amp;value=---%0Auid%3A%20Benday.Presentation.SingleSelectListViewModel.ValidationMessage%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L134">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L132">View Source</a>
   </span>
   <a id="Benday_Presentation_SingleSelectListViewModel_ValidationMessage_" data-uid="Benday.Presentation.SingleSelectListViewModel.ValidationMessage*"></a>
   <h4 id="Benday_Presentation_SingleSelectListViewModel_ValidationMessage" data-uid="Benday.Presentation.SingleSelectListViewModel.ValidationMessage">ValidationMessage</h4>
@@ -401,7 +399,7 @@ NOTE: this class does not do any validation logic on its own.  It is up to the c
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SingleSelectListViewModel_GetByValue_System_Collections_ObjectModel_ObservableCollection_Benday_Presentation_ISelectableItem__System_String_.md&amp;value=---%0Auid%3A%20Benday.Presentation.SingleSelectListViewModel.GetByValue(System.Collections.ObjectModel.ObservableCollection%7BBenday.Presentation.ISelectableItem%7D%2CSystem.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L81">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L79">View Source</a>
   </span>
   <a id="Benday_Presentation_SingleSelectListViewModel_GetByValue_" data-uid="Benday.Presentation.SingleSelectListViewModel.GetByValue*"></a>
   <h4 id="Benday_Presentation_SingleSelectListViewModel_GetByValue_System_Collections_ObjectModel_ObservableCollection_Benday_Presentation_ISelectableItem__System_String_" data-uid="Benday.Presentation.SingleSelectListViewModel.GetByValue(System.Collections.ObjectModel.ObservableCollection{Benday.Presentation.ISelectableItem},System.String)">GetByValue(ObservableCollection&lt;ISelectableItem&gt;, string)</h4>
@@ -488,7 +486,7 @@ NOTE: this class does not do any validation logic on its own.  It is up to the c
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SingleSelectListViewModel_SelectByText_System_String_.md&amp;value=---%0Auid%3A%20Benday.Presentation.SingleSelectListViewModel.SelectByText(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L67">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L65">View Source</a>
   </span>
   <a id="Benday_Presentation_SingleSelectListViewModel_SelectByText_" data-uid="Benday.Presentation.SingleSelectListViewModel.SelectByText*"></a>
   <h4 id="Benday_Presentation_SingleSelectListViewModel_SelectByText_System_String_" data-uid="Benday.Presentation.SingleSelectListViewModel.SelectByText(System.String)">SelectByText(string)</h4>
@@ -522,7 +520,7 @@ If not found, the selected item is set to null.</p>
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SingleSelectListViewModel_SelectByValue_System_Int32_.md&amp;value=---%0Auid%3A%20Benday.Presentation.SingleSelectListViewModel.SelectByValue(System.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L103">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L101">View Source</a>
   </span>
   <a id="Benday_Presentation_SingleSelectListViewModel_SelectByValue_" data-uid="Benday.Presentation.SingleSelectListViewModel.SelectByValue*"></a>
   <h4 id="Benday_Presentation_SingleSelectListViewModel_SelectByValue_System_Int32_" data-uid="Benday.Presentation.SingleSelectListViewModel.SelectByValue(System.Int32)">SelectByValue(int)</h4>
@@ -555,7 +553,7 @@ If not found, the selected item is set to null.</p>
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SingleSelectListViewModel_SelectByValue_System_String_.md&amp;value=---%0Auid%3A%20Benday.Presentation.SingleSelectListViewModel.SelectByValue(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L94">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SingleSelectListViewModel.cs/#L92">View Source</a>
   </span>
   <a id="Benday_Presentation_SingleSelectListViewModel_SelectByValue_" data-uid="Benday.Presentation.SingleSelectListViewModel.SelectByValue*"></a>
   <h4 id="Benday_Presentation_SingleSelectListViewModel_SelectByValue_System_String_" data-uid="Benday.Presentation.SingleSelectListViewModel.SelectByValue(System.String)">SelectByValue(string)</h4>

@@ -363,6 +363,58 @@ references:
   isSpec: "True"
   fullName: Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged
   nameWithType: ExceptionHandlingRelayCommand.NotifyCanExecuteChanged
+- uid: Benday.Presentation.FilterableListViewModel`1
+  name: FilterableListViewModel<T>
+  href: api/Benday.Presentation.FilterableListViewModel-1.html
+  commentId: T:Benday.Presentation.FilterableListViewModel`1
+  name.vb: FilterableListViewModel(Of T)
+  fullName: Benday.Presentation.FilterableListViewModel<T>
+  fullName.vb: Benday.Presentation.FilterableListViewModel(Of T)
+  nameWithType: FilterableListViewModel<T>
+  nameWithType.vb: FilterableListViewModel(Of T)
+- uid: Benday.Presentation.FilterableListViewModel`1.Filter
+  name: Filter
+  href: api/Benday.Presentation.FilterableListViewModel-1.html#Benday_Presentation_FilterableListViewModel_1_Filter
+  commentId: P:Benday.Presentation.FilterableListViewModel`1.Filter
+  fullName: Benday.Presentation.FilterableListViewModel<T>.Filter
+  fullName.vb: Benday.Presentation.FilterableListViewModel(Of T).Filter
+  nameWithType: FilterableListViewModel<T>.Filter
+  nameWithType.vb: FilterableListViewModel(Of T).Filter
+- uid: Benday.Presentation.FilterableListViewModel`1.Filter*
+  name: Filter
+  href: api/Benday.Presentation.FilterableListViewModel-1.html#Benday_Presentation_FilterableListViewModel_1_Filter_
+  commentId: Overload:Benday.Presentation.FilterableListViewModel`1.Filter
+  isSpec: "True"
+  fullName: Benday.Presentation.FilterableListViewModel<T>.Filter
+  fullName.vb: Benday.Presentation.FilterableListViewModel(Of T).Filter
+  nameWithType: FilterableListViewModel<T>.Filter
+  nameWithType.vb: FilterableListViewModel(Of T).Filter
+- uid: Benday.Presentation.FilterableListViewModel`1.Initialize(System.Collections.Generic.IEnumerable{`0})
+  name: Initialize(IEnumerable<T>)
+  href: api/Benday.Presentation.FilterableListViewModel-1.html#Benday_Presentation_FilterableListViewModel_1_Initialize_System_Collections_Generic_IEnumerable__0__
+  commentId: M:Benday.Presentation.FilterableListViewModel`1.Initialize(System.Collections.Generic.IEnumerable{`0})
+  name.vb: Initialize(IEnumerable(Of T))
+  fullName: Benday.Presentation.FilterableListViewModel<T>.Initialize(System.Collections.Generic.IEnumerable<T>)
+  fullName.vb: Benday.Presentation.FilterableListViewModel(Of T).Initialize(System.Collections.Generic.IEnumerable(Of T))
+  nameWithType: FilterableListViewModel<T>.Initialize(IEnumerable<T>)
+  nameWithType.vb: FilterableListViewModel(Of T).Initialize(IEnumerable(Of T))
+- uid: Benday.Presentation.FilterableListViewModel`1.Initialize*
+  name: Initialize
+  href: api/Benday.Presentation.FilterableListViewModel-1.html#Benday_Presentation_FilterableListViewModel_1_Initialize_
+  commentId: Overload:Benday.Presentation.FilterableListViewModel`1.Initialize
+  isSpec: "True"
+  fullName: Benday.Presentation.FilterableListViewModel<T>.Initialize
+  fullName.vb: Benday.Presentation.FilterableListViewModel(Of T).Initialize
+  nameWithType: FilterableListViewModel<T>.Initialize
+  nameWithType.vb: FilterableListViewModel(Of T).Initialize
+- uid: Benday.Presentation.FilterableListViewModel`1._OriginalItems
+  name: _OriginalItems
+  href: api/Benday.Presentation.FilterableListViewModel-1.html#Benday_Presentation_FilterableListViewModel_1__OriginalItems
+  commentId: F:Benday.Presentation.FilterableListViewModel`1._OriginalItems
+  fullName: Benday.Presentation.FilterableListViewModel<T>._OriginalItems
+  fullName.vb: Benday.Presentation.FilterableListViewModel(Of T)._OriginalItems
+  nameWithType: FilterableListViewModel<T>._OriginalItems
+  nameWithType.vb: FilterableListViewModel(Of T)._OriginalItems
 - uid: Benday.Presentation.ILabeledField
   name: ILabeledField
   href: api/Benday.Presentation.ILabeledField.html
@@ -867,6 +919,122 @@ references:
   isSpec: "True"
   fullName: Benday.Presentation.MessagingViewModelBase.Messages
   nameWithType: MessagingViewModelBase.Messages
+- uid: Benday.Presentation.MultiSelectListViewModel
+  name: MultiSelectListViewModel
+  href: api/Benday.Presentation.MultiSelectListViewModel.html
+  commentId: T:Benday.Presentation.MultiSelectListViewModel
+  fullName: Benday.Presentation.MultiSelectListViewModel
+  nameWithType: MultiSelectListViewModel
+- uid: Benday.Presentation.MultiSelectListViewModel.#ctor
+  name: MultiSelectListViewModel()
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel__ctor
+  commentId: M:Benday.Presentation.MultiSelectListViewModel.#ctor
+  name.vb: New()
+  fullName: Benday.Presentation.MultiSelectListViewModel.MultiSelectListViewModel()
+  fullName.vb: Benday.Presentation.MultiSelectListViewModel.New()
+  nameWithType: MultiSelectListViewModel.MultiSelectListViewModel()
+  nameWithType.vb: MultiSelectListViewModel.New()
+- uid: Benday.Presentation.MultiSelectListViewModel.#ctor(System.Collections.Generic.IList{Benday.Presentation.ISelectableItem})
+  name: MultiSelectListViewModel(IList<ISelectableItem>)
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel__ctor_System_Collections_Generic_IList_Benday_Presentation_ISelectableItem__
+  commentId: M:Benday.Presentation.MultiSelectListViewModel.#ctor(System.Collections.Generic.IList{Benday.Presentation.ISelectableItem})
+  name.vb: New(IList(Of ISelectableItem))
+  fullName: Benday.Presentation.MultiSelectListViewModel.MultiSelectListViewModel(System.Collections.Generic.IList<Benday.Presentation.ISelectableItem>)
+  fullName.vb: Benday.Presentation.MultiSelectListViewModel.New(System.Collections.Generic.IList(Of Benday.Presentation.ISelectableItem))
+  nameWithType: MultiSelectListViewModel.MultiSelectListViewModel(IList<ISelectableItem>)
+  nameWithType.vb: MultiSelectListViewModel.New(IList(Of ISelectableItem))
+- uid: Benday.Presentation.MultiSelectListViewModel.#ctor*
+  name: MultiSelectListViewModel
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel__ctor_
+  commentId: Overload:Benday.Presentation.MultiSelectListViewModel.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.MultiSelectListViewModel.MultiSelectListViewModel
+  fullName.vb: Benday.Presentation.MultiSelectListViewModel.New
+  nameWithType: MultiSelectListViewModel.MultiSelectListViewModel
+  nameWithType.vb: MultiSelectListViewModel.New
+- uid: Benday.Presentation.MultiSelectListViewModel.HasSelectedItems
+  name: HasSelectedItems
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel_HasSelectedItems
+  commentId: P:Benday.Presentation.MultiSelectListViewModel.HasSelectedItems
+  fullName: Benday.Presentation.MultiSelectListViewModel.HasSelectedItems
+  nameWithType: MultiSelectListViewModel.HasSelectedItems
+- uid: Benday.Presentation.MultiSelectListViewModel.HasSelectedItems*
+  name: HasSelectedItems
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel_HasSelectedItems_
+  commentId: Overload:Benday.Presentation.MultiSelectListViewModel.HasSelectedItems
+  isSpec: "True"
+  fullName: Benday.Presentation.MultiSelectListViewModel.HasSelectedItems
+  nameWithType: MultiSelectListViewModel.HasSelectedItems
+- uid: Benday.Presentation.MultiSelectListViewModel.HasSelectedItemsPropertyName
+  name: HasSelectedItemsPropertyName
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel_HasSelectedItemsPropertyName
+  commentId: F:Benday.Presentation.MultiSelectListViewModel.HasSelectedItemsPropertyName
+  fullName: Benday.Presentation.MultiSelectListViewModel.HasSelectedItemsPropertyName
+  nameWithType: MultiSelectListViewModel.HasSelectedItemsPropertyName
+- uid: Benday.Presentation.MultiSelectListViewModel.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
+  name: OnItemPropertyChanged(object?, PropertyChangedEventArgs)
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel_OnItemPropertyChanged_System_Object_System_ComponentModel_PropertyChangedEventArgs_
+  commentId: M:Benday.Presentation.MultiSelectListViewModel.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
+  name.vb: OnItemPropertyChanged(Object, PropertyChangedEventArgs)
+  fullName: Benday.Presentation.MultiSelectListViewModel.OnItemPropertyChanged(object?, System.ComponentModel.PropertyChangedEventArgs)
+  fullName.vb: Benday.Presentation.MultiSelectListViewModel.OnItemPropertyChanged(Object, System.ComponentModel.PropertyChangedEventArgs)
+  nameWithType: MultiSelectListViewModel.OnItemPropertyChanged(object?, PropertyChangedEventArgs)
+  nameWithType.vb: MultiSelectListViewModel.OnItemPropertyChanged(Object, PropertyChangedEventArgs)
+- uid: Benday.Presentation.MultiSelectListViewModel.OnItemPropertyChanged*
+  name: OnItemPropertyChanged
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel_OnItemPropertyChanged_
+  commentId: Overload:Benday.Presentation.MultiSelectListViewModel.OnItemPropertyChanged
+  isSpec: "True"
+  fullName: Benday.Presentation.MultiSelectListViewModel.OnItemPropertyChanged
+  nameWithType: MultiSelectListViewModel.OnItemPropertyChanged
+- uid: Benday.Presentation.MultiSelectListViewModel.SelectByValue(System.Collections.Generic.IList{System.Int32})
+  name: SelectByValue(IList<int>)
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel_SelectByValue_System_Collections_Generic_IList_System_Int32__
+  commentId: M:Benday.Presentation.MultiSelectListViewModel.SelectByValue(System.Collections.Generic.IList{System.Int32})
+  name.vb: SelectByValue(IList(Of Integer))
+  fullName: Benday.Presentation.MultiSelectListViewModel.SelectByValue(System.Collections.Generic.IList<int>)
+  fullName.vb: Benday.Presentation.MultiSelectListViewModel.SelectByValue(System.Collections.Generic.IList(Of Integer))
+  nameWithType: MultiSelectListViewModel.SelectByValue(IList<int>)
+  nameWithType.vb: MultiSelectListViewModel.SelectByValue(IList(Of Integer))
+- uid: Benday.Presentation.MultiSelectListViewModel.SelectByValue(System.Collections.Generic.IList{System.String})
+  name: SelectByValue(IList<string>)
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel_SelectByValue_System_Collections_Generic_IList_System_String__
+  commentId: M:Benday.Presentation.MultiSelectListViewModel.SelectByValue(System.Collections.Generic.IList{System.String})
+  name.vb: SelectByValue(IList(Of String))
+  fullName: Benday.Presentation.MultiSelectListViewModel.SelectByValue(System.Collections.Generic.IList<string>)
+  fullName.vb: Benday.Presentation.MultiSelectListViewModel.SelectByValue(System.Collections.Generic.IList(Of String))
+  nameWithType: MultiSelectListViewModel.SelectByValue(IList<string>)
+  nameWithType.vb: MultiSelectListViewModel.SelectByValue(IList(Of String))
+- uid: Benday.Presentation.MultiSelectListViewModel.SelectByValue(System.String)
+  name: SelectByValue(string)
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel_SelectByValue_System_String_
+  commentId: M:Benday.Presentation.MultiSelectListViewModel.SelectByValue(System.String)
+  name.vb: SelectByValue(String)
+  fullName: Benday.Presentation.MultiSelectListViewModel.SelectByValue(string)
+  fullName.vb: Benday.Presentation.MultiSelectListViewModel.SelectByValue(String)
+  nameWithType: MultiSelectListViewModel.SelectByValue(string)
+  nameWithType.vb: MultiSelectListViewModel.SelectByValue(String)
+- uid: Benday.Presentation.MultiSelectListViewModel.SelectByValue*
+  name: SelectByValue
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel_SelectByValue_
+  commentId: Overload:Benday.Presentation.MultiSelectListViewModel.SelectByValue
+  isSpec: "True"
+  fullName: Benday.Presentation.MultiSelectListViewModel.SelectByValue
+  nameWithType: MultiSelectListViewModel.SelectByValue
+- uid: Benday.Presentation.MultiSelectListViewModel.SelectedItems
+  name: SelectedItems
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel_SelectedItems
+  commentId: P:Benday.Presentation.MultiSelectListViewModel.SelectedItems
+  fullName: Benday.Presentation.MultiSelectListViewModel.SelectedItems
+  nameWithType: MultiSelectListViewModel.SelectedItems
+- uid: Benday.Presentation.MultiSelectListViewModel.SelectedItems*
+  name: SelectedItems
+  href: api/Benday.Presentation.MultiSelectListViewModel.html#Benday_Presentation_MultiSelectListViewModel_SelectedItems_
+  commentId: Overload:Benday.Presentation.MultiSelectListViewModel.SelectedItems
+  isSpec: "True"
+  fullName: Benday.Presentation.MultiSelectListViewModel.SelectedItems
+  nameWithType: MultiSelectListViewModel.SelectedItems
 - uid: Benday.Presentation.NavigatableList`1
   name: NavigatableList<T>
   href: api/Benday.Presentation.NavigatableList-1.html
@@ -1024,6 +1192,60 @@ references:
   commentId: T:Benday.Presentation.Platforms.iOS.PlatformClass1
   fullName: Benday.Presentation.Platforms.iOS.PlatformClass1
   nameWithType: PlatformClass1
+- uid: Benday.Presentation.PresentationExtensionMethods
+  name: PresentationExtensionMethods
+  href: api/Benday.Presentation.PresentationExtensionMethods.html
+  commentId: T:Benday.Presentation.PresentationExtensionMethods
+  fullName: Benday.Presentation.PresentationExtensionMethods
+  nameWithType: PresentationExtensionMethods
+- uid: Benday.Presentation.PresentationExtensionMethods.CaseInsensitiveContains(System.String,System.String,System.StringComparison)
+  name: CaseInsensitiveContains(string, string, StringComparison)
+  href: api/Benday.Presentation.PresentationExtensionMethods.html#Benday_Presentation_PresentationExtensionMethods_CaseInsensitiveContains_System_String_System_String_System_StringComparison_
+  commentId: M:Benday.Presentation.PresentationExtensionMethods.CaseInsensitiveContains(System.String,System.String,System.StringComparison)
+  name.vb: CaseInsensitiveContains(String, String, StringComparison)
+  fullName: Benday.Presentation.PresentationExtensionMethods.CaseInsensitiveContains(string, string, System.StringComparison)
+  fullName.vb: Benday.Presentation.PresentationExtensionMethods.CaseInsensitiveContains(String, String, System.StringComparison)
+  nameWithType: PresentationExtensionMethods.CaseInsensitiveContains(string, string, StringComparison)
+  nameWithType.vb: PresentationExtensionMethods.CaseInsensitiveContains(String, String, StringComparison)
+- uid: Benday.Presentation.PresentationExtensionMethods.CaseInsensitiveContains*
+  name: CaseInsensitiveContains
+  href: api/Benday.Presentation.PresentationExtensionMethods.html#Benday_Presentation_PresentationExtensionMethods_CaseInsensitiveContains_
+  commentId: Overload:Benday.Presentation.PresentationExtensionMethods.CaseInsensitiveContains
+  isSpec: "True"
+  fullName: Benday.Presentation.PresentationExtensionMethods.CaseInsensitiveContains
+  nameWithType: PresentationExtensionMethods.CaseInsensitiveContains
+- uid: Benday.Presentation.PresentationExtensionMethods.IsNull(System.String)
+  name: IsNull(string)
+  href: api/Benday.Presentation.PresentationExtensionMethods.html#Benday_Presentation_PresentationExtensionMethods_IsNull_System_String_
+  commentId: M:Benday.Presentation.PresentationExtensionMethods.IsNull(System.String)
+  name.vb: IsNull(String)
+  fullName: Benday.Presentation.PresentationExtensionMethods.IsNull(string)
+  fullName.vb: Benday.Presentation.PresentationExtensionMethods.IsNull(String)
+  nameWithType: PresentationExtensionMethods.IsNull(string)
+  nameWithType.vb: PresentationExtensionMethods.IsNull(String)
+- uid: Benday.Presentation.PresentationExtensionMethods.IsNull*
+  name: IsNull
+  href: api/Benday.Presentation.PresentationExtensionMethods.html#Benday_Presentation_PresentationExtensionMethods_IsNull_
+  commentId: Overload:Benday.Presentation.PresentationExtensionMethods.IsNull
+  isSpec: "True"
+  fullName: Benday.Presentation.PresentationExtensionMethods.IsNull
+  nameWithType: PresentationExtensionMethods.IsNull
+- uid: Benday.Presentation.PresentationExtensionMethods.IsNullOrWhitespace(System.String)
+  name: IsNullOrWhitespace(string)
+  href: api/Benday.Presentation.PresentationExtensionMethods.html#Benday_Presentation_PresentationExtensionMethods_IsNullOrWhitespace_System_String_
+  commentId: M:Benday.Presentation.PresentationExtensionMethods.IsNullOrWhitespace(System.String)
+  name.vb: IsNullOrWhitespace(String)
+  fullName: Benday.Presentation.PresentationExtensionMethods.IsNullOrWhitespace(string)
+  fullName.vb: Benday.Presentation.PresentationExtensionMethods.IsNullOrWhitespace(String)
+  nameWithType: PresentationExtensionMethods.IsNullOrWhitespace(string)
+  nameWithType.vb: PresentationExtensionMethods.IsNullOrWhitespace(String)
+- uid: Benday.Presentation.PresentationExtensionMethods.IsNullOrWhitespace*
+  name: IsNullOrWhitespace
+  href: api/Benday.Presentation.PresentationExtensionMethods.html#Benday_Presentation_PresentationExtensionMethods_IsNullOrWhitespace_
+  commentId: Overload:Benday.Presentation.PresentationExtensionMethods.IsNullOrWhitespace
+  isSpec: "True"
+  fullName: Benday.Presentation.PresentationExtensionMethods.IsNullOrWhitespace
+  nameWithType: PresentationExtensionMethods.IsNullOrWhitespace
 - uid: Benday.Presentation.ProgressBarViewModel
   name: ProgressBarViewModel
   href: api/Benday.Presentation.ProgressBarViewModel.html
@@ -1358,24 +1580,6 @@ references:
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).OnItemSelected
   nameWithType: SelectableCollectionViewModel<T>.OnItemSelected
   nameWithType.vb: SelectableCollectionViewModel(Of T).OnItemSelected
-- uid: Benday.Presentation.SelectableCollectionViewModel`1.RefreshSelectedItem(System.Boolean)
-  name: RefreshSelectedItem(bool)
-  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_System_Boolean_
-  commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.RefreshSelectedItem(System.Boolean)
-  name.vb: RefreshSelectedItem(Boolean)
-  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.RefreshSelectedItem(bool)
-  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).RefreshSelectedItem(Boolean)
-  nameWithType: SelectableCollectionViewModel<T>.RefreshSelectedItem(bool)
-  nameWithType.vb: SelectableCollectionViewModel(Of T).RefreshSelectedItem(Boolean)
-- uid: Benday.Presentation.SelectableCollectionViewModel`1.RefreshSelectedItem*
-  name: RefreshSelectedItem
-  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_
-  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.RefreshSelectedItem
-  isSpec: "True"
-  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.RefreshSelectedItem
-  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).RefreshSelectedItem
-  nameWithType: SelectableCollectionViewModel<T>.RefreshSelectedItem
-  nameWithType.vb: SelectableCollectionViewModel(Of T).RefreshSelectedItem
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.Remove(`0)
   name: Remove(T)
   href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Remove__0_
@@ -2088,6 +2292,19 @@ references:
   commentId: T:Benday.Presentation.ViewModelBase
   fullName: Benday.Presentation.ViewModelBase
   nameWithType: ViewModelBase
+- uid: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  name: HasPropertyChangedSubscriber
+  href: api/Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_HasPropertyChangedSubscriber
+  commentId: P:Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  fullName: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  nameWithType: ViewModelBase.HasPropertyChangedSubscriber
+- uid: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber*
+  name: HasPropertyChangedSubscriber
+  href: api/Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_HasPropertyChangedSubscriber_
+  commentId: Overload:Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  isSpec: "True"
+  fullName: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  nameWithType: ViewModelBase.HasPropertyChangedSubscriber
 - uid: Benday.Presentation.ViewModelBase.PropertyChanged
   name: PropertyChanged
   href: api/Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_PropertyChanged

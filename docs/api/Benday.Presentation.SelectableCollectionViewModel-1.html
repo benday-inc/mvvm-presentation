@@ -1,17 +1,15 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <!--[if IE]><![endif]-->
 <html>
 
   <head>
     <meta charset="utf-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-      <title>Class SelectableCollectionViewModel&lt;T&gt;
- </title>
+      <title>Class SelectableCollectionViewModel&lt;T&gt; </title>
       <meta name="viewport" content="width=device-width">
-      <meta name="title" content="Class SelectableCollectionViewModel&lt;T&gt;
- ">
+      <meta name="title" content="Class SelectableCollectionViewModel&lt;T&gt; ">
     
-    
+    <meta name="description" content="View model class for representing a collection of objects that implements ISelectable. By default it only allows one item to be selected at a time and it will manage the IsSelected property of the items in the collection.  If you want to allow multiple selections, set AllowMultipleSelections to true.">
       <link rel="shortcut icon" href="../favicon.ico">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -73,8 +71,7 @@
 
 
 
-  <h1 id="Benday_Presentation_SelectableCollectionViewModel_1" data-uid="Benday.Presentation.SelectableCollectionViewModel`1" class="text-break">Class SelectableCollectionViewModel&lt;T&gt;
-</h1>
+  <h1 id="Benday_Presentation_SelectableCollectionViewModel_1" data-uid="Benday.Presentation.SelectableCollectionViewModel`1" class="text-break">Class SelectableCollectionViewModel&lt;T&gt;</h1>
   <div class="markdown level0 summary"><p>View model class for representing a collection of objects that implements ISelectable. By default it only allows one item to be selected at a time and it will
 manage the IsSelected property of the items in the collection.  If you want to allow multiple selections, set AllowMultipleSelections to true.</p>
 </div>
@@ -84,6 +81,7 @@ manage the IsSelected property of the items in the collection.  If you want to a
     <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
     <div class="level1"><a class="xref" href="Benday.Presentation.ViewModelBase.html">ViewModelBase</a></div>
     <div class="level2"><span class="xref">SelectableCollectionViewModel&lt;T&gt;</span></div>
+      <div class="level3"><a class="xref" href="Benday.Presentation.FilterableListViewModel-1.html">FilterableListViewModel&lt;T&gt;</a></div>
       <div class="level3"><a class="xref" href="Benday.Presentation.SingleSelectListViewModel.html">SingleSelectListViewModel</a></div>
   </div>
   <div class="implements">
@@ -97,6 +95,9 @@ manage the IsSelected property of the items in the collection.  If you want to a
     </div>
     <div>
       <a class="xref" href="Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_PropertyChanged">ViewModelBase.PropertyChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_HasPropertyChangedSubscriber">ViewModelBase.HasPropertyChangedSubscriber</a>
     </div>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
@@ -163,7 +164,7 @@ manage the IsSelected property of the items in the collection.  If you want to a
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1__ctor_System_Collections_ObjectModel_ObservableCollection__0__.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.%23ctor(System.Collections.ObjectModel.ObservableCollection%7B%600%7D)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L53">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L30">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1__ctor_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.#ctor*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1__ctor_System_Collections_ObjectModel_ObservableCollection__0__" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.#ctor(System.Collections.ObjectModel.ObservableCollection{`0})">SelectableCollectionViewModel(ObservableCollection&lt;T&gt;)</h4>
@@ -211,7 +212,7 @@ manage the IsSelected property of the items in the collection.  If you want to a
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1__ctor_System_Collections_ObjectModel_ObservableCollection__0___0_.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.%23ctor(System.Collections.ObjectModel.ObservableCollection%7B%600%7D%2C%600)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L69">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L45">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1__ctor_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.#ctor*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1__ctor_System_Collections_ObjectModel_ObservableCollection__0___0_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.#ctor(System.Collections.ObjectModel.ObservableCollection{`0},`0)">SelectableCollectionViewModel(ObservableCollection&lt;T&gt;, T)</h4>
@@ -267,7 +268,7 @@ manage the IsSelected property of the items in the collection.  If you want to a
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_ItemsPropertyName.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.ItemsPropertyName%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L156">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L139">View Source</a>
   </span>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_ItemsPropertyName" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.ItemsPropertyName">ItemsPropertyName</h4>
   <div class="markdown level1 summary"></div>
@@ -303,7 +304,7 @@ manage the IsSelected property of the items in the collection.  If you want to a
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected ObservableCollection&lt;T&gt;? _Items</code></pre>
+    <pre><code class="lang-csharp hljs">protected ObservableCollection&lt;T&gt; _Items</code></pre>
   </div>
   <h5 class="fieldValue">Field Value</h5>
   <table class="table table-bordered table-condensed">
@@ -327,7 +328,7 @@ manage the IsSelected property of the items in the collection.  If you want to a
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_AllowMultipleSelections.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.AllowMultipleSelections%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L371">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L354">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_AllowMultipleSelections_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.AllowMultipleSelections*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_AllowMultipleSelections" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.AllowMultipleSelections">AllowMultipleSelections</h4>
@@ -358,7 +359,7 @@ manage the IsSelected property of the items in the collection.  If you want to a
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_Count.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.Count%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L346">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L339">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_Count_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Count*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_Count" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Count">Count</h4>
@@ -389,7 +390,7 @@ manage the IsSelected property of the items in the collection.  If you want to a
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_HasOnItemSelectedSubscriber.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.HasOnItemSelectedSubscriber%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L27">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L62">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_HasOnItemSelectedSubscriber_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.HasOnItemSelectedSubscriber*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_HasOnItemSelectedSubscriber" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.HasOnItemSelectedSubscriber">HasOnItemSelectedSubscriber</h4>
@@ -420,7 +421,7 @@ manage the IsSelected property of the items in the collection.  If you want to a
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_IsEnabled.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.IsEnabled%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L410">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L393">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_IsEnabled_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.IsEnabled*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_IsEnabled" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.IsEnabled">IsEnabled</h4>
@@ -451,7 +452,7 @@ manage the IsSelected property of the items in the collection.  If you want to a
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_IsValid.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.IsValid%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L391">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L374">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_IsValid_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.IsValid*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_IsValid" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.IsValid">IsValid</h4>
@@ -483,7 +484,7 @@ NOTE: this property does not do any validation, it is just a flag that can be us
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_Items.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.Items%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L161">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L144">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_Items_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Items*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_Items" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Items">Items</h4>
@@ -514,7 +515,7 @@ NOTE: this property does not do any validation, it is just a flag that can be us
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_SelectedItem.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.SelectedItem%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L276">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L263">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_SelectedItem_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.SelectedItem*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_SelectedItem" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.SelectedItem">SelectedItem</h4>
@@ -547,7 +548,7 @@ NOTE: this property does not do any validation, it is just a flag that can be us
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_Add__0_.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.Add(%600)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L127">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L110">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_Add_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Add*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_Add__0_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Add(`0)">Add(T)</h4>
@@ -595,7 +596,7 @@ NOTE: this property does not do any validation, it is just a flag that can be us
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_Clear.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.Clear%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L114">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L97">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_Clear_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Clear*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_Clear" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Clear">Clear()</h4>
@@ -611,7 +612,7 @@ NOTE: this property does not do any validation, it is just a flag that can be us
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_GetSelectedItems.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.GetSelectedItems%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L261">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L248">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_GetSelectedItems_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.GetSelectedItems*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_GetSelectedItems" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.GetSelectedItems">GetSelectedItems()</h4>
@@ -643,7 +644,7 @@ NOTE: this property does not do any validation, it is just a flag that can be us
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_Initialize_System_Collections_Generic_IEnumerable__0__.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.Initialize(System.Collections.Generic.IEnumerable%7B%600%7D)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L88">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L89">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_Initialize_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Initialize*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_Initialize_System_Collections_Generic_IEnumerable__0__" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Initialize(System.Collections.Generic.IEnumerable{`0})">Initialize(IEnumerable&lt;T&gt;)</h4>
@@ -676,7 +677,7 @@ NOTE: this property does not do any validation, it is just a flag that can be us
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_OnItemPropertyChanged_System_Object_System_ComponentModel_PropertyChangedEventArgs_.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.OnItemPropertyChanged(System.Object%2CSystem.ComponentModel.PropertyChangedEventArgs)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L223">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L210">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_OnItemPropertyChanged_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.OnItemPropertyChanged*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_OnItemPropertyChanged_System_Object_System_ComponentModel_PropertyChangedEventArgs_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)">OnItemPropertyChanged(object?, PropertyChangedEventArgs)</h4>
@@ -710,42 +711,10 @@ NOTE: this property does not do any validation, it is just a flag that can be us
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_System_Boolean_.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.RefreshSelectedItem(System.Boolean)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L95">View Source</a>
-  </span>
-  <a id="Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.RefreshSelectedItem*"></a>
-  <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_RefreshSelectedItem_System_Boolean_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.RefreshSelectedItem(System.Boolean)">RefreshSelectedItem(bool)</h4>
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected void RefreshSelectedItem(bool directAssign = false)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><span class="parametername">directAssign</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_Remove__0_.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.Remove(%600)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L144">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L127">View Source</a>
   </span>
   <a id="Benday_Presentation_SelectableCollectionViewModel_1_Remove_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Remove*"></a>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_Remove__0_" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.Remove(`0)">Remove(T)</h4>
@@ -795,7 +764,7 @@ NOTE: this property does not do any validation, it is just a flag that can be us
     <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_SelectableCollectionViewModel_1_OnItemSelected.md&amp;value=---%0Auid%3A%20Benday.Presentation.SelectableCollectionViewModel%601.OnItemSelected%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L38">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/SelectableCollectionViewModel.cs/#L73">View Source</a>
   </span>
   <h4 id="Benday_Presentation_SelectableCollectionViewModel_1_OnItemSelected" data-uid="Benday.Presentation.SelectableCollectionViewModel`1.OnItemSelected">OnItemSelected</h4>
   <div class="markdown level1 summary"><p>Event that is raised when an item is selected.</p>
