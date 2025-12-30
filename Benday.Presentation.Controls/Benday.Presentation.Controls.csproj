@@ -17,23 +17,25 @@
     <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <Authors>benday</Authors>
-    <Copyright>2024</Copyright>
+    <Authors>Benjamin Day Consulting, Inc.</Authors>
+    <Copyright>2024-2025</Copyright>
     <PackageProjectUrl>https://github.com/benday-inc/mvvm-presentation</PackageProjectUrl>
     <PackageIcon>bdc_mark_128_128.png</PackageIcon>
     <PackageReadmeFile>README-for-nuget-controls.md</PackageReadmeFile>
-    <Description>A collection of reusable controls for displaying and editing data in an model-view-viewmodel (MVVM) application that uses MAUI .NET. These controls use the MVVM utilities in the Benday.Presentation library.</Description>
+    <Description>Ready-to-use .NET MAUI controls for MVVM apps including TextboxField, ComboboxField, ListboxField, and LabelField. Bind entire ViewModelField objects for automatic label, validation, and visibility support. Works with Benday.Presentation toolkit.</Description>
     <RepositoryUrl>https://github.com/benday-inc/mvvm-presentation</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>MAUI;MVVM;ViewModel;Xamarin;dotnet;mobile;iOS;Android;macOS;Windows;data-binding;forms;controls;UI</PackageTags>
     <Configurations>Debug;Release;Debug-nuget-pkgs</Configurations>
-    <Title>MVVM Presentation Controls</Title>
-    <Version>1.2.3</Version>
+    <Title>Benday.Presentation.Controls - MAUI MVVM Controls</Title>
+    <Version>2.0.0</Version>
     <PackageReleaseNotes>
-      v1.2.3 - Fixed bug where SelectableCollection was setting the wrong selected item if an item was already selected
-      v1.2.1 - Fixed stack overflow exception in SelectableCollectionViewModel
-      v1.2 - Fixed a nasty bug in SelectableCollectionViewModel where the wrong interface was being checked for IsSelected value changes
-      v1.1 - Multi select list view model
-      v1.0 - Initial release
+v2.0.0 - .NET 10 support
+v1.2.3 - Fixed bug where SelectableCollection was setting the wrong selected item if an item was already selected
+v1.2.1 - Fixed stack overflow exception in SelectableCollectionViewModel
+v1.2 - Fixed a nasty bug in SelectableCollectionViewModel where the wrong interface was being checked for IsSelected value changes
+v1.1 - Multi select list view model
+v1.0 - Initial release
     </PackageReleaseNotes>
   </PropertyGroup>
 
