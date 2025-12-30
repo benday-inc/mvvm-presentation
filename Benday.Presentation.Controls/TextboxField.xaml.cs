@@ -16,6 +16,9 @@ namespace Benday.Presentation.Controls;
 /// </summary>
 public partial class TextboxField : ContentView, ILabeledField
 {
+    /// <summary>
+    /// Initializes a new instance of the TextboxField control.
+    /// </summary>
     public TextboxField()
     {
         InitializeComponent();
@@ -26,6 +29,9 @@ public partial class TextboxField : ContentView, ILabeledField
 
     }
 
+    /// <summary>
+    /// Gets or sets the label text for this field.
+    /// </summary>
     public string LabelText
     {
         get
@@ -38,6 +44,10 @@ public partial class TextboxField : ContentView, ILabeledField
         }
     }
 
+    /// <summary>
+    /// Sets the label text for this field.
+    /// </summary>
+    /// <param name="value">The label text value to set.</param>
     public void SetLabelText(string value)
     {
         if (value == null)
@@ -52,6 +62,9 @@ public partial class TextboxField : ContentView, ILabeledField
         }
     }
 
+    /// <summary>
+    /// Bindable property for the label text.
+    /// </summary>
     public static readonly BindableProperty LabelTextProperty =
         BindableProperty.Create(
             propertyName: nameof(LabelText),

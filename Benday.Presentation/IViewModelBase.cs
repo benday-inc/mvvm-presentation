@@ -9,6 +9,9 @@ namespace Benday.Presentation;
 /// </summary>
 public interface IViewModelBase : INotifyPropertyChanged
 {
+    /// <summary>
+    /// Event raised when the view model requests a message box to be shown to the user.
+    /// </summary>
     event MessageBoxEventHandler MessageBoxRequested;
 }
 

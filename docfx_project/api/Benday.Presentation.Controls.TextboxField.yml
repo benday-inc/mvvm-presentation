@@ -312,10 +312,12 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
     path: ../Benday.Presentation.Controls/TextboxField.xaml.cs
-    startLine: 18
+    startLine: 21
   assemblies:
   - Benday.Presentation.Controls
   namespace: Benday.Presentation.Controls
+  summary: Initializes a new instance of the TextboxField control.
+  example: []
   syntax:
     content: public TextboxField()
     content.vb: Public Sub New()
@@ -341,10 +343,12 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: LabelText
     path: ../Benday.Presentation.Controls/TextboxField.xaml.cs
-    startLine: 28
+    startLine: 34
   assemblies:
   - Benday.Presentation.Controls
   namespace: Benday.Presentation.Controls
+  summary: Gets or sets the label text for this field.
+  example: []
   syntax:
     content: public string LabelText { get; set; }
     parameters: []
@@ -370,18 +374,18 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SetLabelText
     path: ../Benday.Presentation.Controls/TextboxField.xaml.cs
-    startLine: 40
+    startLine: 50
   assemblies:
   - Benday.Presentation.Controls
   namespace: Benday.Presentation.Controls
-  summary: Sets the label text.
+  summary: Sets the label text for this field.
   example: []
   syntax:
     content: public void SetLabelText(string value)
     parameters:
     - id: value
       type: System.String
-      description: ''
+      description: The label text value to set.
     content.vb: Public Sub SetLabelText(value As String)
   overload: Benday.Presentation.Controls.TextboxField.SetLabelText*
   implements:
@@ -407,10 +411,12 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: LabelTextProperty
     path: ../Benday.Presentation.Controls/TextboxField.xaml.cs
-    startLine: 54
+    startLine: 67
   assemblies:
   - Benday.Presentation.Controls
   namespace: Benday.Presentation.Controls
+  summary: Bindable property for the label text.
+  example: []
   syntax:
     content: public static readonly BindableProperty LabelTextProperty
     return:

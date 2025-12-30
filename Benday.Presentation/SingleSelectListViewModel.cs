@@ -10,11 +10,19 @@ namespace Benday.Presentation;
 public class SingleSelectListViewModel : SelectableCollectionViewModel<ISelectableItem>,
     IVisibleField
 {
+    /// <summary>
+    /// Initializes a new instance of the SingleSelectListViewModel class with an empty collection.
+    /// </summary>
     protected SingleSelectListViewModel() : base()
     {
         IsVisible = true;
     }
 
+    /// <summary>
+    /// Initializes a new instance of the SingleSelectListViewModel class with the specified items.
+    /// </summary>
+    /// <param name="values">The items to populate the collection with.</param>
+    /// <exception cref="ArgumentNullException">Thrown when values is null.</exception>
     public SingleSelectListViewModel(IEnumerable<ISelectableItem> values)
         : this(new ObservableCollection<ISelectableItem>(values))
     {
@@ -24,6 +32,12 @@ public class SingleSelectListViewModel : SelectableCollectionViewModel<ISelectab
         IsVisible = true;
     }
 
+    /// <summary>
+    /// Initializes a new instance of the SingleSelectListViewModel class with the specified items and a selected item.
+    /// </summary>
+    /// <param name="values">The items to populate the collection with.</param>
+    /// <param name="selectedItem">The item to select initially.</param>
+    /// <exception cref="ArgumentNullException">Thrown when values or selectedItem is null.</exception>
     public SingleSelectListViewModel(IEnumerable<ISelectableItem> values, ISelectableItem selectedItem)
         : this(new ObservableCollection<ISelectableItem>(values), selectedItem)
     {
@@ -35,11 +49,20 @@ public class SingleSelectListViewModel : SelectableCollectionViewModel<ISelectab
         IsVisible = true;
     }
 
+    /// <summary>
+    /// Initializes a new instance of the SingleSelectListViewModel class with an existing ObservableCollection.
+    /// </summary>
+    /// <param name="values">The ObservableCollection to use as the backing collection.</param>
     public SingleSelectListViewModel(ObservableCollection<ISelectableItem> values) : base(values)
     {
         IsVisible = true;
     }
 
+    /// <summary>
+    /// Initializes a new instance of the SingleSelectListViewModel class with an existing ObservableCollection and a selected item.
+    /// </summary>
+    /// <param name="values">The ObservableCollection to use as the backing collection.</param>
+    /// <param name="selectedItem">The item to select initially.</param>
     public SingleSelectListViewModel(ObservableCollection<ISelectableItem> values, ISelectableItem selectedItem)
         : base(values, selectedItem)
     {

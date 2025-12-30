@@ -67,15 +67,18 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: RaisePropertyChanged
     path: ../Benday.Presentation/ViewModelBase.cs
-    startLine: 11
+    startLine: 15
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
+  summary: Raises the PropertyChanged event for the specified property name.
+  example: []
   syntax:
     content: public void RaisePropertyChanged(string propertyName)
     parameters:
     - id: propertyName
       type: System.String
+      description: The name of the property that changed.
     content.vb: Public Sub RaisePropertyChanged(propertyName As String)
   overload: Benday.Presentation.ViewModelBase.RaisePropertyChanged*
   nameWithType.vb: ViewModelBase.RaisePropertyChanged(String)
@@ -99,11 +102,11 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: PropertyChanged
     path: ../Benday.Presentation/ViewModelBase.cs
-    startLine: 24
+    startLine: 31
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
-  summary: Occurs when a property value changes.
+  summary: Event raised when a property value changes.
   example: []
   syntax:
     content: public event PropertyChangedEventHandler? PropertyChanged
@@ -130,10 +133,12 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: HasPropertyChangedSubscriber
     path: ../Benday.Presentation/ViewModelBase.cs
-    startLine: 26
+    startLine: 36
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
+  summary: Gets a value indicating whether there is a subscriber to the PropertyChanged event.
+  example: []
   syntax:
     content: public bool HasPropertyChangedSubscriber { get; }
     parameters: []

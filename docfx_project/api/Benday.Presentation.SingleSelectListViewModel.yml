@@ -93,10 +93,12 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 12
+    startLine: 15
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
+  summary: Initializes a new instance of the SingleSelectListViewModel class with an empty collection.
+  example: []
   syntax:
     content: protected SingleSelectListViewModel()
     content.vb: Protected Sub New()
@@ -122,17 +124,24 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 17
+    startLine: 25
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
+  summary: Initializes a new instance of the SingleSelectListViewModel class with the specified items.
+  example: []
   syntax:
     content: public SingleSelectListViewModel(IEnumerable<ISelectableItem> values)
     parameters:
     - id: values
       type: System.Collections.Generic.IEnumerable{Benday.Presentation.ISelectableItem}
+      description: The items to populate the collection with.
     content.vb: Public Sub New(values As IEnumerable(Of ISelectableItem))
   overload: Benday.Presentation.SingleSelectListViewModel.#ctor*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: Thrown when values is null.
   nameWithType.vb: SingleSelectListViewModel.New(IEnumerable(Of ISelectableItem))
   fullName.vb: Benday.Presentation.SingleSelectListViewModel.New(System.Collections.Generic.IEnumerable(Of Benday.Presentation.ISelectableItem))
   name.vb: New(IEnumerable(Of ISelectableItem))
@@ -154,19 +163,27 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 26
+    startLine: 40
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
+  summary: Initializes a new instance of the SingleSelectListViewModel class with the specified items and a selected item.
+  example: []
   syntax:
     content: public SingleSelectListViewModel(IEnumerable<ISelectableItem> values, ISelectableItem selectedItem)
     parameters:
     - id: values
       type: System.Collections.Generic.IEnumerable{Benday.Presentation.ISelectableItem}
+      description: The items to populate the collection with.
     - id: selectedItem
       type: Benday.Presentation.ISelectableItem
+      description: The item to select initially.
     content.vb: Public Sub New(values As IEnumerable(Of ISelectableItem), selectedItem As ISelectableItem)
   overload: Benday.Presentation.SingleSelectListViewModel.#ctor*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: Thrown when values or selectedItem is null.
   nameWithType.vb: SingleSelectListViewModel.New(IEnumerable(Of ISelectableItem), ISelectableItem)
   fullName.vb: Benday.Presentation.SingleSelectListViewModel.New(System.Collections.Generic.IEnumerable(Of Benday.Presentation.ISelectableItem), Benday.Presentation.ISelectableItem)
   name.vb: New(IEnumerable(Of ISelectableItem), ISelectableItem)
@@ -188,15 +205,18 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 37
+    startLine: 55
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
+  summary: Initializes a new instance of the SingleSelectListViewModel class with an existing ObservableCollection.
+  example: []
   syntax:
     content: public SingleSelectListViewModel(ObservableCollection<ISelectableItem> values)
     parameters:
     - id: values
       type: System.Collections.ObjectModel.ObservableCollection{Benday.Presentation.ISelectableItem}
+      description: The ObservableCollection to use as the backing collection.
     content.vb: Public Sub New(values As ObservableCollection(Of ISelectableItem))
   overload: Benday.Presentation.SingleSelectListViewModel.#ctor*
   nameWithType.vb: SingleSelectListViewModel.New(ObservableCollection(Of ISelectableItem))
@@ -220,17 +240,21 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 42
+    startLine: 65
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
+  summary: Initializes a new instance of the SingleSelectListViewModel class with an existing ObservableCollection and a selected item.
+  example: []
   syntax:
     content: public SingleSelectListViewModel(ObservableCollection<ISelectableItem> values, ISelectableItem selectedItem)
     parameters:
     - id: values
       type: System.Collections.ObjectModel.ObservableCollection{Benday.Presentation.ISelectableItem}
+      description: The ObservableCollection to use as the backing collection.
     - id: selectedItem
       type: Benday.Presentation.ISelectableItem
+      description: The item to select initially.
     content.vb: Public Sub New(values As ObservableCollection(Of ISelectableItem), selectedItem As ISelectableItem)
   overload: Benday.Presentation.SingleSelectListViewModel.#ctor*
   nameWithType.vb: SingleSelectListViewModel.New(ObservableCollection(Of ISelectableItem), ISelectableItem)
@@ -254,7 +278,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Initialize
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 52
+    startLine: 75
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -290,7 +314,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectByText
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 64
+    startLine: 87
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -328,7 +352,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: GetByValue
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 78
+    startLine: 101
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -364,7 +388,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectByValue
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 91
+    startLine: 114
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -399,7 +423,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectByValue
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 100
+    startLine: 123
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -434,7 +458,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsVisible
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 111
+    startLine: 134
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -467,7 +491,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ValidationMessage
     path: ../Benday.Presentation/SingleSelectListViewModel.cs
-    startLine: 131
+    startLine: 154
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -1351,6 +1375,13 @@ references:
   nameWithType.vb: SingleSelectListViewModel.New
   fullName.vb: Benday.Presentation.SingleSelectListViewModel.New
   name.vb: New
+- uid: System.ArgumentNullException
+  commentId: T:System.ArgumentNullException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentnullexception
+  name: ArgumentNullException
+  nameWithType: ArgumentNullException
+  fullName: System.ArgumentNullException
 - uid: System.Collections.Generic.IEnumerable{Benday.Presentation.ISelectableItem}
   commentId: T:System.Collections.Generic.IEnumerable{Benday.Presentation.ISelectableItem}
   parent: System.Collections.Generic

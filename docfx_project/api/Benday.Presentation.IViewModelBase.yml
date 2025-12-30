@@ -49,10 +49,12 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: MessageBoxRequested
     path: ../Benday.Presentation/IViewModelBase.cs
-    startLine: 11
+    startLine: 14
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
+  summary: Event raised when the view model requests a message box to be shown to the user.
+  example: []
   syntax:
     content: event MessageBoxEventHandler MessageBoxRequested
     return:
