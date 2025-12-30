@@ -82,6 +82,9 @@ executes it when the command is invoked. If the action throws an exception, the 
 </section>
       <h4><a class="xref" href="Benday.Presentation.FilterableListViewModel-1.html">FilterableListViewModel&lt;T&gt;</a></h4>
       <section></section>
+      <h4><a class="xref" href="Benday.Presentation.ItemSelectedEventArgs-1.html">ItemSelectedEventArgs&lt;T&gt;</a></h4>
+      <section><p>Event arguments for the item selected event. Contains the selected item.</p>
+</section>
       <h4><a class="xref" href="Benday.Presentation.MessageBoxEventArgs.html">MessageBoxEventArgs</a></h4>
       <section><p>Event arguments for requesting that a message box to be shown to the user.</p>
 </section>
@@ -93,6 +96,10 @@ This implementation uses the Shell.Current.CurrentPage.DisplayAlertAsync() metho
       <section></section>
       <h4><a class="xref" href="Benday.Presentation.MessagingViewModelBase.html">MessagingViewModelBase</a></h4>
       <section><p>Base class for a view model that might need to show a message box to the user.</p>
+</section>
+      <h4><a class="xref" href="Benday.Presentation.MoveEventArgs-1.html">MoveEventArgs&lt;T&gt;</a></h4>
+      <section><p>Event arguments for item move operations in a SelectableCollectionViewModel.
+Contains the original and target indices of the moved item.</p>
 </section>
       <h4><a class="xref" href="Benday.Presentation.MultiSelectListViewModel.html">MultiSelectListViewModel</a></h4>
       <section></section>
@@ -153,8 +160,15 @@ This interface provides a way to get the text and value of the item when using c
     <h3 id="delegates">
 Delegates
 </h3>
+      <h4><a class="xref" href="Benday.Presentation.ItemSelectedEventHandler-1.html">ItemSelectedEventHandler&lt;T&gt;</a></h4>
+      <section><p>Delegate for handling item selected events in a SelectableCollectionViewModel.</p>
+</section>
       <h4><a class="xref" href="Benday.Presentation.MessageBoxEventHandler.html">MessageBoxEventHandler</a></h4>
       <section><p>Delegate for requesting a message box to be shown to the user.</p>
+</section>
+      <h4><a class="xref" href="Benday.Presentation.SelectableCollectionViewModel-1.BeforeSetSelectedItemDelegate.html">SelectableCollectionViewModel&lt;T&gt;.BeforeSetSelectedItemDelegate</a></h4>
+      <section><p>Delegate for intercepting selected item changes before they are applied.
+Return false to cancel the selection change.</p>
 </section>
 
 

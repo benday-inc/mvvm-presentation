@@ -9,16 +9,22 @@ items:
   - Benday.Presentation.SelectableCollectionViewModel`1.#ctor(System.Collections.ObjectModel.ObservableCollection{`0})
   - Benday.Presentation.SelectableCollectionViewModel`1.#ctor(System.Collections.ObjectModel.ObservableCollection{`0},`0)
   - Benday.Presentation.SelectableCollectionViewModel`1.Add(`0)
+  - Benday.Presentation.SelectableCollectionViewModel`1.AfterMove
   - Benday.Presentation.SelectableCollectionViewModel`1.AllowMultipleSelections
+  - Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem
   - Benday.Presentation.SelectableCollectionViewModel`1.Clear
   - Benday.Presentation.SelectableCollectionViewModel`1.Count
   - Benday.Presentation.SelectableCollectionViewModel`1.GetSelectedItems
   - Benday.Presentation.SelectableCollectionViewModel`1.HasOnItemSelectedSubscriber
+  - Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected
+  - Benday.Presentation.SelectableCollectionViewModel`1.IndexOf(`0)
   - Benday.Presentation.SelectableCollectionViewModel`1.Initialize(System.Collections.Generic.IEnumerable{`0})
   - Benday.Presentation.SelectableCollectionViewModel`1.IsEnabled
   - Benday.Presentation.SelectableCollectionViewModel`1.IsValid
   - Benday.Presentation.SelectableCollectionViewModel`1.Items
   - Benday.Presentation.SelectableCollectionViewModel`1.ItemsPropertyName
+  - Benday.Presentation.SelectableCollectionViewModel`1.Move(System.Int32,System.Int32)
+  - Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove(System.Int32,System.Int32)
   - Benday.Presentation.SelectableCollectionViewModel`1.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   - Benday.Presentation.SelectableCollectionViewModel`1.OnItemSelected
   - Benday.Presentation.SelectableCollectionViewModel`1.Remove(`0)
@@ -38,7 +44,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectableCollectionViewModel
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 13
+    startLine: 14
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -65,6 +71,7 @@ items:
   - Benday.Presentation.ViewModelBase.RaisePropertyChanged(System.String)
   - Benday.Presentation.ViewModelBase.PropertyChanged
   - Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  - Benday.Presentation.ViewModelBase.DebuggingTag
   - System.Object.Equals(System.Object)
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.GetHashCode
@@ -93,7 +100,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: _Items
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 15
+    startLine: 16
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -122,7 +129,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 17
+    startLine: 18
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -151,7 +158,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 29
+    startLine: 30
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -190,7 +197,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 44
+    startLine: 45
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -232,7 +239,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: HasOnItemSelectedSubscriber
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 61
+    startLine: 62
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -265,17 +272,17 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: OnItemSelected
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 72
+    startLine: 73
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
   summary: Event that is raised when an item is selected.
   example: []
   syntax:
-    content: public event EventHandler? OnItemSelected
+    content: public event ItemSelectedEventHandler<T>? OnItemSelected
     return:
-      type: System.EventHandler
-    content.vb: Public Event OnItemSelected As EventHandler
+      type: Benday.Presentation.ItemSelectedEventHandler{{T}}
+    content.vb: Public Event OnItemSelected As ItemSelectedEventHandler(Of T)
   nameWithType.vb: SelectableCollectionViewModel(Of T).OnItemSelected
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).OnItemSelected
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.Initialize(System.Collections.Generic.IEnumerable{`0})
@@ -296,7 +303,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Initialize
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 88
+    startLine: 87
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -331,7 +338,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Clear
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 96
+    startLine: 95
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -361,7 +368,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Add
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 109
+    startLine: 108
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -399,7 +406,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Remove
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 126
+    startLine: 125
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -533,7 +540,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: GetSelectedItems
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 247
+    startLine: 237
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -566,7 +573,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectedItem
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 262
+    startLine: 252
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -599,7 +606,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Count
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 338
+    startLine: 340
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -632,7 +639,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: AllowMultipleSelections
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 353
+    startLine: 355
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -647,6 +654,42 @@ items:
   overload: Benday.Presentation.SelectableCollectionViewModel`1.AllowMultipleSelections*
   nameWithType.vb: SelectableCollectionViewModel(Of T).AllowMultipleSelections
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).AllowMultipleSelections
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected
+  id: IgnoreRequestsToSetNullValuesAsSelected
+  parent: Benday.Presentation.SelectableCollectionViewModel`1
+  langs:
+  - csharp
+  - vb
+  name: IgnoreRequestsToSetNullValuesAsSelected
+  nameWithType: SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  type: Property
+  source:
+    remote:
+      path: Benday.Presentation/SelectableCollectionViewModel.cs
+      branch: master
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: IgnoreRequestsToSetNullValuesAsSelected
+    path: ../Benday.Presentation/SelectableCollectionViewModel.cs
+    startLine: 372
+  assemblies:
+  - Benday.Presentation
+  namespace: Benday.Presentation
+  summary: >-
+    Gets or sets a value indicating whether requests to set null values as the selected item should be ignored.
+
+    When true, setting SelectedItem to null will have no effect. Default is false.
+  example: []
+  syntax:
+    content: public bool IgnoreRequestsToSetNullValuesAsSelected { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IgnoreRequestsToSetNullValuesAsSelected As Boolean
+  overload: Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected*
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.IsValid
   commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.IsValid
   id: IsValid
@@ -665,7 +708,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsValid
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 373
+    startLine: 381
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -701,7 +744,7 @@ items:
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsEnabled
     path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 392
+    startLine: 403
   assemblies:
   - Benday.Presentation
   namespace: Benday.Presentation
@@ -716,6 +759,186 @@ items:
   overload: Benday.Presentation.SelectableCollectionViewModel`1.IsEnabled*
   nameWithType.vb: SelectableCollectionViewModel(Of T).IsEnabled
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IsEnabled
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem
+  id: BeforeSetSelectedItem
+  parent: Benday.Presentation.SelectableCollectionViewModel`1
+  langs:
+  - csharp
+  - vb
+  name: BeforeSetSelectedItem
+  nameWithType: SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  type: Property
+  source:
+    remote:
+      path: Benday.Presentation/SelectableCollectionViewModel.cs
+      branch: master
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: BeforeSetSelectedItem
+    path: ../Benday.Presentation/SelectableCollectionViewModel.cs
+    startLine: 429
+  assemblies:
+  - Benday.Presentation
+  namespace: Benday.Presentation
+  summary: >-
+    Gets or sets a delegate that is called before the selected item is changed.
+
+    Return false from the delegate to cancel the selection change.
+  example: []
+  syntax:
+    content: public SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate? BeforeSetSelectedItem { get; set; }
+    parameters: []
+    return:
+      type: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+    content.vb: Public Property BeforeSetSelectedItem As SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+  overload: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem*
+  nameWithType.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.IndexOf(`0)
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.IndexOf(`0)
+  id: IndexOf(`0)
+  parent: Benday.Presentation.SelectableCollectionViewModel`1
+  langs:
+  - csharp
+  - vb
+  name: IndexOf(T)
+  nameWithType: SelectableCollectionViewModel<T>.IndexOf(T)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IndexOf(T)
+  type: Method
+  source:
+    remote:
+      path: Benday.Presentation/SelectableCollectionViewModel.cs
+      branch: master
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: IndexOf
+    path: ../Benday.Presentation/SelectableCollectionViewModel.cs
+    startLine: 436
+  assemblies:
+  - Benday.Presentation
+  namespace: Benday.Presentation
+  summary: Returns the index of the specified item in the collection.
+  example: []
+  syntax:
+    content: public int IndexOf(T item)
+    parameters:
+    - id: item
+      type: '{T}'
+      description: The item to locate.
+    return:
+      type: System.Int32
+      description: The zero-based index of the item, or -1 if not found.
+    content.vb: Public Function IndexOf(item As T) As Integer
+  overload: Benday.Presentation.SelectableCollectionViewModel`1.IndexOf*
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IndexOf(T)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IndexOf(T)
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.AfterMove
+  commentId: E:Benday.Presentation.SelectableCollectionViewModel`1.AfterMove
+  id: AfterMove
+  parent: Benday.Presentation.SelectableCollectionViewModel`1
+  langs:
+  - csharp
+  - vb
+  name: AfterMove
+  nameWithType: SelectableCollectionViewModel<T>.AfterMove
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.AfterMove
+  type: Event
+  source:
+    remote:
+      path: Benday.Presentation/SelectableCollectionViewModel.cs
+      branch: master
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: AfterMove
+    path: ../Benday.Presentation/SelectableCollectionViewModel.cs
+    startLine: 444
+  assemblies:
+  - Benday.Presentation
+  namespace: Benday.Presentation
+  summary: Event raised after an item has been moved within the collection.
+  example: []
+  syntax:
+    content: public event EventHandler<MoveEventArgs<T>>? AfterMove
+    return:
+      type: System.EventHandler{Benday.Presentation.MoveEventArgs{{T}}}
+    content.vb: Public Event AfterMove As EventHandler(Of MoveEventArgs(Of T))
+  nameWithType.vb: SelectableCollectionViewModel(Of T).AfterMove
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).AfterMove
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.Move(System.Int32,System.Int32)
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.Move(System.Int32,System.Int32)
+  id: Move(System.Int32,System.Int32)
+  parent: Benday.Presentation.SelectableCollectionViewModel`1
+  langs:
+  - csharp
+  - vb
+  name: Move(int, int)
+  nameWithType: SelectableCollectionViewModel<T>.Move(int, int)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.Move(int, int)
+  type: Method
+  source:
+    remote:
+      path: Benday.Presentation/SelectableCollectionViewModel.cs
+      branch: master
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: Move
+    path: ../Benday.Presentation/SelectableCollectionViewModel.cs
+    startLine: 451
+  assemblies:
+  - Benday.Presentation
+  namespace: Benday.Presentation
+  summary: Moves an item from one position to another in the collection.
+  example: []
+  syntax:
+    content: public void Move(int draggedIndex, int targetIndex)
+    parameters:
+    - id: draggedIndex
+      type: System.Int32
+      description: The current index of the item to move.
+    - id: targetIndex
+      type: System.Int32
+      description: The index to move the item to.
+    content.vb: Public Sub Move(draggedIndex As Integer, targetIndex As Integer)
+  overload: Benday.Presentation.SelectableCollectionViewModel`1.Move*
+  nameWithType.vb: SelectableCollectionViewModel(Of T).Move(Integer, Integer)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).Move(Integer, Integer)
+  name.vb: Move(Integer, Integer)
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove(System.Int32,System.Int32)
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove(System.Int32,System.Int32)
+  id: OnAfterMove(System.Int32,System.Int32)
+  parent: Benday.Presentation.SelectableCollectionViewModel`1
+  langs:
+  - csharp
+  - vb
+  name: OnAfterMove(int, int)
+  nameWithType: SelectableCollectionViewModel<T>.OnAfterMove(int, int)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.OnAfterMove(int, int)
+  type: Method
+  source:
+    remote:
+      path: Benday.Presentation/SelectableCollectionViewModel.cs
+      branch: master
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: OnAfterMove
+    path: ../Benday.Presentation/SelectableCollectionViewModel.cs
+    startLine: 462
+  assemblies:
+  - Benday.Presentation
+  namespace: Benday.Presentation
+  summary: Raises the AfterMove event.
+  example: []
+  syntax:
+    content: protected virtual void OnAfterMove(int draggedIndex, int targetIndex)
+    parameters:
+    - id: draggedIndex
+      type: System.Int32
+      description: The original index of the moved item.
+    - id: targetIndex
+      type: System.Int32
+      description: The new index of the moved item.
+    content.vb: Protected Overridable Sub OnAfterMove(draggedIndex As Integer, targetIndex As Integer)
+  overload: Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove*
+  nameWithType.vb: SelectableCollectionViewModel(Of T).OnAfterMove(Integer, Integer)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).OnAfterMove(Integer, Integer)
+  name.vb: OnAfterMove(Integer, Integer)
 references:
 - uid: Benday.Presentation
   commentId: N:Benday.Presentation
@@ -810,6 +1033,13 @@ references:
   name: HasPropertyChangedSubscriber
   nameWithType: ViewModelBase.HasPropertyChangedSubscriber
   fullName: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+- uid: Benday.Presentation.ViewModelBase.DebuggingTag
+  commentId: P:Benday.Presentation.ViewModelBase.DebuggingTag
+  parent: Benday.Presentation.ViewModelBase
+  href: Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_DebuggingTag
+  name: DebuggingTag
+  nameWithType: ViewModelBase.DebuggingTag
+  fullName: Benday.Presentation.ViewModelBase.DebuggingTag
 - uid: System.Object.Equals(System.Object)
   commentId: M:System.Object.Equals(System.Object)
   parent: System.Object
@@ -1202,14 +1432,58 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
-- uid: System.EventHandler
-  commentId: T:System.EventHandler
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.eventhandler
-  name: EventHandler
-  nameWithType: EventHandler
-  fullName: System.EventHandler
+- uid: Benday.Presentation.ItemSelectedEventHandler{{T}}
+  commentId: T:Benday.Presentation.ItemSelectedEventHandler{`0}
+  parent: Benday.Presentation
+  definition: Benday.Presentation.ItemSelectedEventHandler`1
+  href: Benday.Presentation.ItemSelectedEventHandler-1.html
+  name: ItemSelectedEventHandler<T>
+  nameWithType: ItemSelectedEventHandler<T>
+  fullName: Benday.Presentation.ItemSelectedEventHandler<T>
+  nameWithType.vb: ItemSelectedEventHandler(Of T)
+  fullName.vb: Benday.Presentation.ItemSelectedEventHandler(Of T)
+  name.vb: ItemSelectedEventHandler(Of T)
+  spec.csharp:
+  - uid: Benday.Presentation.ItemSelectedEventHandler`1
+    name: ItemSelectedEventHandler
+    href: Benday.Presentation.ItemSelectedEventHandler-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: Benday.Presentation.ItemSelectedEventHandler`1
+    name: ItemSelectedEventHandler
+    href: Benday.Presentation.ItemSelectedEventHandler-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Benday.Presentation.ItemSelectedEventHandler`1
+  commentId: T:Benday.Presentation.ItemSelectedEventHandler`1
+  href: Benday.Presentation.ItemSelectedEventHandler-1.html
+  name: ItemSelectedEventHandler<T>
+  nameWithType: ItemSelectedEventHandler<T>
+  fullName: Benday.Presentation.ItemSelectedEventHandler<T>
+  nameWithType.vb: ItemSelectedEventHandler(Of T)
+  fullName.vb: Benday.Presentation.ItemSelectedEventHandler(Of T)
+  name.vb: ItemSelectedEventHandler(Of T)
+  spec.csharp:
+  - uid: Benday.Presentation.ItemSelectedEventHandler`1
+    name: ItemSelectedEventHandler
+    href: Benday.Presentation.ItemSelectedEventHandler-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: Benday.Presentation.ItemSelectedEventHandler`1
+    name: ItemSelectedEventHandler
+    href: Benday.Presentation.ItemSelectedEventHandler-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.Initialize*
   commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.Initialize
   href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Initialize_System_Collections_Generic_IEnumerable__0__
@@ -1478,6 +1752,14 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<T>.AllowMultipleSelections
   nameWithType.vb: SelectableCollectionViewModel(Of T).AllowMultipleSelections
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).AllowMultipleSelections
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected*
+  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IgnoreRequestsToSetNullValuesAsSelected
+  name: IgnoreRequestsToSetNullValuesAsSelected
+  nameWithType: SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.IsValid*
   commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.IsValid
   href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IsValid
@@ -1494,3 +1776,138 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IsEnabled
   nameWithType.vb: SelectableCollectionViewModel(Of T).IsEnabled
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IsEnabled
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem*
+  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_BeforeSetSelectedItem
+  name: BeforeSetSelectedItem
+  nameWithType: SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  nameWithType.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+  commentId: T:Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+  parent: Benday.Presentation
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html
+  name: SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  nameWithType: SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  nameWithType.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+  name.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+  spec.csharp:
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1
+    name: SelectableCollectionViewModel
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  - name: .
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+    name: BeforeSetSelectedItemDelegate
+    href: Benday.Presentation.SelectableCollectionViewModel-1.BeforeSetSelectedItemDelegate.html
+  spec.vb:
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1
+    name: SelectableCollectionViewModel
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: .
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+    name: BeforeSetSelectedItemDelegate
+    href: Benday.Presentation.SelectableCollectionViewModel-1.BeforeSetSelectedItemDelegate.html
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.IndexOf*
+  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.IndexOf
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IndexOf__0_
+  name: IndexOf
+  nameWithType: SelectableCollectionViewModel<T>.IndexOf
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IndexOf
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IndexOf
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IndexOf
+- uid: System.EventHandler{Benday.Presentation.MoveEventArgs{{T}}}
+  commentId: T:System.EventHandler{Benday.Presentation.MoveEventArgs{`0}}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<MoveEventArgs<T>>
+  nameWithType: EventHandler<MoveEventArgs<T>>
+  fullName: System.EventHandler<Benday.Presentation.MoveEventArgs<T>>
+  nameWithType.vb: EventHandler(Of MoveEventArgs(Of T))
+  fullName.vb: System.EventHandler(Of Benday.Presentation.MoveEventArgs(Of T))
+  name.vb: EventHandler(Of MoveEventArgs(Of T))
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Benday.Presentation.MoveEventArgs`1
+    name: MoveEventArgs
+    href: Benday.Presentation.MoveEventArgs-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Benday.Presentation.MoveEventArgs`1
+    name: MoveEventArgs
+    href: Benday.Presentation.MoveEventArgs-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: )
+- uid: System.EventHandler`1
+  commentId: T:System.EventHandler`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<TEventArgs>
+  nameWithType: EventHandler<TEventArgs>
+  fullName: System.EventHandler<TEventArgs>
+  nameWithType.vb: EventHandler(Of TEventArgs)
+  fullName.vb: System.EventHandler(Of TEventArgs)
+  name.vb: EventHandler(Of TEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - name: TEventArgs
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TEventArgs
+  - name: )
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.Move*
+  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.Move
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Move_System_Int32_System_Int32_
+  name: Move
+  nameWithType: SelectableCollectionViewModel<T>.Move
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.Move
+  nameWithType.vb: SelectableCollectionViewModel(Of T).Move
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).Move
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove*
+  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_OnAfterMove_System_Int32_System_Int32_
+  name: OnAfterMove
+  nameWithType: SelectableCollectionViewModel<T>.OnAfterMove
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.OnAfterMove
+  nameWithType.vb: SelectableCollectionViewModel(Of T).OnAfterMove
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).OnAfterMove

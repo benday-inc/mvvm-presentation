@@ -10,6 +10,7 @@ items:
   - Benday.Presentation.Controls.ListboxField
   - Benday.Presentation.Controls.PlatformClass1
   - Benday.Presentation.Controls.Resource
+  - Benday.Presentation.Controls.TextEditorField
   - Benday.Presentation.Controls.TextboxField
   langs:
   - csharp
@@ -57,6 +58,12 @@ references:
   name: TextboxField
   nameWithType: TextboxField
   fullName: Benday.Presentation.Controls.TextboxField
+- uid: Benday.Presentation.Controls.TextEditorField
+  commentId: T:Benday.Presentation.Controls.TextEditorField
+  href: Benday.Presentation.Controls.TextEditorField.html
+  name: TextEditorField
+  nameWithType: TextEditorField
+  fullName: Benday.Presentation.Controls.TextEditorField
 - uid: Benday.Presentation.Controls.Resource
   commentId: T:Benday.Presentation.Controls.Resource
   href: Benday.Presentation.Controls.Resource.html

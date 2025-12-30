@@ -1,0 +1,136 @@
+### YamlMime:ManagedReference
+items:
+- uid: Benday.Presentation.ItemSelectedEventHandler`1
+  commentId: T:Benday.Presentation.ItemSelectedEventHandler`1
+  id: ItemSelectedEventHandler`1
+  parent: Benday.Presentation
+  children: []
+  langs:
+  - csharp
+  - vb
+  name: ItemSelectedEventHandler<T>
+  nameWithType: ItemSelectedEventHandler<T>
+  fullName: Benday.Presentation.ItemSelectedEventHandler<T>
+  type: Delegate
+  source:
+    remote:
+      path: Benday.Presentation/ItemSelectedEventHandler.cs
+      branch: master
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: ItemSelectedEventHandler
+    path: ../Benday.Presentation/ItemSelectedEventHandler.cs
+    startLine: 11
+  assemblies:
+  - Benday.Presentation
+  namespace: Benday.Presentation
+  summary: Delegate for handling item selected events in a SelectableCollectionViewModel.
+  example: []
+  syntax:
+    content: public delegate void ItemSelectedEventHandler<T>(object sender, ItemSelectedEventArgs<T> e)
+    parameters:
+    - id: sender
+      type: System.Object
+      description: The source of the event.
+    - id: e
+      type: Benday.Presentation.ItemSelectedEventArgs{{T}}
+      description: Event arguments containing the selected item.
+    typeParameters:
+    - id: T
+      description: The type of item in the collection.
+    content.vb: Public Delegate Sub ItemSelectedEventHandler(Of T)(sender As Object, e As ItemSelectedEventArgs(Of T))
+  nameWithType.vb: ItemSelectedEventHandler(Of T)
+  fullName.vb: Benday.Presentation.ItemSelectedEventHandler(Of T)
+  name.vb: ItemSelectedEventHandler(Of T)
+references:
+- uid: Benday.Presentation
+  commentId: N:Benday.Presentation
+  href: Benday.html
+  name: Benday.Presentation
+  nameWithType: Benday.Presentation
+  fullName: Benday.Presentation
+  spec.csharp:
+  - uid: Benday
+    name: Benday
+    href: Benday.html
+  - name: .
+  - uid: Benday.Presentation
+    name: Presentation
+    href: Benday.Presentation.html
+  spec.vb:
+  - uid: Benday
+    name: Benday
+    href: Benday.html
+  - name: .
+  - uid: Benday.Presentation
+    name: Presentation
+    href: Benday.Presentation.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Benday.Presentation.ItemSelectedEventArgs{{T}}
+  commentId: T:Benday.Presentation.ItemSelectedEventArgs{`0}
+  parent: Benday.Presentation
+  definition: Benday.Presentation.ItemSelectedEventArgs`1
+  href: Benday.Presentation.ItemSelectedEventArgs-1.html
+  name: ItemSelectedEventArgs<T>
+  nameWithType: ItemSelectedEventArgs<T>
+  fullName: Benday.Presentation.ItemSelectedEventArgs<T>
+  nameWithType.vb: ItemSelectedEventArgs(Of T)
+  fullName.vb: Benday.Presentation.ItemSelectedEventArgs(Of T)
+  name.vb: ItemSelectedEventArgs(Of T)
+  spec.csharp:
+  - uid: Benday.Presentation.ItemSelectedEventArgs`1
+    name: ItemSelectedEventArgs
+    href: Benday.Presentation.ItemSelectedEventArgs-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: Benday.Presentation.ItemSelectedEventArgs`1
+    name: ItemSelectedEventArgs
+    href: Benday.Presentation.ItemSelectedEventArgs-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Benday.Presentation.ItemSelectedEventArgs`1
+  commentId: T:Benday.Presentation.ItemSelectedEventArgs`1
+  href: Benday.Presentation.ItemSelectedEventArgs-1.html
+  name: ItemSelectedEventArgs<T>
+  nameWithType: ItemSelectedEventArgs<T>
+  fullName: Benday.Presentation.ItemSelectedEventArgs<T>
+  nameWithType.vb: ItemSelectedEventArgs(Of T)
+  fullName.vb: Benday.Presentation.ItemSelectedEventArgs(Of T)
+  name.vb: ItemSelectedEventArgs(Of T)
+  spec.csharp:
+  - uid: Benday.Presentation.ItemSelectedEventArgs`1
+    name: ItemSelectedEventArgs
+    href: Benday.Presentation.ItemSelectedEventArgs-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: Benday.Presentation.ItemSelectedEventArgs`1
+    name: ItemSelectedEventArgs
+    href: Benday.Presentation.ItemSelectedEventArgs-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )

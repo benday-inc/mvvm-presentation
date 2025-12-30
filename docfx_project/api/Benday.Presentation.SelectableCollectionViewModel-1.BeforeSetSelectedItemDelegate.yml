@@ -1,0 +1,108 @@
+### YamlMime:ManagedReference
+items:
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+  commentId: T:Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+  id: SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+  parent: Benday.Presentation
+  children: []
+  langs:
+  - csharp
+  - vb
+  name: SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  nameWithType: SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  type: Delegate
+  source:
+    remote:
+      path: Benday.Presentation/SelectableCollectionViewModel.cs
+      branch: master
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: BeforeSetSelectedItemDelegate
+    path: ../Benday.Presentation/SelectableCollectionViewModel.cs
+    startLine: 423
+  assemblies:
+  - Benday.Presentation
+  namespace: Benday.Presentation
+  summary: >-
+    Delegate for intercepting selected item changes before they are applied.
+
+    Return false to cancel the selection change.
+  example: []
+  syntax:
+    content: public delegate bool SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate(object sender, T? value)
+    parameters:
+    - id: sender
+      type: System.Object
+      description: The source of the event.
+    - id: value
+      type: '{T}'
+      description: The proposed new selected item.
+    return:
+      type: System.Boolean
+      description: True to allow the selection change, false to cancel it.
+    content.vb: Public Delegate Function SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate(sender As Object, value As T) As Boolean
+  nameWithType.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+  name.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+references:
+- uid: Benday.Presentation
+  commentId: N:Benday.Presentation
+  href: Benday.html
+  name: Benday.Presentation
+  nameWithType: Benday.Presentation
+  fullName: Benday.Presentation
+  spec.csharp:
+  - uid: Benday
+    name: Benday
+    href: Benday.html
+  - name: .
+  - uid: Benday.Presentation
+    name: Presentation
+    href: Benday.Presentation.html
+  spec.vb:
+  - uid: Benday
+    name: Benday
+    href: Benday.html
+  - name: .
+  - uid: Benday.Presentation
+    name: Presentation
+    href: Benday.Presentation.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: '{T}'
+  commentId: '!:T'
+  definition: T
+  name: T
+  nameWithType: T
+  fullName: T
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: T
+  name: T
+  nameWithType: T
+  fullName: T

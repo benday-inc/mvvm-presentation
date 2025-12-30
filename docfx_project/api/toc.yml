@@ -31,6 +31,12 @@ items:
   - uid: Benday.Presentation.IVisibleField
     name: IVisibleField
     type: Interface
+  - uid: Benday.Presentation.ItemSelectedEventArgs`1
+    name: ItemSelectedEventArgs<T>
+    type: Class
+  - uid: Benday.Presentation.ItemSelectedEventHandler`1
+    name: ItemSelectedEventHandler<T>
+    type: Delegate
   - uid: Benday.Presentation.MessageBoxEventArgs
     name: MessageBoxEventArgs
     type: Class
@@ -45,6 +51,9 @@ items:
     type: Class
   - uid: Benday.Presentation.MessagingViewModelBase
     name: MessagingViewModelBase
+    type: Class
+  - uid: Benday.Presentation.MoveEventArgs`1
+    name: MoveEventArgs<T>
     type: Class
   - uid: Benday.Presentation.MultiSelectListViewModel
     name: MultiSelectListViewModel
@@ -61,6 +70,9 @@ items:
   - uid: Benday.Presentation.SelectableCollectionViewModel`1
     name: SelectableCollectionViewModel<T>
     type: Class
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+    name: SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+    type: Delegate
   - uid: Benday.Presentation.SelectableItem
     name: SelectableItem
     type: Class
@@ -95,6 +107,9 @@ items:
   - uid: Benday.Presentation.Controls.Resource
     name: Resource
     type: Class
+  - uid: Benday.Presentation.Controls.TextEditorField
+    name: TextEditorField
+    type: Class
   - uid: Benday.Presentation.Controls.TextboxField
     name: TextboxField
     type: Class
@@ -125,5 +140,11 @@ items:
     type: Class
   - uid: Benday.Presentation.ValueConverters.VisibilityValueConverter
     name: VisibilityValueConverter
+    type: Class
+  - uid: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter
+    name: VisibleIfNotNullValueConverter
+    type: Class
+  - uid: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter
+    name: VisibleIfNullValueConverter
     type: Class
 memberLayout: SamePage

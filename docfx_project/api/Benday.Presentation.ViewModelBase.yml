@@ -5,6 +5,7 @@ items:
   id: ViewModelBase
   parent: Benday.Presentation
   children:
+  - Benday.Presentation.ViewModelBase.DebuggingTag
   - Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
   - Benday.Presentation.ViewModelBase.PropertyChanged
   - Benday.Presentation.ViewModelBase.RaisePropertyChanged(System.String)
@@ -146,6 +147,37 @@ items:
       type: System.Boolean
     content.vb: Public ReadOnly Property HasPropertyChangedSubscriber As Boolean
   overload: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber*
+- uid: Benday.Presentation.ViewModelBase.DebuggingTag
+  commentId: P:Benday.Presentation.ViewModelBase.DebuggingTag
+  id: DebuggingTag
+  parent: Benday.Presentation.ViewModelBase
+  langs:
+  - csharp
+  - vb
+  name: DebuggingTag
+  nameWithType: ViewModelBase.DebuggingTag
+  fullName: Benday.Presentation.ViewModelBase.DebuggingTag
+  type: Property
+  source:
+    remote:
+      path: Benday.Presentation/ViewModelBase.cs
+      branch: master
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: DebuggingTag
+    path: ../Benday.Presentation/ViewModelBase.cs
+    startLine: 48
+  assemblies:
+  - Benday.Presentation
+  namespace: Benday.Presentation
+  summary: Optional debugging tag for view model instances.
+  example: []
+  syntax:
+    content: public string DebuggingTag { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property DebuggingTag As String
+  overload: Benday.Presentation.ViewModelBase.DebuggingTag*
 references:
 - uid: Benday.Presentation
   commentId: N:Benday.Presentation
@@ -491,3 +523,9 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
+- uid: Benday.Presentation.ViewModelBase.DebuggingTag*
+  commentId: Overload:Benday.Presentation.ViewModelBase.DebuggingTag
+  href: Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_DebuggingTag
+  name: DebuggingTag
+  nameWithType: ViewModelBase.DebuggingTag
+  fullName: Benday.Presentation.ViewModelBase.DebuggingTag

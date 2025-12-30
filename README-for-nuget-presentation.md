@@ -16,10 +16,10 @@ YouTube: https://www.youtube.com/@_benday
 ## Key Features
 
 - **ViewModelField<T>** - Wrap form fields with built-in support for labels, validation messages, visibility, and enabled state
-- **SelectableCollectionViewModel<T>** - Observable collections with automatic selection tracking (single or multi-select)
+- **SelectableCollectionViewModel<T>** - Observable collections with automatic selection tracking (single or multi-select), drag-and-drop reordering via `Move()`, and selection interception via `BeforeSetSelectedItem`
 - **MessagingViewModelBase** - Display message boxes and dialogs from your ViewModels
 - **ExceptionHandlingRelayCommand** - Commands that catch and display exceptions automatically
-- **Value Converters** - Common converters for MAUI data binding
+- **Value Converters** - Common converters for MAUI data binding including `VisibleIfNullValueConverter` and `VisibleIfNotNullValueConverter`
 
 ## Suggestions, Problems, or Bugs?
 

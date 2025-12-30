@@ -51,11 +51,18 @@ items:
   - Benday.Presentation.SelectableCollectionViewModel{{T}}.SelectedItem
   - Benday.Presentation.SelectableCollectionViewModel{{T}}.Count
   - Benday.Presentation.SelectableCollectionViewModel{{T}}.AllowMultipleSelections
+  - Benday.Presentation.SelectableCollectionViewModel{{T}}.IgnoreRequestsToSetNullValuesAsSelected
   - Benday.Presentation.SelectableCollectionViewModel{{T}}.IsValid
   - Benday.Presentation.SelectableCollectionViewModel{{T}}.IsEnabled
+  - Benday.Presentation.SelectableCollectionViewModel{{T}}.BeforeSetSelectedItem
+  - Benday.Presentation.SelectableCollectionViewModel{{T}}.IndexOf({T})
+  - Benday.Presentation.SelectableCollectionViewModel{{T}}.AfterMove
+  - Benday.Presentation.SelectableCollectionViewModel{{T}}.Move(System.Int32,System.Int32)
+  - Benday.Presentation.SelectableCollectionViewModel{{T}}.OnAfterMove(System.Int32,System.Int32)
   - Benday.Presentation.ViewModelBase.RaisePropertyChanged(System.String)
   - Benday.Presentation.ViewModelBase.PropertyChanged
   - Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  - Benday.Presentation.ViewModelBase.DebuggingTag
   - System.Object.Equals(System.Object)
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.GetHashCode
@@ -453,6 +460,16 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<T>.AllowMultipleSelections
   nameWithType.vb: SelectableCollectionViewModel(Of T).AllowMultipleSelections
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).AllowMultipleSelections
+- uid: Benday.Presentation.SelectableCollectionViewModel{{T}}.IgnoreRequestsToSetNullValuesAsSelected
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel{`0}.IgnoreRequestsToSetNullValuesAsSelected
+  parent: Benday.Presentation.SelectableCollectionViewModel{{T}}
+  definition: Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IgnoreRequestsToSetNullValuesAsSelected
+  name: IgnoreRequestsToSetNullValuesAsSelected
+  nameWithType: SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
 - uid: Benday.Presentation.SelectableCollectionViewModel{{T}}.IsValid
   commentId: P:Benday.Presentation.SelectableCollectionViewModel{`0}.IsValid
   parent: Benday.Presentation.SelectableCollectionViewModel{{T}}
@@ -473,6 +490,136 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IsEnabled
   nameWithType.vb: SelectableCollectionViewModel(Of T).IsEnabled
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IsEnabled
+- uid: Benday.Presentation.SelectableCollectionViewModel{{T}}.BeforeSetSelectedItem
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel{`0}.BeforeSetSelectedItem
+  parent: Benday.Presentation.SelectableCollectionViewModel{{T}}
+  definition: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_BeforeSetSelectedItem
+  name: BeforeSetSelectedItem
+  nameWithType: SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  nameWithType.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+- uid: Benday.Presentation.SelectableCollectionViewModel{{T}}.IndexOf({T})
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel{`0}.IndexOf(`0)
+  parent: Benday.Presentation.SelectableCollectionViewModel{{T}}
+  definition: Benday.Presentation.SelectableCollectionViewModel`1.IndexOf(`0)
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IndexOf__0_
+  name: IndexOf(T)
+  nameWithType: SelectableCollectionViewModel<T>.IndexOf(T)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IndexOf(T)
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IndexOf(T)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IndexOf(T)
+  spec.csharp:
+  - uid: Benday.Presentation.SelectableCollectionViewModel{`0}.IndexOf(`0)
+    name: IndexOf
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IndexOf__0_
+  - name: (
+  - name: T
+  - name: )
+  spec.vb:
+  - uid: Benday.Presentation.SelectableCollectionViewModel{`0}.IndexOf(`0)
+    name: IndexOf
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IndexOf__0_
+  - name: (
+  - name: T
+  - name: )
+- uid: Benday.Presentation.SelectableCollectionViewModel{{T}}.AfterMove
+  commentId: E:Benday.Presentation.SelectableCollectionViewModel{`0}.AfterMove
+  parent: Benday.Presentation.SelectableCollectionViewModel{{T}}
+  definition: Benday.Presentation.SelectableCollectionViewModel`1.AfterMove
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_AfterMove
+  name: AfterMove
+  nameWithType: SelectableCollectionViewModel<T>.AfterMove
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.AfterMove
+  nameWithType.vb: SelectableCollectionViewModel(Of T).AfterMove
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).AfterMove
+- uid: Benday.Presentation.SelectableCollectionViewModel{{T}}.Move(System.Int32,System.Int32)
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel{`0}.Move(System.Int32,System.Int32)
+  parent: Benday.Presentation.SelectableCollectionViewModel{{T}}
+  definition: Benday.Presentation.SelectableCollectionViewModel`1.Move(System.Int32,System.Int32)
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Move_System_Int32_System_Int32_
+  name: Move(int, int)
+  nameWithType: SelectableCollectionViewModel<T>.Move(int, int)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.Move(int, int)
+  nameWithType.vb: SelectableCollectionViewModel(Of T).Move(Integer, Integer)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).Move(Integer, Integer)
+  name.vb: Move(Integer, Integer)
+  spec.csharp:
+  - uid: Benday.Presentation.SelectableCollectionViewModel{`0}.Move(System.Int32,System.Int32)
+    name: Move
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Move_System_Int32_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: Benday.Presentation.SelectableCollectionViewModel{`0}.Move(System.Int32,System.Int32)
+    name: Move
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Move_System_Int32_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: Benday.Presentation.SelectableCollectionViewModel{{T}}.OnAfterMove(System.Int32,System.Int32)
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel{`0}.OnAfterMove(System.Int32,System.Int32)
+  parent: Benday.Presentation.SelectableCollectionViewModel{{T}}
+  definition: Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove(System.Int32,System.Int32)
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_OnAfterMove_System_Int32_System_Int32_
+  name: OnAfterMove(int, int)
+  nameWithType: SelectableCollectionViewModel<T>.OnAfterMove(int, int)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.OnAfterMove(int, int)
+  nameWithType.vb: SelectableCollectionViewModel(Of T).OnAfterMove(Integer, Integer)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).OnAfterMove(Integer, Integer)
+  name.vb: OnAfterMove(Integer, Integer)
+  spec.csharp:
+  - uid: Benday.Presentation.SelectableCollectionViewModel{`0}.OnAfterMove(System.Int32,System.Int32)
+    name: OnAfterMove
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_OnAfterMove_System_Int32_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: Benday.Presentation.SelectableCollectionViewModel{`0}.OnAfterMove(System.Int32,System.Int32)
+    name: OnAfterMove
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_OnAfterMove_System_Int32_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: Benday.Presentation.ViewModelBase.RaisePropertyChanged(System.String)
   commentId: M:Benday.Presentation.ViewModelBase.RaisePropertyChanged(System.String)
   parent: Benday.Presentation.ViewModelBase
@@ -518,6 +665,13 @@ references:
   name: HasPropertyChangedSubscriber
   nameWithType: ViewModelBase.HasPropertyChangedSubscriber
   fullName: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+- uid: Benday.Presentation.ViewModelBase.DebuggingTag
+  commentId: P:Benday.Presentation.ViewModelBase.DebuggingTag
+  parent: Benday.Presentation.ViewModelBase
+  href: Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_DebuggingTag
+  name: DebuggingTag
+  nameWithType: ViewModelBase.DebuggingTag
+  fullName: Benday.Presentation.ViewModelBase.DebuggingTag
 - uid: System.Object.Equals(System.Object)
   commentId: M:System.Object.Equals(System.Object)
   parent: System.Object
@@ -986,6 +1140,14 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<T>.AllowMultipleSelections
   nameWithType.vb: SelectableCollectionViewModel(Of T).AllowMultipleSelections
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).AllowMultipleSelections
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IgnoreRequestsToSetNullValuesAsSelected
+  name: IgnoreRequestsToSetNullValuesAsSelected
+  nameWithType: SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.IsValid
   commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.IsValid
   href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IsValid
@@ -1002,6 +1164,128 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IsEnabled
   nameWithType.vb: SelectableCollectionViewModel(Of T).IsEnabled
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IsEnabled
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_BeforeSetSelectedItem
+  name: BeforeSetSelectedItem
+  nameWithType: SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  nameWithType.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.IndexOf(`0)
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.IndexOf(`0)
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IndexOf__0_
+  name: IndexOf(T)
+  nameWithType: SelectableCollectionViewModel<T>.IndexOf(T)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IndexOf(T)
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IndexOf(T)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IndexOf(T)
+  spec.csharp:
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1.IndexOf(`0)
+    name: IndexOf
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IndexOf__0_
+  - name: (
+  - name: T
+  - name: )
+  spec.vb:
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1.IndexOf(`0)
+    name: IndexOf
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IndexOf__0_
+  - name: (
+  - name: T
+  - name: )
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.AfterMove
+  commentId: E:Benday.Presentation.SelectableCollectionViewModel`1.AfterMove
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_AfterMove
+  name: AfterMove
+  nameWithType: SelectableCollectionViewModel<T>.AfterMove
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.AfterMove
+  nameWithType.vb: SelectableCollectionViewModel(Of T).AfterMove
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).AfterMove
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.Move(System.Int32,System.Int32)
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.Move(System.Int32,System.Int32)
+  isExternal: true
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Move_System_Int32_System_Int32_
+  name: Move(int, int)
+  nameWithType: SelectableCollectionViewModel<T>.Move(int, int)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.Move(int, int)
+  nameWithType.vb: SelectableCollectionViewModel(Of T).Move(Integer, Integer)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).Move(Integer, Integer)
+  name.vb: Move(Integer, Integer)
+  spec.csharp:
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1.Move(System.Int32,System.Int32)
+    name: Move
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Move_System_Int32_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1.Move(System.Int32,System.Int32)
+    name: Move
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Move_System_Int32_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove(System.Int32,System.Int32)
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove(System.Int32,System.Int32)
+  isExternal: true
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_OnAfterMove_System_Int32_System_Int32_
+  name: OnAfterMove(int, int)
+  nameWithType: SelectableCollectionViewModel<T>.OnAfterMove(int, int)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.OnAfterMove(int, int)
+  nameWithType.vb: SelectableCollectionViewModel(Of T).OnAfterMove(Integer, Integer)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).OnAfterMove(Integer, Integer)
+  name.vb: OnAfterMove(Integer, Integer)
+  spec.csharp:
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove(System.Int32,System.Int32)
+    name: OnAfterMove
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_OnAfterMove_System_Int32_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove(System.Int32,System.Int32)
+    name: OnAfterMove
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_OnAfterMove_System_Int32_System_Int32_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: Benday.Presentation.SelectableCollectionViewModel{{T}}.Initialize(System.Collections.Generic.IEnumerable{{T}})
   commentId: M:Benday.Presentation.SelectableCollectionViewModel{`0}.Initialize(System.Collections.Generic.IEnumerable{`0})
   parent: Benday.Presentation.SelectableCollectionViewModel{{T}}

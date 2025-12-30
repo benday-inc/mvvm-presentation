@@ -17,7 +17,7 @@ YouTube: https://www.youtube.com/@_benday
 
 ## Benday.Presentation
 
-Core MVVM toolkit featuring ViewModelField, SelectableCollectionViewModel, MessagingViewModelBase, and value converters.
+Core MVVM toolkit featuring ViewModelField, SelectableCollectionViewModel (with drag-and-drop and selection interception), MessagingViewModelBase, and value converters.
 
 [API Documentation](xref:Benday.Presentation)
 

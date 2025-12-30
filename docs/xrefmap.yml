@@ -227,6 +227,66 @@ references:
   commentId: T:Benday.Presentation.Controls.Resource
   fullName: Benday.Presentation.Controls.Resource
   nameWithType: Resource
+- uid: Benday.Presentation.Controls.TextEditorField
+  name: TextEditorField
+  href: api/Benday.Presentation.Controls.TextEditorField.html
+  commentId: T:Benday.Presentation.Controls.TextEditorField
+  fullName: Benday.Presentation.Controls.TextEditorField
+  nameWithType: TextEditorField
+- uid: Benday.Presentation.Controls.TextEditorField.#ctor
+  name: TextEditorField()
+  href: api/Benday.Presentation.Controls.TextEditorField.html#Benday_Presentation_Controls_TextEditorField__ctor
+  commentId: M:Benday.Presentation.Controls.TextEditorField.#ctor
+  name.vb: New()
+  fullName: Benday.Presentation.Controls.TextEditorField.TextEditorField()
+  fullName.vb: Benday.Presentation.Controls.TextEditorField.New()
+  nameWithType: TextEditorField.TextEditorField()
+  nameWithType.vb: TextEditorField.New()
+- uid: Benday.Presentation.Controls.TextEditorField.#ctor*
+  name: TextEditorField
+  href: api/Benday.Presentation.Controls.TextEditorField.html#Benday_Presentation_Controls_TextEditorField__ctor_
+  commentId: Overload:Benday.Presentation.Controls.TextEditorField.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.Controls.TextEditorField.TextEditorField
+  fullName.vb: Benday.Presentation.Controls.TextEditorField.New
+  nameWithType: TextEditorField.TextEditorField
+  nameWithType.vb: TextEditorField.New
+- uid: Benday.Presentation.Controls.TextEditorField.LabelText
+  name: LabelText
+  href: api/Benday.Presentation.Controls.TextEditorField.html#Benday_Presentation_Controls_TextEditorField_LabelText
+  commentId: P:Benday.Presentation.Controls.TextEditorField.LabelText
+  fullName: Benday.Presentation.Controls.TextEditorField.LabelText
+  nameWithType: TextEditorField.LabelText
+- uid: Benday.Presentation.Controls.TextEditorField.LabelText*
+  name: LabelText
+  href: api/Benday.Presentation.Controls.TextEditorField.html#Benday_Presentation_Controls_TextEditorField_LabelText_
+  commentId: Overload:Benday.Presentation.Controls.TextEditorField.LabelText
+  isSpec: "True"
+  fullName: Benday.Presentation.Controls.TextEditorField.LabelText
+  nameWithType: TextEditorField.LabelText
+- uid: Benday.Presentation.Controls.TextEditorField.LabelTextProperty
+  name: LabelTextProperty
+  href: api/Benday.Presentation.Controls.TextEditorField.html#Benday_Presentation_Controls_TextEditorField_LabelTextProperty
+  commentId: F:Benday.Presentation.Controls.TextEditorField.LabelTextProperty
+  fullName: Benday.Presentation.Controls.TextEditorField.LabelTextProperty
+  nameWithType: TextEditorField.LabelTextProperty
+- uid: Benday.Presentation.Controls.TextEditorField.SetLabelText(System.String)
+  name: SetLabelText(string)
+  href: api/Benday.Presentation.Controls.TextEditorField.html#Benday_Presentation_Controls_TextEditorField_SetLabelText_System_String_
+  commentId: M:Benday.Presentation.Controls.TextEditorField.SetLabelText(System.String)
+  name.vb: SetLabelText(String)
+  fullName: Benday.Presentation.Controls.TextEditorField.SetLabelText(string)
+  fullName.vb: Benday.Presentation.Controls.TextEditorField.SetLabelText(String)
+  nameWithType: TextEditorField.SetLabelText(string)
+  nameWithType.vb: TextEditorField.SetLabelText(String)
+- uid: Benday.Presentation.Controls.TextEditorField.SetLabelText*
+  name: SetLabelText
+  href: api/Benday.Presentation.Controls.TextEditorField.html#Benday_Presentation_Controls_TextEditorField_SetLabelText_
+  commentId: Overload:Benday.Presentation.Controls.TextEditorField.SetLabelText
+  isSpec: "True"
+  fullName: Benday.Presentation.Controls.TextEditorField.SetLabelText
+  nameWithType: TextEditorField.SetLabelText
 - uid: Benday.Presentation.Controls.TextboxField
   name: TextboxField
   href: api/Benday.Presentation.Controls.TextboxField.html
@@ -727,6 +787,60 @@ references:
   isSpec: "True"
   fullName: Benday.Presentation.IVisibleField.IsVisible
   nameWithType: IVisibleField.IsVisible
+- uid: Benday.Presentation.ItemSelectedEventArgs`1
+  name: ItemSelectedEventArgs<T>
+  href: api/Benday.Presentation.ItemSelectedEventArgs-1.html
+  commentId: T:Benday.Presentation.ItemSelectedEventArgs`1
+  name.vb: ItemSelectedEventArgs(Of T)
+  fullName: Benday.Presentation.ItemSelectedEventArgs<T>
+  fullName.vb: Benday.Presentation.ItemSelectedEventArgs(Of T)
+  nameWithType: ItemSelectedEventArgs<T>
+  nameWithType.vb: ItemSelectedEventArgs(Of T)
+- uid: Benday.Presentation.ItemSelectedEventArgs`1.#ctor(`0)
+  name: ItemSelectedEventArgs(T?)
+  href: api/Benday.Presentation.ItemSelectedEventArgs-1.html#Benday_Presentation_ItemSelectedEventArgs_1__ctor__0_
+  commentId: M:Benday.Presentation.ItemSelectedEventArgs`1.#ctor(`0)
+  name.vb: New(T)
+  fullName: Benday.Presentation.ItemSelectedEventArgs<T>.ItemSelectedEventArgs(T?)
+  fullName.vb: Benday.Presentation.ItemSelectedEventArgs(Of T).New(T)
+  nameWithType: ItemSelectedEventArgs<T>.ItemSelectedEventArgs(T?)
+  nameWithType.vb: ItemSelectedEventArgs(Of T).New(T)
+- uid: Benday.Presentation.ItemSelectedEventArgs`1.#ctor*
+  name: ItemSelectedEventArgs
+  href: api/Benday.Presentation.ItemSelectedEventArgs-1.html#Benday_Presentation_ItemSelectedEventArgs_1__ctor_
+  commentId: Overload:Benday.Presentation.ItemSelectedEventArgs`1.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.ItemSelectedEventArgs<T>.ItemSelectedEventArgs
+  fullName.vb: Benday.Presentation.ItemSelectedEventArgs(Of T).New
+  nameWithType: ItemSelectedEventArgs<T>.ItemSelectedEventArgs
+  nameWithType.vb: ItemSelectedEventArgs(Of T).New
+- uid: Benday.Presentation.ItemSelectedEventArgs`1.SelectedItem
+  name: SelectedItem
+  href: api/Benday.Presentation.ItemSelectedEventArgs-1.html#Benday_Presentation_ItemSelectedEventArgs_1_SelectedItem
+  commentId: P:Benday.Presentation.ItemSelectedEventArgs`1.SelectedItem
+  fullName: Benday.Presentation.ItemSelectedEventArgs<T>.SelectedItem
+  fullName.vb: Benday.Presentation.ItemSelectedEventArgs(Of T).SelectedItem
+  nameWithType: ItemSelectedEventArgs<T>.SelectedItem
+  nameWithType.vb: ItemSelectedEventArgs(Of T).SelectedItem
+- uid: Benday.Presentation.ItemSelectedEventArgs`1.SelectedItem*
+  name: SelectedItem
+  href: api/Benday.Presentation.ItemSelectedEventArgs-1.html#Benday_Presentation_ItemSelectedEventArgs_1_SelectedItem_
+  commentId: Overload:Benday.Presentation.ItemSelectedEventArgs`1.SelectedItem
+  isSpec: "True"
+  fullName: Benday.Presentation.ItemSelectedEventArgs<T>.SelectedItem
+  fullName.vb: Benday.Presentation.ItemSelectedEventArgs(Of T).SelectedItem
+  nameWithType: ItemSelectedEventArgs<T>.SelectedItem
+  nameWithType.vb: ItemSelectedEventArgs(Of T).SelectedItem
+- uid: Benday.Presentation.ItemSelectedEventHandler`1
+  name: ItemSelectedEventHandler<T>
+  href: api/Benday.Presentation.ItemSelectedEventHandler-1.html
+  commentId: T:Benday.Presentation.ItemSelectedEventHandler`1
+  name.vb: ItemSelectedEventHandler(Of T)
+  fullName: Benday.Presentation.ItemSelectedEventHandler<T>
+  fullName.vb: Benday.Presentation.ItemSelectedEventHandler(Of T)
+  nameWithType: ItemSelectedEventHandler<T>
+  nameWithType.vb: ItemSelectedEventHandler(Of T)
 - uid: Benday.Presentation.MessageBoxEventArgs
   name: MessageBoxEventArgs
   href: api/Benday.Presentation.MessageBoxEventArgs.html
@@ -919,6 +1033,68 @@ references:
   isSpec: "True"
   fullName: Benday.Presentation.MessagingViewModelBase.Messages
   nameWithType: MessagingViewModelBase.Messages
+- uid: Benday.Presentation.MoveEventArgs`1
+  name: MoveEventArgs<T>
+  href: api/Benday.Presentation.MoveEventArgs-1.html
+  commentId: T:Benday.Presentation.MoveEventArgs`1
+  name.vb: MoveEventArgs(Of T)
+  fullName: Benday.Presentation.MoveEventArgs<T>
+  fullName.vb: Benday.Presentation.MoveEventArgs(Of T)
+  nameWithType: MoveEventArgs<T>
+  nameWithType.vb: MoveEventArgs(Of T)
+- uid: Benday.Presentation.MoveEventArgs`1.#ctor(System.Int32,System.Int32)
+  name: MoveEventArgs(int, int)
+  href: api/Benday.Presentation.MoveEventArgs-1.html#Benday_Presentation_MoveEventArgs_1__ctor_System_Int32_System_Int32_
+  commentId: M:Benday.Presentation.MoveEventArgs`1.#ctor(System.Int32,System.Int32)
+  name.vb: New(Integer, Integer)
+  fullName: Benday.Presentation.MoveEventArgs<T>.MoveEventArgs(int, int)
+  fullName.vb: Benday.Presentation.MoveEventArgs(Of T).New(Integer, Integer)
+  nameWithType: MoveEventArgs<T>.MoveEventArgs(int, int)
+  nameWithType.vb: MoveEventArgs(Of T).New(Integer, Integer)
+- uid: Benday.Presentation.MoveEventArgs`1.#ctor*
+  name: MoveEventArgs
+  href: api/Benday.Presentation.MoveEventArgs-1.html#Benday_Presentation_MoveEventArgs_1__ctor_
+  commentId: Overload:Benday.Presentation.MoveEventArgs`1.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.MoveEventArgs<T>.MoveEventArgs
+  fullName.vb: Benday.Presentation.MoveEventArgs(Of T).New
+  nameWithType: MoveEventArgs<T>.MoveEventArgs
+  nameWithType.vb: MoveEventArgs(Of T).New
+- uid: Benday.Presentation.MoveEventArgs`1.DraggedIndex
+  name: DraggedIndex
+  href: api/Benday.Presentation.MoveEventArgs-1.html#Benday_Presentation_MoveEventArgs_1_DraggedIndex
+  commentId: P:Benday.Presentation.MoveEventArgs`1.DraggedIndex
+  fullName: Benday.Presentation.MoveEventArgs<T>.DraggedIndex
+  fullName.vb: Benday.Presentation.MoveEventArgs(Of T).DraggedIndex
+  nameWithType: MoveEventArgs<T>.DraggedIndex
+  nameWithType.vb: MoveEventArgs(Of T).DraggedIndex
+- uid: Benday.Presentation.MoveEventArgs`1.DraggedIndex*
+  name: DraggedIndex
+  href: api/Benday.Presentation.MoveEventArgs-1.html#Benday_Presentation_MoveEventArgs_1_DraggedIndex_
+  commentId: Overload:Benday.Presentation.MoveEventArgs`1.DraggedIndex
+  isSpec: "True"
+  fullName: Benday.Presentation.MoveEventArgs<T>.DraggedIndex
+  fullName.vb: Benday.Presentation.MoveEventArgs(Of T).DraggedIndex
+  nameWithType: MoveEventArgs<T>.DraggedIndex
+  nameWithType.vb: MoveEventArgs(Of T).DraggedIndex
+- uid: Benday.Presentation.MoveEventArgs`1.TargetIndex
+  name: TargetIndex
+  href: api/Benday.Presentation.MoveEventArgs-1.html#Benday_Presentation_MoveEventArgs_1_TargetIndex
+  commentId: P:Benday.Presentation.MoveEventArgs`1.TargetIndex
+  fullName: Benday.Presentation.MoveEventArgs<T>.TargetIndex
+  fullName.vb: Benday.Presentation.MoveEventArgs(Of T).TargetIndex
+  nameWithType: MoveEventArgs<T>.TargetIndex
+  nameWithType.vb: MoveEventArgs(Of T).TargetIndex
+- uid: Benday.Presentation.MoveEventArgs`1.TargetIndex*
+  name: TargetIndex
+  href: api/Benday.Presentation.MoveEventArgs-1.html#Benday_Presentation_MoveEventArgs_1_TargetIndex_
+  commentId: Overload:Benday.Presentation.MoveEventArgs`1.TargetIndex
+  isSpec: "True"
+  fullName: Benday.Presentation.MoveEventArgs<T>.TargetIndex
+  fullName.vb: Benday.Presentation.MoveEventArgs(Of T).TargetIndex
+  nameWithType: MoveEventArgs<T>.TargetIndex
+  nameWithType.vb: MoveEventArgs(Of T).TargetIndex
 - uid: Benday.Presentation.MultiSelectListViewModel
   name: MultiSelectListViewModel
   href: api/Benday.Presentation.MultiSelectListViewModel.html
@@ -1392,6 +1568,14 @@ references:
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).Add
   nameWithType: SelectableCollectionViewModel<T>.Add
   nameWithType.vb: SelectableCollectionViewModel(Of T).Add
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.AfterMove
+  name: AfterMove
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_AfterMove
+  commentId: E:Benday.Presentation.SelectableCollectionViewModel`1.AfterMove
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.AfterMove
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).AfterMove
+  nameWithType: SelectableCollectionViewModel<T>.AfterMove
+  nameWithType.vb: SelectableCollectionViewModel(Of T).AfterMove
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.AllowMultipleSelections
   name: AllowMultipleSelections
   href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_AllowMultipleSelections
@@ -1409,6 +1593,32 @@ references:
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).AllowMultipleSelections
   nameWithType: SelectableCollectionViewModel<T>.AllowMultipleSelections
   nameWithType.vb: SelectableCollectionViewModel(Of T).AllowMultipleSelections
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem
+  name: BeforeSetSelectedItem
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_BeforeSetSelectedItem
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+  nameWithType: SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  nameWithType.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem*
+  name: BeforeSetSelectedItem
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_BeforeSetSelectedItem_
+  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItem
+  isSpec: "True"
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+  nameWithType: SelectableCollectionViewModel<T>.BeforeSetSelectedItem
+  nameWithType.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItem
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+  name: SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.BeforeSetSelectedItemDelegate.html
+  commentId: T:Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+  name.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+  nameWithType: SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  nameWithType.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.Clear
   name: Clear()
   href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Clear
@@ -1477,6 +1687,40 @@ references:
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).HasOnItemSelectedSubscriber
   nameWithType: SelectableCollectionViewModel<T>.HasOnItemSelectedSubscriber
   nameWithType.vb: SelectableCollectionViewModel(Of T).HasOnItemSelectedSubscriber
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected
+  name: IgnoreRequestsToSetNullValuesAsSelected
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IgnoreRequestsToSetNullValuesAsSelected
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
+  nameWithType: SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected*
+  name: IgnoreRequestsToSetNullValuesAsSelected
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IgnoreRequestsToSetNullValuesAsSelected_
+  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.IgnoreRequestsToSetNullValuesAsSelected
+  isSpec: "True"
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
+  nameWithType: SelectableCollectionViewModel<T>.IgnoreRequestsToSetNullValuesAsSelected
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IgnoreRequestsToSetNullValuesAsSelected
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.IndexOf(`0)
+  name: IndexOf(T)
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IndexOf__0_
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.IndexOf(`0)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IndexOf(T)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IndexOf(T)
+  nameWithType: SelectableCollectionViewModel<T>.IndexOf(T)
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IndexOf(T)
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.IndexOf*
+  name: IndexOf
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_IndexOf_
+  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.IndexOf
+  isSpec: "True"
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.IndexOf
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).IndexOf
+  nameWithType: SelectableCollectionViewModel<T>.IndexOf
+  nameWithType.vb: SelectableCollectionViewModel(Of T).IndexOf
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.Initialize(System.Collections.Generic.IEnumerable{`0})
   name: Initialize(IEnumerable<T>)
   href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Initialize_System_Collections_Generic_IEnumerable__0__
@@ -1554,6 +1798,42 @@ references:
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).ItemsPropertyName
   nameWithType: SelectableCollectionViewModel<T>.ItemsPropertyName
   nameWithType.vb: SelectableCollectionViewModel(Of T).ItemsPropertyName
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.Move(System.Int32,System.Int32)
+  name: Move(int, int)
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Move_System_Int32_System_Int32_
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.Move(System.Int32,System.Int32)
+  name.vb: Move(Integer, Integer)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.Move(int, int)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).Move(Integer, Integer)
+  nameWithType: SelectableCollectionViewModel<T>.Move(int, int)
+  nameWithType.vb: SelectableCollectionViewModel(Of T).Move(Integer, Integer)
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.Move*
+  name: Move
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_Move_
+  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.Move
+  isSpec: "True"
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.Move
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).Move
+  nameWithType: SelectableCollectionViewModel<T>.Move
+  nameWithType.vb: SelectableCollectionViewModel(Of T).Move
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove(System.Int32,System.Int32)
+  name: OnAfterMove(int, int)
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_OnAfterMove_System_Int32_System_Int32_
+  commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove(System.Int32,System.Int32)
+  name.vb: OnAfterMove(Integer, Integer)
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.OnAfterMove(int, int)
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).OnAfterMove(Integer, Integer)
+  nameWithType: SelectableCollectionViewModel<T>.OnAfterMove(int, int)
+  nameWithType.vb: SelectableCollectionViewModel(Of T).OnAfterMove(Integer, Integer)
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove*
+  name: OnAfterMove
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_OnAfterMove_
+  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.OnAfterMove
+  isSpec: "True"
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.OnAfterMove
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).OnAfterMove
+  nameWithType: SelectableCollectionViewModel<T>.OnAfterMove
+  nameWithType.vb: SelectableCollectionViewModel(Of T).OnAfterMove
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   name: OnItemPropertyChanged(object?, PropertyChangedEventArgs)
   href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_OnItemPropertyChanged_System_Object_System_ComponentModel_PropertyChangedEventArgs_
@@ -2286,12 +2566,101 @@ references:
   isSpec: "True"
   fullName: Benday.Presentation.ValueConverters.VisibilityValueConverter.ConvertTo
   nameWithType: VisibilityValueConverter.ConvertTo
+- uid: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter
+  name: VisibleIfNotNullValueConverter
+  href: api/Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.html
+  commentId: T:Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter
+  nameWithType: VisibleIfNotNullValueConverter
+- uid: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.html#Benday_Presentation_ValueConverters_VisibleIfNotNullValueConverter_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom(Object, System.Type)
+  nameWithType: VisibleIfNotNullValueConverter.ConvertFrom(object?, Type)
+  nameWithType.vb: VisibleIfNotNullValueConverter.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.html#Benday_Presentation_ValueConverters_VisibleIfNotNullValueConverter_ConvertFrom_
+  commentId: Overload:Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom
+  nameWithType: VisibleIfNotNullValueConverter.ConvertFrom
+- uid: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.html#Benday_Presentation_ValueConverters_VisibleIfNotNullValueConverter_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo(Object, System.Type)
+  nameWithType: VisibleIfNotNullValueConverter.ConvertTo(object?, Type)
+  nameWithType.vb: VisibleIfNotNullValueConverter.ConvertTo(Object, Type)
+- uid: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.html#Benday_Presentation_ValueConverters_VisibleIfNotNullValueConverter_ConvertTo_
+  commentId: Overload:Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo
+  nameWithType: VisibleIfNotNullValueConverter.ConvertTo
+- uid: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter
+  name: VisibleIfNullValueConverter
+  href: api/Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.html
+  commentId: T:Benday.Presentation.ValueConverters.VisibleIfNullValueConverter
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter
+  nameWithType: VisibleIfNullValueConverter
+- uid: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.html#Benday_Presentation_ValueConverters_VisibleIfNullValueConverter_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertFrom(Object, System.Type)
+  nameWithType: VisibleIfNullValueConverter.ConvertFrom(object?, Type)
+  nameWithType.vb: VisibleIfNullValueConverter.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.html#Benday_Presentation_ValueConverters_VisibleIfNullValueConverter_ConvertFrom_
+  commentId: Overload:Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertFrom
+  nameWithType: VisibleIfNullValueConverter.ConvertFrom
+- uid: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.html#Benday_Presentation_ValueConverters_VisibleIfNullValueConverter_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertTo(Object, System.Type)
+  nameWithType: VisibleIfNullValueConverter.ConvertTo(object?, Type)
+  nameWithType.vb: VisibleIfNullValueConverter.ConvertTo(Object, Type)
+- uid: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.html#Benday_Presentation_ValueConverters_VisibleIfNullValueConverter_ConvertTo_
+  commentId: Overload:Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.ConvertTo
+  nameWithType: VisibleIfNullValueConverter.ConvertTo
 - uid: Benday.Presentation.ViewModelBase
   name: ViewModelBase
   href: api/Benday.Presentation.ViewModelBase.html
   commentId: T:Benday.Presentation.ViewModelBase
   fullName: Benday.Presentation.ViewModelBase
   nameWithType: ViewModelBase
+- uid: Benday.Presentation.ViewModelBase.DebuggingTag
+  name: DebuggingTag
+  href: api/Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_DebuggingTag
+  commentId: P:Benday.Presentation.ViewModelBase.DebuggingTag
+  fullName: Benday.Presentation.ViewModelBase.DebuggingTag
+  nameWithType: ViewModelBase.DebuggingTag
+- uid: Benday.Presentation.ViewModelBase.DebuggingTag*
+  name: DebuggingTag
+  href: api/Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_DebuggingTag_
+  commentId: Overload:Benday.Presentation.ViewModelBase.DebuggingTag
+  isSpec: "True"
+  fullName: Benday.Presentation.ViewModelBase.DebuggingTag
+  nameWithType: ViewModelBase.DebuggingTag
 - uid: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
   name: HasPropertyChangedSubscriber
   href: api/Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_HasPropertyChangedSubscriber

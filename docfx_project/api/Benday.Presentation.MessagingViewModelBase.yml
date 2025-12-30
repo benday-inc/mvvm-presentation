@@ -39,6 +39,7 @@ items:
   - Benday.Presentation.ViewModelBase.RaisePropertyChanged(System.String)
   - Benday.Presentation.ViewModelBase.PropertyChanged
   - Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+  - Benday.Presentation.ViewModelBase.DebuggingTag
   - System.Object.Equals(System.Object)
   - System.Object.Equals(System.Object,System.Object)
   - System.Object.GetHashCode
@@ -203,6 +204,13 @@ references:
   name: HasPropertyChangedSubscriber
   nameWithType: ViewModelBase.HasPropertyChangedSubscriber
   fullName: Benday.Presentation.ViewModelBase.HasPropertyChangedSubscriber
+- uid: Benday.Presentation.ViewModelBase.DebuggingTag
+  commentId: P:Benday.Presentation.ViewModelBase.DebuggingTag
+  parent: Benday.Presentation.ViewModelBase
+  href: Benday.Presentation.ViewModelBase.html#Benday_Presentation_ViewModelBase_DebuggingTag
+  name: DebuggingTag
+  nameWithType: ViewModelBase.DebuggingTag
+  fullName: Benday.Presentation.ViewModelBase.DebuggingTag
 - uid: System.Object.Equals(System.Object)
   commentId: M:System.Object.Equals(System.Object)
   parent: System.Object

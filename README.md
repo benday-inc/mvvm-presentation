@@ -25,10 +25,10 @@ YouTube: https://www.youtube.com/@_benday
 ### Benday.Presentation
 
 - **ViewModelField<T>** - Wrap form fields with built-in support for labels, validation messages, visibility, and enabled state
-- **SelectableCollectionViewModel<T>** - Observable collections with automatic selection tracking (single or multi-select)
+- **SelectableCollectionViewModel<T>** - Observable collections with automatic selection tracking (single or multi-select), drag-and-drop reordering via `Move()`, and selection interception via `BeforeSetSelectedItem`
 - **MessagingViewModelBase** - Display message boxes and dialogs from your ViewModels
 - **ExceptionHandlingRelayCommand** - Commands that catch and display exceptions automatically
-- **Value Converters** - Common converters for MAUI data binding
+- **Value Converters** - Common converters for MAUI data binding including `VisibleIfNullValueConverter` and `VisibleIfNotNullValueConverter`
 
 ### Benday.Presentation.Controls
 
@@ -99,9 +99,9 @@ The **Benday.Presentation.DemoApp** project demonstrates all features across pla
 
 | Class | Purpose |
 |-------|---------|
-| `ViewModelBase` | Base class with `INotifyPropertyChanged` implementation |
+| `ViewModelBase` | Base class with `INotifyPropertyChanged` implementation and `DebuggingTag` |
 | `ViewModelField<T>` | Wraps a field value with `Value`, `IsVisible`, `IsEnabled`, `IsValid`, `ValidationMessage` |
-| `SelectableCollectionViewModel<T>` | Collection with selection tracking and `OnItemSelected` event |
+| `SelectableCollectionViewModel<T>` | Collection with selection tracking, `OnItemSelected` event, `Move()` for reordering, `BeforeSetSelectedItem` for interception |
 | `SingleSelectListViewModel` | Specialized collection for dropdown/combobox scenarios |
 | `MessagingViewModelBase` | Extends ViewModelBase with `IMessageManager` for dialogs |
 | `ExceptionHandlingRelayCommand` | Command that catches and displays exceptions |

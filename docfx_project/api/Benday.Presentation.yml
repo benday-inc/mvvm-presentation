@@ -13,16 +13,20 @@ items:
   - Benday.Presentation.ISelectableItem
   - Benday.Presentation.IViewModelBase
   - Benday.Presentation.IVisibleField
+  - Benday.Presentation.ItemSelectedEventArgs`1
+  - Benday.Presentation.ItemSelectedEventHandler`1
   - Benday.Presentation.MessageBoxEventArgs
   - Benday.Presentation.MessageBoxEventHandler
   - Benday.Presentation.MessageBoxMessageManager
   - Benday.Presentation.MessageBoxRequestedEventArgs
   - Benday.Presentation.MessagingViewModelBase
+  - Benday.Presentation.MoveEventArgs`1
   - Benday.Presentation.MultiSelectListViewModel
   - Benday.Presentation.NavigatableList`1
   - Benday.Presentation.PresentationExtensionMethods
   - Benday.Presentation.ProgressBarViewModel
   - Benday.Presentation.SelectableCollectionViewModel`1
+  - Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
   - Benday.Presentation.SelectableItem
   - Benday.Presentation.SingleSelectListViewModel
   - Benday.Presentation.ViewModelBase
@@ -103,6 +107,56 @@ references:
   name: ISelectableItem
   nameWithType: ISelectableItem
   fullName: Benday.Presentation.ISelectableItem
+- uid: Benday.Presentation.ItemSelectedEventArgs`1
+  commentId: T:Benday.Presentation.ItemSelectedEventArgs`1
+  href: Benday.Presentation.ItemSelectedEventArgs-1.html
+  name: ItemSelectedEventArgs<T>
+  nameWithType: ItemSelectedEventArgs<T>
+  fullName: Benday.Presentation.ItemSelectedEventArgs<T>
+  nameWithType.vb: ItemSelectedEventArgs(Of T)
+  fullName.vb: Benday.Presentation.ItemSelectedEventArgs(Of T)
+  name.vb: ItemSelectedEventArgs(Of T)
+  spec.csharp:
+  - uid: Benday.Presentation.ItemSelectedEventArgs`1
+    name: ItemSelectedEventArgs
+    href: Benday.Presentation.ItemSelectedEventArgs-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: Benday.Presentation.ItemSelectedEventArgs`1
+    name: ItemSelectedEventArgs
+    href: Benday.Presentation.ItemSelectedEventArgs-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Benday.Presentation.ItemSelectedEventHandler`1
+  commentId: T:Benday.Presentation.ItemSelectedEventHandler`1
+  href: Benday.Presentation.ItemSelectedEventHandler-1.html
+  name: ItemSelectedEventHandler<T>
+  nameWithType: ItemSelectedEventHandler<T>
+  fullName: Benday.Presentation.ItemSelectedEventHandler<T>
+  nameWithType.vb: ItemSelectedEventHandler(Of T)
+  fullName.vb: Benday.Presentation.ItemSelectedEventHandler(Of T)
+  name.vb: ItemSelectedEventHandler(Of T)
+  spec.csharp:
+  - uid: Benday.Presentation.ItemSelectedEventHandler`1
+    name: ItemSelectedEventHandler
+    href: Benday.Presentation.ItemSelectedEventHandler-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: Benday.Presentation.ItemSelectedEventHandler`1
+    name: ItemSelectedEventHandler
+    href: Benday.Presentation.ItemSelectedEventHandler-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
 - uid: Benday.Presentation.IViewModelBase
   commentId: T:Benday.Presentation.IViewModelBase
   href: Benday.Presentation.IViewModelBase.html
@@ -148,6 +202,31 @@ references:
   name: MessagingViewModelBase
   nameWithType: MessagingViewModelBase
   fullName: Benday.Presentation.MessagingViewModelBase
+- uid: Benday.Presentation.MoveEventArgs`1
+  commentId: T:Benday.Presentation.MoveEventArgs`1
+  href: Benday.Presentation.MoveEventArgs-1.html
+  name: MoveEventArgs<T>
+  nameWithType: MoveEventArgs<T>
+  fullName: Benday.Presentation.MoveEventArgs<T>
+  nameWithType.vb: MoveEventArgs(Of T)
+  fullName.vb: Benday.Presentation.MoveEventArgs(Of T)
+  name.vb: MoveEventArgs(Of T)
+  spec.csharp:
+  - uid: Benday.Presentation.MoveEventArgs`1
+    name: MoveEventArgs
+    href: Benday.Presentation.MoveEventArgs-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: Benday.Presentation.MoveEventArgs`1
+    name: MoveEventArgs
+    href: Benday.Presentation.MoveEventArgs-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
 - uid: Benday.Presentation.MultiSelectListViewModel
   commentId: T:Benday.Presentation.MultiSelectListViewModel
   href: Benday.Presentation.MultiSelectListViewModel.html
@@ -216,6 +295,40 @@ references:
   - name: " "
   - name: T
   - name: )
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+  commentId: T:Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+  parent: Benday.Presentation
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html
+  name: SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  nameWithType: SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate
+  nameWithType.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+  name.vb: SelectableCollectionViewModel(Of T).BeforeSetSelectedItemDelegate
+  spec.csharp:
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1
+    name: SelectableCollectionViewModel
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  - name: .
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+    name: BeforeSetSelectedItemDelegate
+    href: Benday.Presentation.SelectableCollectionViewModel-1.BeforeSetSelectedItemDelegate.html
+  spec.vb:
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1
+    name: SelectableCollectionViewModel
+    href: Benday.Presentation.SelectableCollectionViewModel-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: .
+  - uid: Benday.Presentation.SelectableCollectionViewModel`1.BeforeSetSelectedItemDelegate
+    name: BeforeSetSelectedItemDelegate
+    href: Benday.Presentation.SelectableCollectionViewModel-1.BeforeSetSelectedItemDelegate.html
 - uid: Benday.Presentation.SelectableItem
   commentId: T:Benday.Presentation.SelectableItem
   href: Benday.Presentation.SelectableItem.html

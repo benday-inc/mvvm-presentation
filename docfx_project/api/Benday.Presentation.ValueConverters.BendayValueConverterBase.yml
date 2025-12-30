@@ -42,6 +42,8 @@ items:
   - Benday.Presentation.ValueConverters.StringOrInt32ValueConverter
   - Benday.Presentation.ValueConverters.ToUpperCaseValueConverter
   - Benday.Presentation.ValueConverters.VisibilityValueConverter
+  - Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter
+  - Benday.Presentation.ValueConverters.VisibleIfNullValueConverter
   implements:
   - Microsoft.Maui.Controls.IValueConverter
   inheritedMembers:

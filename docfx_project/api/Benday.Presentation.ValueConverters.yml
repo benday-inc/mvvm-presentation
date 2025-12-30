@@ -12,6 +12,8 @@ items:
   - Benday.Presentation.ValueConverters.StringOrInt32ValueConverter
   - Benday.Presentation.ValueConverters.ToUpperCaseValueConverter
   - Benday.Presentation.ValueConverters.VisibilityValueConverter
+  - Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter
+  - Benday.Presentation.ValueConverters.VisibleIfNullValueConverter
   langs:
   - csharp
   - vb
@@ -71,6 +73,18 @@ references:
   name: VisibilityValueConverter
   nameWithType: VisibilityValueConverter
   fullName: Benday.Presentation.ValueConverters.VisibilityValueConverter
+- uid: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter
+  commentId: T:Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter
+  href: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.html
+  name: VisibleIfNotNullValueConverter
+  nameWithType: VisibleIfNotNullValueConverter
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter
+- uid: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter
+  commentId: T:Benday.Presentation.ValueConverters.VisibleIfNullValueConverter
+  href: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.html
+  name: VisibleIfNullValueConverter
+  nameWithType: VisibleIfNullValueConverter
+  fullName: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter
 - uid: Benday.Presentation.ValueConverters
   commentId: N:Benday.Presentation.ValueConverters
   href: Benday.html

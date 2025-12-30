@@ -88,6 +88,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Controls.TextEditorField.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Controls.TextEditorField.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Controls.TextEditorField",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Controls.TextEditorField.yml\" sourcestartlinenumber=\"1\">A control that contains a label and a textbox. This typically is bound to an instance of\nViewModelField.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/Benday.Presentation.Controls.TextboxField.yml",
       "output": {
         ".html": {
@@ -270,6 +284,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.ItemSelectedEventArgs-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.ItemSelectedEventArgs-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.ItemSelectedEventArgs<T>",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.ItemSelectedEventArgs-1.yml\" sourcestartlinenumber=\"1\">Event arguments for the item selected event. Contains the selected item.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.ItemSelectedEventHandler-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.ItemSelectedEventHandler-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.ItemSelectedEventHandler<T>",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.ItemSelectedEventHandler-1.yml\" sourcestartlinenumber=\"1\">Delegate for handling item selected events in a SelectableCollectionViewModel.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/Benday.Presentation.MessageBoxEventArgs.yml",
       "output": {
         ".html": {
@@ -337,6 +379,20 @@
       "IsMRef": true,
       "Title": "Benday.Presentation.MessagingViewModelBase",
       "Summary": "<p sourcefile=\"api/Benday.Presentation.MessagingViewModelBase.yml\" sourcestartlinenumber=\"1\">Base class for a view model that might need to show a message box to the user.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.MoveEventArgs-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.MoveEventArgs-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.MoveEventArgs<T>",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.MoveEventArgs-1.yml\" sourcestartlinenumber=\"1\">Event arguments for item move operations in a SelectableCollectionViewModel.\nContains the original and target indices of the moved item.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -421,6 +477,20 @@
       "IsMRef": true,
       "Title": "Benday.Presentation.ProgressBarViewModel",
       "Summary": "<p sourcefile=\"api/Benday.Presentation.ProgressBarViewModel.yml\" sourcestartlinenumber=\"1\">View model class that provides properties and methods for showing and updating a progress bar in a long-running operation.\nIt also provides functionality for canceling the operation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.SelectableCollectionViewModel-1.BeforeSetSelectedItemDelegate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.SelectableCollectionViewModel-1.BeforeSetSelectedItemDelegate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.SelectableCollectionViewModel<T>.BeforeSetSelectedItemDelegate",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.SelectableCollectionViewModel-1.BeforeSetSelectedItemDelegate.yml\" sourcestartlinenumber=\"1\">Delegate for intercepting selected item changes before they are applied.\nReturn false to cancel the selection change.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -575,6 +645,34 @@
       "IsMRef": true,
       "Title": "Benday.Presentation.ValueConverters.VisibilityValueConverter",
       "Summary": "<p sourcefile=\"api/Benday.Presentation.ValueConverters.VisibilityValueConverter.yml\" sourcestartlinenumber=\"1\">A value converter that converts a boolean value to a Visibility value.\nThis might be useless in .NET MAUI since MAUI uses booleans for visibility but I'm leaving it in for now.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.ValueConverters.VisibleIfNotNullValueConverter.yml\" sourcestartlinenumber=\"1\">Value converter that returns true (visible) when the bound value is not null,\nand false (hidden) when the value is null. Useful for showing UI elements\nonly when data is present.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.ValueConverters.VisibleIfNullValueConverter",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.ValueConverters.VisibleIfNullValueConverter.yml\" sourcestartlinenumber=\"1\">Value converter that returns true (visible) when the bound value is null,\nand false (hidden) when the value is not null. Useful for showing placeholder\nUI elements when data is not yet available.</p>\n"
     },
     {
       "type": "ManagedReference",
