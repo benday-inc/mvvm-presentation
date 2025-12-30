@@ -361,5 +361,286 @@ public class SelectableCollectionViewModelFixture
         Assert.Same(item1, SystemUnderTest.SelectedItem);
     }
 
-    private void SystemUnderTest_OnItemSelected(object? sender, EventArgs e) { OnSelectedItemEventHandlerCallCount++; }
+    private void SystemUnderTest_OnItemSelected(object? sender, ItemSelectedEventArgs<SelectableItem> e) { OnSelectedItemEventHandlerCallCount++; }
+
+    #region Move Tests
+
+    [Fact]
+    public void Move_MovesItemFromOneIndexToAnother()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var itemToMove = SystemUnderTest.Items[0];
+        var originalText = itemToMove.Text;
+
+        // act
+        SystemUnderTest.Move(0, 5);
+
+        // assert
+        Assert.Same(itemToMove, SystemUnderTest.Items[5]);
+        Assert.Equal(originalText, SystemUnderTest.Items[5].Text);
+    }
+
+    [Fact]
+    public void Move_RaisesAfterMoveEvent()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var afterMoveCallCount = 0;
+        var capturedDraggedIndex = -1;
+        var capturedTargetIndex = -1;
+
+        SystemUnderTest.AfterMove += (sender, e) =>
+        {
+            afterMoveCallCount++;
+            capturedDraggedIndex = e.DraggedIndex;
+            capturedTargetIndex = e.TargetIndex;
+        };
+
+        // act
+        SystemUnderTest.Move(2, 7);
+
+        // assert
+        Assert.Equal(1, afterMoveCallCount);
+        Assert.Equal(2, capturedDraggedIndex);
+        Assert.Equal(7, capturedTargetIndex);
+    }
+
+    [Fact]
+    public void Move_PreservesSelectedItem()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var selectedItem = SystemUnderTest.Items[3];
+        selectedItem.IsSelected = true;
+
+        // act
+        SystemUnderTest.Move(3, 7);
+
+        // assert
+        Assert.Same(selectedItem, SystemUnderTest.SelectedItem);
+        Assert.True(selectedItem.IsSelected);
+    }
+
+    #endregion
+
+    #region IndexOf Tests
+
+    [Fact]
+    public void IndexOf_ReturnsCorrectIndex()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var item = SystemUnderTest.Items[5];
+
+        // act
+        var result = SystemUnderTest.IndexOf(item);
+
+        // assert
+        Assert.Equal(5, result);
+    }
+
+    [Fact]
+    public void IndexOf_ReturnsMinusOneForItemNotInCollection()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var notInCollection = new SelectableItem { Text = "not in collection", Value = "nope" };
+
+        // act
+        var result = SystemUnderTest.IndexOf(notInCollection);
+
+        // assert
+        Assert.Equal(-1, result);
+    }
+
+    #endregion
+
+    #region BeforeSetSelectedItem Tests
+
+    [Fact]
+    public void BeforeSetSelectedItem_WhenReturnsTrue_SelectionProceeds()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var item = SystemUnderTest.Items[3];
+        var delegateCalled = false;
+
+        SystemUnderTest.BeforeSetSelectedItem = (sender, value) =>
+        {
+            delegateCalled = true;
+            return true; // allow selection
+        };
+
+        // act
+        SystemUnderTest.SelectedItem = item;
+
+        // assert
+        Assert.True(delegateCalled);
+        Assert.Same(item, SystemUnderTest.SelectedItem);
+        Assert.True(item.IsSelected);
+    }
+
+    [Fact]
+    public void BeforeSetSelectedItem_WhenReturnsFalse_SelectionIsCancelled()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var item = SystemUnderTest.Items[3];
+        var delegateCalled = false;
+
+        SystemUnderTest.BeforeSetSelectedItem = (sender, value) =>
+        {
+            delegateCalled = true;
+            return false; // cancel selection
+        };
+
+        // act
+        SystemUnderTest.SelectedItem = item;
+
+        // assert
+        Assert.True(delegateCalled);
+        Assert.Null(SystemUnderTest.SelectedItem);
+        Assert.False(item.IsSelected);
+    }
+
+    [Fact]
+    public void BeforeSetSelectedItem_ReceivesCorrectValue()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var item = SystemUnderTest.Items[3];
+        SelectableItem? capturedValue = null;
+
+        SystemUnderTest.BeforeSetSelectedItem = (sender, value) =>
+        {
+            capturedValue = value;
+            return true;
+        };
+
+        // act
+        SystemUnderTest.SelectedItem = item;
+
+        // assert
+        Assert.Same(item, capturedValue);
+    }
+
+    #endregion
+
+    #region IgnoreRequestsToSetNullValuesAsSelected Tests
+
+    [Fact]
+    public void IgnoreRequestsToSetNullValuesAsSelected_WhenTrue_NullAssignmentIsIgnored()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var item = SystemUnderTest.Items[3];
+        SystemUnderTest.SelectedItem = item;
+
+        SystemUnderTest.IgnoreRequestsToSetNullValuesAsSelected = true;
+
+        // act
+        SystemUnderTest.SelectedItem = null;
+
+        // assert
+        Assert.Same(item, SystemUnderTest.SelectedItem);
+        Assert.True(item.IsSelected);
+    }
+
+    [Fact]
+    public void IgnoreRequestsToSetNullValuesAsSelected_WhenFalse_NullAssignmentIsAllowed()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var item = SystemUnderTest.Items[3];
+        SystemUnderTest.SelectedItem = item;
+
+        SystemUnderTest.IgnoreRequestsToSetNullValuesAsSelected = false;
+
+        // act
+        SystemUnderTest.SelectedItem = null;
+
+        // assert
+        Assert.Null(SystemUnderTest.SelectedItem);
+        Assert.False(item.IsSelected);
+    }
+
+    [Fact]
+    public void IgnoreRequestsToSetNullValuesAsSelected_DefaultValueIsFalse()
+    {
+        // assert
+        Assert.False(SystemUnderTest.IgnoreRequestsToSetNullValuesAsSelected);
+    }
+
+    #endregion
+
+    #region OnItemSelected Event with ItemSelectedEventArgs Tests
+
+    [Fact]
+    public void OnItemSelected_EventArgsContainsSelectedItem()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var item = SystemUnderTest.Items[3];
+        SelectableItem? capturedSelectedItem = null;
+
+        SystemUnderTest.OnItemSelected += (sender, e) =>
+        {
+            capturedSelectedItem = e.SelectedItem;
+        };
+
+        // act
+        SystemUnderTest.SelectedItem = item;
+
+        // assert
+        Assert.Same(item, capturedSelectedItem);
+    }
+
+    [Fact]
+    public void OnItemSelected_EventArgsContainsNullWhenSelectionCleared()
+    {
+        // arrange
+        var values = CreateValues();
+        SystemUnderTest.Initialize(values);
+
+        var item = SystemUnderTest.Items[3];
+        SystemUnderTest.SelectedItem = item;
+
+        SelectableItem? capturedSelectedItem = item; // initialize to non-null
+
+        SystemUnderTest.OnItemSelected += (sender, e) =>
+        {
+            capturedSelectedItem = e.SelectedItem;
+        };
+
+        // act
+        SystemUnderTest.SelectedItem = null;
+
+        // assert
+        Assert.Null(capturedSelectedItem);
+    }
+
+    #endregion
 }
