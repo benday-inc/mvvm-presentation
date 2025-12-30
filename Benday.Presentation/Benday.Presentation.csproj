@@ -31,8 +31,18 @@
 	  <PackageLicenseExpression>MIT</PackageLicenseExpression>
 	  <PackageTags>MAUI;MVVM;ViewModel;Xamarin;dotnet;mobile;iOS;Android;macOS;Windows;data-binding;forms;controls</PackageTags>
 	  <Title>Benday.Presentation - MAUI MVVM Toolkit</Title>
-	  <Version>2.0.0</Version>
+	  <Version>2.1.0</Version>
 	  <PackageReleaseNotes>
+v2.1.0 - Enhanced SelectableCollectionViewModel with drag-and-drop support, selection interception, and improved event handling
+  - OnItemSelected event now includes the selected item via ItemSelectedEventArgs
+  - Added Move() method and AfterMove event for drag-and-drop reordering
+  - Added BeforeSetSelectedItem delegate to intercept/cancel selection changes
+  - Added IgnoreRequestsToSetNullValuesAsSelected property
+  - Added IndexOf() method
+  - Added VisibleIfNullValueConverter and VisibleIfNotNullValueConverter
+  - Added DebuggingTag property to ViewModelBase
+  - Added FieldTextEditorStyle to Styles.xaml
+  - Removed Console.WriteLine debug statements
 v2.0.0 - .NET 10 support
 v1.2.3 - Fixed bug where SelectableCollection was setting the wrong selected item if an item was already selected
 v1.2.2 - Fixed bug where SelectableCollection wasn't always subscribing to events on ObservableCollection

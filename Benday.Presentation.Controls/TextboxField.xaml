@@ -33,6 +33,7 @@
             x:Name="_Label"
             Text="LABEL TEXT"
             IsEnabled="{Binding IsEnabled}"
+            FontAttributes="Bold"
             Style="{StaticResource FieldLabelStyle}" />
 
         <Label

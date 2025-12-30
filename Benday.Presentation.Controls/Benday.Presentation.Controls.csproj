@@ -28,8 +28,9 @@
     <PackageTags>MAUI;MVVM;ViewModel;Xamarin;dotnet;mobile;iOS;Android;macOS;Windows;data-binding;forms;controls;UI</PackageTags>
     <Configurations>Debug;Release;Debug-nuget-pkgs</Configurations>
     <Title>Benday.Presentation.Controls - MAUI MVVM Controls</Title>
-    <Version>2.0.0</Version>
+    <Version>2.1.0</Version>
     <PackageReleaseNotes>
+v2.1.0 - Updated to match Benday.Presentation v2.1.0 features
 v2.0.0 - .NET 10 support
 v1.2.3 - Fixed bug where SelectableCollection was setting the wrong selected item if an item was already selected
 v1.2.1 - Fixed stack overflow exception in SelectableCollectionViewModel
@@ -57,7 +58,7 @@ v1.0 - Initial release
   <Choose>
     <When Condition="'$(Configuration)'=='Debug-nuget-pkgs'">
       <ItemGroup>
-        <PackageReference Include="Benday.Presentation" Version="1.2.3" />
+        <PackageReference Include="Benday.Presentation" Version="2.1.*" />
       </ItemGroup>
     </When>
     <Otherwise>

@@ -41,6 +41,12 @@ public abstract class ViewModelBase : INotifyPropertyChanged
             return PropertyChanged != null;
         }
     }
+
+
+    /// <summary>
+    /// Optional debugging tag for view model instances.
+    /// </summary>
+    public string DebuggingTag { get; set; } = String.Empty;
 }
 
 

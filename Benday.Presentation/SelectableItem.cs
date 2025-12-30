@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Linq;
 
 namespace Benday.Presentation;
@@ -47,12 +48,11 @@ public class SelectableItem : ViewModelBase, ISelectableItem
         _Value = value.ToString();
     }
 
-    private const string IsSelectedPropertyName = "IsSelected";
-
     private bool _IsSelected;
     /// <summary>
     /// Gets or sets the IsSelected property. This observable property.
     /// </summary>
+
     public bool IsSelected
     {
         get
@@ -64,7 +64,7 @@ public class SelectableItem : ViewModelBase, ISelectableItem
             if (_IsSelected != value)
             {
                 _IsSelected = value;
-                RaisePropertyChanged(IsSelectedPropertyName);
+                RaisePropertyChanged(nameof(IsSelected));
             }
         }
     }
@@ -115,7 +115,7 @@ public class SelectableItem : ViewModelBase, ISelectableItem
     {
         return Text;
     }
-
+    
     private const string IdPropertyName = "Id";
 
     private int _Id;

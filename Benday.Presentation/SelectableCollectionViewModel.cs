@@ -2,6 +2,7 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
 
 namespace Benday.Presentation;
@@ -21,7 +22,7 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
         _Items = new ObservableCollection<T>();
         VerifyEventSubscriptionsForCollection();
     }
-    
+
     /// <summary>
     /// Initializes a new instance of the SelectableCollectionViewModel class with existing items or an existing ObservableCollection instance.
     /// </summary>
@@ -70,17 +71,15 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
     /// <summary>
     /// Event that is raised when an item is selected.
     /// </summary>
-    public event EventHandler? OnItemSelected;
+    public event ItemSelectedEventHandler<T>? OnItemSelected;
 
-    private void RaiseOnItemSelected()
+    private void RaiseOnItemSelected(T? selectedItem)
     {
         if (OnItemSelected != null)
         {
-            OnItemSelected(this, new EventArgs());
+            OnItemSelected(this, new ItemSelectedEventArgs<T>(selectedItem));
         }
     }
-
-    
 
     /// <summary>
     /// Resets the collection to the specified values.
@@ -133,6 +132,7 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
         else
         {
             Items.Remove(removeThis);
+            OnAfterMove(-1, -1);
         }
     }
 
@@ -187,7 +187,7 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
         else
         {
             foreach (var item in items)
-            {                
+            {
                 if (item is ISelectable temp)
                 {
                     SubscribeToINotifyPropertyChanged(temp);
@@ -209,21 +209,11 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
 
     protected virtual void OnItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(ISelectable.IsSelected) && 
+        if (e.PropertyName == nameof(ISelectable.IsSelected) &&
             sender is T senderAsTyped)
         {
             if (senderAsTyped.IsSelected == true)
             {
-                if (AllowMultipleSelections == false)
-                {
-                    foreach (var item in Items.Where(
-                        x => x.IsSelected == true && 
-                        x != senderAsTyped))
-                    {
-                        item.IsSelected = false;
-                    }
-                }
-
                 if (_SelectedItem != senderAsTyped)
                 {
                     SelectedItem = senderAsTyped;
@@ -253,7 +243,7 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
 
         return selected;
     }
-
+    
     private const string SelectedItemPropertyName = "SelectedItem";
     private T? _SelectedItem;
 
@@ -266,21 +256,33 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
         {
             if (_SelectedItem == null || _SelectedItem.IsSelected == false)
             {
-                _SelectedItem = GetFirstSelectedItem(Items);
+                var newSelectedItem = GetFirstSelectedItem(Items);
+
+                _SelectedItem = newSelectedItem;
             }
 
             return _SelectedItem;
         }
         set
         {
-            if (_SelectedItem == null && value == null)
+            if (BeforeSetSelectedItem != null && BeforeSetSelectedItem(this, value) == false)
+            {
+                return;
+            }
+
+            if (IgnoreRequestsToSetNullValuesAsSelected == true && value == null)
+            {
+                return;
+            }
+
+            var currentSelectedItem = _SelectedItem;
+
+            if (currentSelectedItem == null && value == null)
             {
                 // no change
             }
-            else if (_SelectedItem == null && value != null)
+            else if (currentSelectedItem == null && value != null)
             {
-                Console.WriteLine($"SelectedItem is null, setting to {value.ToString()}.");
-
                 if (value.IsSelected == false)
                 {
                     value.IsSelected = true;
@@ -288,33 +290,11 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
 
                 _SelectedItem = value;
 
-                RaiseOnItemSelected();
+                RaiseOnItemSelected(value);
                 RaisePropertyChanged(nameof(SelectedItem));
             }
-            else if (_SelectedItem != null && value == null)
+            else if (currentSelectedItem != null && value == null)
             {
-                Console.WriteLine("SelectedItem is {0}, setting to null.", _SelectedItem.ToString());
-
-                if (AllowMultipleSelections == false)
-                {
-                    _SelectedItem.IsSelected = false;
-                }
-
-                _SelectedItem = value;
-
-                RaiseOnItemSelected();
-
-                RaisePropertyChanged(nameof(SelectedItem));
-            }
-            else if (_SelectedItem != null && _SelectedItem != value)
-            {
-                Console.WriteLine($"SelectedItem is {_SelectedItem.ToString()}, setting to {value}.");
-
-                if (AllowMultipleSelections == false)
-                {
-                    _SelectedItem.IsSelected = false;
-                }
-
                 _SelectedItem = value;
 
                 if (_SelectedItem != null)
@@ -322,13 +302,35 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
                     _SelectedItem.IsSelected = true;
                 }
 
-                RaiseOnItemSelected();
-
+                RaiseOnItemSelected(value);
                 RaisePropertyChanged(nameof(SelectedItem));
+
+                if (AllowMultipleSelections == false)
+                {
+                    currentSelectedItem.IsSelected = false;
+                }
+            }
+            else if (currentSelectedItem != null && _SelectedItem != value)
+            {
+                _SelectedItem = value;
+
+                if (value != null && value.IsSelected == false)
+                {
+                    value.IsSelected = true;
+                }
+
+                RaiseOnItemSelected(value);
+                RaisePropertyChanged(nameof(SelectedItem));
+
+                if (AllowMultipleSelections == false &&
+                    currentSelectedItem != _SelectedItem)
+                {
+                    currentSelectedItem.IsSelected = false;
+                }
             }
             else
             {
-                Console.WriteLine($"No change. SelectedItem is already {value}.");
+                Debug.WriteLine($"No change. SelectedItem is already {value}.");
             }
         }
     }
@@ -347,7 +349,7 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
     private const string AllowMultipleSelectionsPropertyName = "AllowMultipleSelections";
 
     private bool _AllowMultipleSelections;
-    
+
     /// <summary>
     /// Gets or sets a value indicating whether multiple selections are allowed.
     /// </summary>
@@ -363,6 +365,12 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
             RaisePropertyChanged(AllowMultipleSelectionsPropertyName);
         }
     }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether requests to set null values as the selected item should be ignored.
+    /// When true, setting SelectedItem to null will have no effect. Default is false.
+    /// </summary>
+    public bool IgnoreRequestsToSetNullValuesAsSelected { get; set; } = false;
 
     private const string IsValidPropertyName = "IsValid";
 
@@ -387,6 +395,9 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
     private const string IsEnabledPropertyName = "IsEnabled";
 
     private bool _IsEnabled = true;
+    
+    
+
     /// <summary>
     /// Gets or sets a value indicating whether this view model is enabled.
     /// </summary>
@@ -402,6 +413,56 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
             RaisePropertyChanged(IsEnabledPropertyName);
         }
     }
-}
 
+    /// <summary>
+    /// Delegate for intercepting selected item changes before they are applied.
+    /// Return false to cancel the selection change.
+    /// </summary>
+    /// <param name="sender">The source of the event.</param>
+    /// <param name="value">The proposed new selected item.</param>
+    /// <returns>True to allow the selection change, false to cancel it.</returns>
+    public delegate bool BeforeSetSelectedItemDelegate(object sender, T? value);
+
+    /// <summary>
+    /// Gets or sets a delegate that is called before the selected item is changed.
+    /// Return false from the delegate to cancel the selection change.
+    /// </summary>
+    public BeforeSetSelectedItemDelegate? BeforeSetSelectedItem { get; set; }
+
+    /// <summary>
+    /// Returns the index of the specified item in the collection.
+    /// </summary>
+    /// <param name="item">The item to locate.</param>
+    /// <returns>The zero-based index of the item, or -1 if not found.</returns>
+    public int IndexOf(T item)
+    {
+        return Items.IndexOf(item);
+    }
+
+    /// <summary>
+    /// Event raised after an item has been moved within the collection.
+    /// </summary>
+    public event EventHandler<MoveEventArgs<T>>? AfterMove;
+
+    /// <summary>
+    /// Moves an item from one position to another in the collection.
+    /// </summary>
+    /// <param name="draggedIndex">The current index of the item to move.</param>
+    /// <param name="targetIndex">The index to move the item to.</param>
+    public void Move(int draggedIndex, int targetIndex)
+    {
+        Items.Move(draggedIndex, targetIndex);
+        OnAfterMove(draggedIndex, targetIndex);
+    }
+
+    /// <summary>
+    /// Raises the AfterMove event.
+    /// </summary>
+    /// <param name="draggedIndex">The original index of the moved item.</param>
+    /// <param name="targetIndex">The new index of the moved item.</param>
+    protected virtual void OnAfterMove(int draggedIndex, int targetIndex)
+    {
+        AfterMove?.Invoke(this, new MoveEventArgs<T>(draggedIndex, targetIndex));
+    }
+}
 
