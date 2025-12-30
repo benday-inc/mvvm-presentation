@@ -6,7 +6,7 @@ namespace Benday.Presentation;
 
 /// <summary>
 /// Message manager that shows a message box to the user.
-/// This implementation uses the Shell.Current.CurrentPage.DisplayAlert() method.
+/// This implementation uses the Shell.Current.CurrentPage.DisplayAlertAsync() method.
 /// </summary>
 public class MessageBoxMessageManager : IMessageManager
 {
@@ -37,6 +37,6 @@ public class MessageBoxMessageManager : IMessageManager
     /// <returns></returns>
     public async Task ShowMessage(string message, string title = "Info")
     {        
-        await Shell.Current.CurrentPage.DisplayAlert(title, message, "OK");
+        await Shell.Current.CurrentPage.DisplayAlertAsync(title, message, "OK");
     }
 }
