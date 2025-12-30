@@ -1,10 +1,56 @@
-# Benday.Presentation
-A collection of classes and utility methods working with the model-view-viewmodel (MVVM) pattern in MAUI .NET. These classes support the controls in the Benday.Presentation.Controls package.
+# Benday.Presentation - MAUI MVVM Toolkit
 
-Written by Benjamin Day  
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer (PST)
-https://www.benday.com  
-info@benday.com 
+MVVM toolkit for .NET MAUI that reduces boilerplate and simplifies data binding.
+
+[![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+Written by Benjamin Day
+Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer
+https://www.benday.com
+https://www.slidespeaker.ai
+info@benday.com
+YouTube: https://www.youtube.com/@_benday
+
+## Key Features
+
+- **ViewModelField<T>** - Wrap form fields with built-in support for labels, validation messages, visibility, and enabled state
+- **SelectableCollectionViewModel<T>** - Observable collections with automatic selection tracking (single or multi-select)
+- **MessagingViewModelBase** - Display message boxes and dialogs from your ViewModels
+- **ExceptionHandlingRelayCommand** - Commands that catch and display exceptions automatically
+- **Value Converters** - Common converters for MAUI data binding
+
+## Suggestions, Problems, or Bugs?
 
 *Got ideas for features you'd like to see? Found a bug? Let us know by submitting an issue https://github.com/benday-inc/mvvm-presentation/issues*. *Want to contribute? Submit a pull request.*
 
+## Installing
+
+```bash
+dotnet add package Benday.Presentation
+```
+
+## Quick Start
+
+```csharp
+public class MyViewModel : ViewModelBase
+{
+    public ViewModelField<string> FirstName { get; } = new("First Name");
+    public ViewModelField<string> LastName { get; } = new("Last Name");
+
+    public void Validate()
+    {
+        FirstName.IsValid = !string.IsNullOrEmpty(FirstName.Value);
+        FirstName.ValidationMessage = FirstName.IsValid ? "" : "Required";
+    }
+}
+```
+
+## Documentation
+
+Full documentation: https://benday-inc.github.io/mvvm-presentation/
+
+## Related Packages
+
+- **[Benday.Presentation.Controls](https://www.nuget.org/packages/Benday.Presentation.Controls/)** - Ready-to-use MAUI controls that bind to ViewModelField objects
