@@ -1,0 +1,84 @@
+# Benday.Presentation.Core - MVVM view models without a UI framework
+
+The view models, interfaces and commands of the Benday.Presentation MVVM toolkit, with no
+dependency on .NET MAUI or WPF. Reference it from the project that holds your view models
+and from your unit tests; the UI packages build on it.
+
+[![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.Core.svg)](https://www.nuget.org/packages/Benday.Presentation.Core/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+Written by Benjamin Day
+Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer
+https://www.benday.com
+https://www.slidespeaker.ai
+info@benday.com
+YouTube: https://www.youtube.com/@_benday
+
+## Key Features
+
+- **ViewModelField<T>** - One object per form field: `Value`, `IsVisible`, `IsEnabled`, `IsValid` and `ValidationMessage`
+- **SelectableCollectionViewModel<T>** - Observable collection that keeps `SelectedItem` and each item's `IsSelected` in step (single or multi-select), with `Move()` for reordering and `BeforeSetSelectedItem` to veto a selection
+- **FilterableListViewModel<T>** - A selectable collection with a `Filter` text property
+- **SingleSelectListViewModel / MultiSelectListViewModel** - Lists of `SelectableItem` for drop-downs and list boxes
+- **MessagingViewModelBase / IMessageManager** - Show messages from a view model without touching the UI, so tests can fake it
+- **ExceptionHandlingRelayCommand / ExceptionHandlingAsyncRelayCommand** - Commands that catch exceptions and show them through `IMessageManager`
+
+The namespace is `Benday.Presentation`.
+
+## Installing
+
+```bash
+dotnet add package Benday.Presentation.Core
+```
+
+You only need to add it yourself in projects with no UI. `Benday.Presentation` (MAUI) and
+`Benday.Presentation.Wpf` bring it in.
+
+## Quick Start
+
+```csharp
+using Benday.Presentation;
+
+public class PersonViewModel : MessagingViewModelBase
+{
+    public PersonViewModel(IMessageManager messages) : base(messages)
+    {
+        SaveCommand = new ExceptionHandlingAsyncRelayCommand(Messages, SaveAsync);
+    }
+
+    public ViewModelField<string> FirstName { get; } = new(string.Empty);
+    public ViewModelField<int> Age { get; } = new(0);
+    public SingleSelectListViewModel Country { get; } = new(new[]
+    {
+        new SelectableItem(true, "Canada"),
+        new SelectableItem(false, "United States")
+    });
+
+    public ExceptionHandlingAsyncRelayCommand SaveCommand { get; }
+
+    private async Task SaveAsync()
+    {
+        FirstName.IsValid = !string.IsNullOrWhiteSpace(FirstName.Value);
+        FirstName.ValidationMessage = FirstName.IsValid ? "" : "First name is required";
+
+        if (FirstName.IsValid)
+        {
+            await Task.Delay(500); // save somewhere; an exception here is shown to the user
+        }
+    }
+}
+```
+
+## Documentation
+
+Full documentation: https://benday-inc.github.io/mvvm-presentation/
+
+## Suggestions, Problems, or Bugs?
+
+*Got ideas for features you'd like to see? Found a bug? Let us know by submitting an issue https://github.com/benday-inc/mvvm-presentation/issues*. *Want to contribute? Submit a pull request.*
+
+## Related Packages
+
+- **[Benday.Presentation.Wpf](https://www.nuget.org/packages/Benday.Presentation.Wpf/)** - WPF controls, converters and message boxes for these view models
+- **[Benday.Presentation](https://www.nuget.org/packages/Benday.Presentation/)** - .NET MAUI converters, styles and message boxes
+- **[Benday.Presentation.Controls](https://www.nuget.org/packages/Benday.Presentation.Controls/)** - .NET MAUI controls

@@ -1,0 +1,40 @@
+<local:FieldControlBase
+    x:Class="Benday.Presentation.Wpf.Controls.ListboxField"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:Benday.Presentation.Wpf.Controls"
+    xmlns:ValueConverters="clr-namespace:Benday.Presentation.Wpf.ValueConverters">
+    <local:FieldControlBase.Resources>
+        <ValueConverters:NotVisibilityValueConverter x:Key="NotVisibility" />
+        <ValueConverters:SmartValueConverter x:Key="SmartValue" />
+    </local:FieldControlBase.Resources>
+    <Grid x:Name="LayoutRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            Grid.Row="0"
+            x:Name="_Label"
+            Text="{Binding LabelText, RelativeSource={RelativeSource AncestorType={x:Type local:FieldControlBase}}}"
+            IsEnabled="{Binding IsEnabled, FallbackValue=True}"
+            Style="{DynamicResource FieldLabelStyle}" />
+
+        <TextBlock
+            Grid.Row="1"
+            x:Name="_ValidationMessage"
+            Text="{Binding ValidationMessage}"
+            Visibility="{Binding IsValid, Converter={StaticResource NotVisibility}, FallbackValue=Collapsed}"
+            Style="{DynamicResource FieldErrorStyle}" />
+
+        <ListBox
+            Grid.Row="2"
+            x:Name="_Listbox"
+            ItemsSource="{Binding Items}"
+            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+            IsEnabled="{Binding IsEnabled, FallbackValue=True}"
+            Style="{DynamicResource FieldListBoxStyle}" />
+    </Grid>
+</local:FieldControlBase>

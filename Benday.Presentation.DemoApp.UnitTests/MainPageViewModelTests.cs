@@ -1,6 +1,5 @@
 using Benday.Presentation;
 using Benday.Presentation.DemoApp.Api.ViewModels;
-using FluentAssertions;
 
 namespace Benday.ControlsAndViewModelSample.UnitTests;
 
@@ -87,7 +86,7 @@ public class MainPageViewModelTests
         // Arrange
         var viewModel = new MainPageViewModel(_MessageManager);
 
-        viewModel.MiscellaneousItems.Items.Count.Should().NotBe(0);
+        AssertThat.AreNotEqual(0, viewModel.MiscellaneousItems.Items.Count, "The demo should have miscellaneous items.");
 
         var itemCount = viewModel.MiscellaneousItems.Items.Count;
 
@@ -96,11 +95,11 @@ public class MainPageViewModelTests
         for (int i = 0; i < itemCount; i++)
         {
             var item = viewModel.MiscellaneousItems.Items[i];
-            item.IsSelected.Should().BeFalse();
+            AssertThat.IsFalse(item.IsSelected, $"Item {i} should not be selected yet.");
 
             item.IsSelected = true;
 
-            item.IsSelected.Should().BeTrue();
+            AssertThat.IsTrue(item.IsSelected, $"Item {i} should be selected.");
         }
     }
 
@@ -110,7 +109,7 @@ public class MainPageViewModelTests
         // Arrange
         var viewModel = new MainPageViewModel(_MessageManager);
 
-        viewModel.MiscellaneousItems.Items.Count.Should().NotBe(0);
+        AssertThat.AreNotEqual(0, viewModel.MiscellaneousItems.Items.Count, "The demo should have miscellaneous items.");
 
         var itemCount = viewModel.MiscellaneousItems.Items.Count;
 
@@ -119,11 +118,11 @@ public class MainPageViewModelTests
         for (int i = 0; i < itemCount; i++)
         {
             var item = viewModel.MiscellaneousItems.Items[i];
-            item.IsSelected.Should().BeFalse();
+            AssertThat.IsFalse(item.IsSelected, $"Item {i} should not be selected yet.");
 
             viewModel.MiscellaneousItems.SelectedItem = item;
 
-            item.IsSelected.Should().BeTrue();
+            AssertThat.IsTrue(item.IsSelected, $"Item {i} should be selected.");
         }
     }
 
@@ -211,5 +210,34 @@ public class MainPageViewModelTests
         Assert.Equal(originalSingleSelectFieldIsEnabled, viewModel.SingleSelectField.IsEnabled);
         Assert.Equal(originalListboxSingleSelectFieldIsEnabled,
             viewModel.ListboxSingleSelectField.IsEnabled);
+    }
+
+    [Fact]
+    public async Task SlowOperationCommand_ShouldShowMessageWhenTheWorkFinishes()
+    {
+        // Arrange
+        var viewModel = new MainPageViewModel(_MessageManager);
+        viewModel.SlowOperationDuration = TimeSpan.Zero;
+        var command = viewModel.SlowOperationCommand.ShouldBeOfType<ExceptionHandlingAsyncRelayCommand>(
+            "SlowOperationCommand should be the async command.");
+
+        // Act
+        await command.ExecuteAsync(null);
+
+        // Assert
+        _MessageManager.AssertShowMessageString();
+    }
+
+    [Fact]
+    public void ToggleVisibilityCommand_ShouldToggleTheNotesField()
+    {
+        // Arrange
+        var viewModel = new MainPageViewModel(_MessageManager);
+
+        // Act
+        viewModel.ToggleVisibilityCommand.Execute(null);
+
+        // Assert
+        AssertThat.IsFalse(viewModel.NotesField.IsVisible, "NotesField should be hidden with the other fields.");
     }
 }

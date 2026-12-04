@@ -21,7 +21,7 @@ public partial class TextEditorField : ContentView, ILabeledField
         InitializeComponent();
     }
 
-    private void Entry_Completed(object sender, EventArgs e)
+    private void Entry_Completed(object? sender, EventArgs e)
     {
 
     }

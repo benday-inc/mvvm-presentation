@@ -1,0 +1,18 @@
+<Application
+    x:Class="Benday.Presentation.Wpf.DemoApp.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!--
+        Nothing from Benday.Presentation.Wpf is needed here: the field controls carry
+        their own default styles. To restyle them, define FieldLabelStyle,
+        FieldTextboxStyle and friends here (see Styles/Styles.xaml in the library).
+        -->
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+        </Style>
+    </Application.Resources>
+</Application>
