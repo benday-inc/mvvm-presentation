@@ -8,7 +8,7 @@ Four NuGet packages for MVVM development on WPF and .NET MAUI. The view models
 are written once, on plain .NET, and each UI framework gets a thin layer on top.
 
 ```
-Benday.Presentation.Core          netstandard2.0, net10.0, net11.0   the view models; no UI framework
+Benday.Presentation.Core          net10.0, net11.0           the view models; no UI framework
 ├── Benday.Presentation.Wpf       net10.0-windows, net11.0-windows  controls, converters, styles, MessageBoxMessageManager
 └── Benday.Presentation           .NET MAUI 10 and 11        converters, styles, MessageBoxMessageManager
     └── Benday.Presentation.Controls   .NET MAUI 10 and 11   controls
@@ -74,7 +74,7 @@ resolves once the matching versions are on a feed.
 
 | Project | Targets | Notes |
 | --- | --- | --- |
-| Benday.Presentation.Core | netstandard2.0; net10.0; net11.0 | netstandard2.0 is for .NET Framework and other older hosts; it compiles the same source, with a small `ReferenceEqualityComparer` stand-in, and no test project runs against it |
+| Benday.Presentation.Core | net10.0; net11.0 | |
 | Benday.Presentation | net10.0 and net11.0, each plain, -ios, -maccatalyst, and -windows10.0.19041.0 on Windows | MAUI |
 | Benday.Presentation.Controls | net10.0 and net11.0: -android, -ios, -maccatalyst, -windows10.0.19041.0 | MAUI; Android min 24 (.NET 11 requires it) |
 | Benday.Presentation.Wpf | net10.0-windows; net11.0-windows | |

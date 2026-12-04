@@ -24,7 +24,7 @@ YouTube: https://www.youtube.com/@_benday
 | **Benday.Presentation.Controls** | .NET MAUI | Field controls | [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.Controls.svg)](https://www.nuget.org/packages/Benday.Presentation.Controls/) |
 
 ```
-Benday.Presentation.Core          (netstandard2.0, net10.0, net11.0)
+Benday.Presentation.Core          (net10.0, net11.0)
 ├── Benday.Presentation.Wpf       (net10.0-windows, net11.0-windows)
 └── Benday.Presentation           (.NET MAUI 10 and 11)
     └── Benday.Presentation.Controls
