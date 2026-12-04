@@ -19,6 +19,8 @@ https://www.honestcheetah.com
 info@benday.com  
 YouTube: https://www.youtube.com/@_benday  
 
+> 📖 **New book:** [*Azure Cosmos DB for .NET Developers: From Document Thinking to Production Patterns*](https://a.co/d/0dYOd6D8) — It's the book on Cosmos DB for .NET developers! Document modeling with aggregate roots, hierarchical partition keys, request unit economics, Change Feed patterns, and a complete production case study — all in C# and ASP.NET Core.
+
 ## Key Features
 
 - **ViewModelField<T>** - Wrap form fields with built-in support for labels, validation messages, visibility, and enabled state
