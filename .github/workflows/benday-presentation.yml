@@ -18,6 +18,13 @@ on:
       - 'docfx_project/**'
   workflow_dispatch:
 
+# A newer push to a pull request cancels the run for the push before it. Runs
+# on master are never cancelled: they queue, so a publish is not cut off
+# halfway through.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   # Benday.Presentation.Core and Benday.Presentation.Wpf, with every test
   # project. Windows, because the WPF tests create real controls.
