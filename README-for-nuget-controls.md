@@ -6,12 +6,12 @@ Ready-to-use .NET MAUI controls for MVVM apps. Bind entire ViewModelField object
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.Presentation.Controls.svg)](https://www.nuget.org/packages/Benday.Presentation.Controls/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Written by Benjamin Day
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer
-https://www.benday.com
-https://www.slidespeaker.ai
-info@benday.com
-YouTube: https://www.youtube.com/@_benday
+Written by Benjamin Day  
+Pluralsight Author | Microsoft MVP  
+https://www.benday.com  
+https://www.honestcheetah.com  
+info@benday.com  
+YouTube: https://www.youtube.com/@_benday  
 
 ## Available Controls
 

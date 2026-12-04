@@ -8,12 +8,12 @@ same view models the .NET MAUI packages use.
 [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.Wpf.svg)](https://www.nuget.org/packages/Benday.Presentation.Wpf/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Written by Benjamin Day
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer
-https://www.benday.com
-https://www.slidespeaker.ai
-info@benday.com
-YouTube: https://www.youtube.com/@_benday
+Written by Benjamin Day  
+Pluralsight Author | Microsoft MVP  
+https://www.benday.com  
+https://www.honestcheetah.com  
+info@benday.com  
+YouTube: https://www.youtube.com/@_benday  
 
 ## Key Features
 

@@ -7,12 +7,12 @@ Write the view models once, on plain .NET, and put either UI on top.
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Written by Benjamin Day
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer
-https://www.benday.com
-https://www.slidespeaker.ai
-info@benday.com
-YouTube: https://www.youtube.com/@_benday
+Written by Benjamin Day  
+Pluralsight Author | Microsoft MVP  
+https://www.benday.com  
+https://www.honestcheetah.com  
+info@benday.com  
+YouTube: https://www.youtube.com/@_benday  
 
 ## Packages
 
