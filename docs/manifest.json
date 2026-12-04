@@ -1,5 +1,5 @@
 {
-  "source_base_path": "/Users/benday/code/benday-inc/mvvm-presentation/docfx_project",
+  "source_base_path": "C:/code/benday-inc/mvvm-presentation/docfx_project",
   "xrefmap": "xrefmap.yml",
   "files": [
     {
@@ -60,20 +60,6 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "api/Benday.Presentation.Controls.PlatformClass1.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/Benday.Presentation.Controls.PlatformClass1.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "Benday.Presentation.Controls.PlatformClass1",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
       "source_relative_path": "api/Benday.Presentation.Controls.Resource.yml",
       "output": {
         ".html": {
@@ -130,6 +116,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.ExceptionHandlingAsyncRelayCommand",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.yml\" sourcestartlinenumber=\"1\">An async relay command that handles exceptions by showing them to the user. It wraps an\nasync action and awaits it when the command is invoked. If the action throws, the exception\nis caught and shown via IMessageManager.ShowMessage(). While the action is running,\n<xref href=\"Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning\" data-throw-if-not-resolved=\"false\"></xref> is true and (by default) the command cannot be executed again.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/Benday.Presentation.ExceptionHandlingRelayCommand.yml",
       "output": {
         ".html": {
@@ -172,20 +172,6 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "api/Benday.Presentation.IMessageBoxSampleViewModel.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/Benday.Presentation.IMessageBoxSampleViewModel.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "Benday.Presentation.IMessageBoxSampleViewModel",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
       "source_relative_path": "api/Benday.Presentation.IMessageManager.yml",
       "output": {
         ".html": {
@@ -197,20 +183,6 @@
       "IsMRef": true,
       "Title": "Benday.Presentation.IMessageManager",
       "Summary": "<p sourcefile=\"api/Benday.Presentation.IMessageManager.yml\" sourcestartlinenumber=\"1\">Interface for requesting showing messages to the user from inside of a view model.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/Benday.Presentation.IProgressBarSampleViewModel.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/Benday.Presentation.IProgressBarSampleViewModel.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "Benday.Presentation.IProgressBarSampleViewModel",
-      "Summary": null
     },
     {
       "type": "ManagedReference",
@@ -421,34 +393,6 @@
       "IsMRef": true,
       "Title": "Benday.Presentation.NavigatableList<T>",
       "Summary": "<p sourcefile=\"api/Benday.Presentation.NavigatableList-1.yml\" sourcestartlinenumber=\"1\">Collection class that allows for navigation forwards or backwards through the collection elements</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/Benday.Presentation.Platforms.iOS.PlatformClass1.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/Benday.Presentation.Platforms.iOS.PlatformClass1.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "Benday.Presentation.Platforms.iOS.PlatformClass1",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/Benday.Presentation.Platforms.iOS.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/Benday.Presentation.Platforms.iOS.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "Benday.Presentation.Platforms.iOS",
-      "Summary": null
     },
     {
       "type": "ManagedReference",
@@ -715,6 +659,286 @@
       "IsMRef": true,
       "Title": "Benday.Presentation.ViewModelField<T>",
       "Summary": "<p sourcefile=\"api/Benday.Presentation.ViewModelField-1.yml\" sourcestartlinenumber=\"1\">View model class that represents a field on a form. For example, &quot;FirstName&quot;, &quot;LastName&quot;, &quot;Age&quot;, or &quot;BirthDate&quot;.\nIt provides properties for validation, visibility, and enabled. If you're using Benday.Presentation.Controls,\nthose field controls will bind to the properties on this class with a single, simple binding expression.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.Controls.ComboboxField.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.Controls.ComboboxField.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.Controls.ComboboxField",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.Controls.ComboboxField.yml\" sourcestartlinenumber=\"1\">A labeled drop-down for a SingleSelectListViewModel or any SelectableCollectionViewModel. Each item shows its ToString() text.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.Controls.FieldControlBase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.Controls.FieldControlBase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.Controls.FieldControlBase",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.Controls.FieldControlBase.yml\" sourcestartlinenumber=\"1\">Base class for the field controls. A field control's DataContext is a whole field view\nmodel (a ViewModelField, a SingleSelectListViewModel, a SelectableCollectionViewModel)\nand the control binds to that view model's Value or Items, IsVisible, IsEnabled, IsValid\nand ValidationMessage properties on its own:</p>\n<pre><code class=\"lang-csharp\">&lt;controls:TextboxField LabelText=\"First Name\" DataContext=\"{Binding FirstName}\" /&gt;</code></pre>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.Controls.LabelField.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.Controls.LabelField.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.Controls.LabelField",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.Controls.LabelField.yml\" sourcestartlinenumber=\"1\">A labeled read-only value for a ViewModelField.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.Controls.ListboxField.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.Controls.ListboxField.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.Controls.ListboxField",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.Controls.ListboxField.yml\" sourcestartlinenumber=\"1\">A labeled list box for a SingleSelectListViewModel or any SelectableCollectionViewModel. Each item shows its ToString() text.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.Controls.TextEditorField.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.Controls.TextEditorField.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.Controls.TextEditorField",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.Controls.TextEditorField.yml\" sourcestartlinenumber=\"1\">A labeled multi-line text box for a ViewModelField of string: wraps, scrolls, accepts Enter and Tab, and spell checks.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.Controls.TextboxField.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.Controls.TextboxField.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.Controls.TextboxField",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.Controls.TextboxField.yml\" sourcestartlinenumber=\"1\">A labeled single-line text box for a ViewModelField. Works for string, int and DateTime fields; the view model is updated as the user types.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.Controls.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.Controls.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.Controls",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.MessageBoxMessageManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.MessageBoxMessageManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.MessageBoxMessageManager",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.MessageBoxMessageManager.yml\" sourcestartlinenumber=\"1\">Implementation of IMessageManager that shows messages to the user with a WPF MessageBox.\nIt can be called from any thread: the message box is shown on the application's UI thread\nand is owned by the active window, so it appears in front of it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.yml\" sourcestartlinenumber=\"1\">Base class for value converters that provides an implementation of WPF's IValueConverter.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.yml\" sourcestartlinenumber=\"1\">Converts a boolean to the opposite Visibility: false is Visible, true is Collapsed.\nThe field controls use it to show a validation message when IsValid is false.\nA null value is Visible.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.yml\" sourcestartlinenumber=\"1\">A value converter that converts a DateTime value to a string value using the current culture's short date pattern.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.ValueConverters.SmartValueConverter",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.yml\" sourcestartlinenumber=\"1\">A value converter that converts between the value returned from the user interface and the value used by the view model.\nThis is typically used with ViewModelField.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.yml\" sourcestartlinenumber=\"1\">Formats a value with a composite format string, for example &quot;{0:C}&quot; or &quot;Total: {0}&quot;.\nOne-way only.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.yml\" sourcestartlinenumber=\"1\">A value converter that converts a string or int32 value to a string value.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.yml\" sourcestartlinenumber=\"1\">A value converter that converts a string value to an upper case string value.\nThis is a one-way converter.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.yml\" sourcestartlinenumber=\"1\">Converts a boolean to a Visibility: true is Visible, false (or null) is Collapsed.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.yml\" sourcestartlinenumber=\"1\">Visible when the value is not null, Collapsed when it is.\nUseful for a detail panel that should only show when something is selected.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter",
+      "Summary": "<p sourcefile=\"api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.yml\" sourcestartlinenumber=\"1\">Visible when the value is null, Collapsed when it is not.\nUseful for &quot;nothing selected&quot; placeholders.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.ValueConverters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.ValueConverters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf.ValueConverters",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Benday.Presentation.Wpf.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Benday.Presentation.Wpf.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Benday.Presentation.Wpf",
+      "Summary": null
     },
     {
       "type": "ManagedReference",

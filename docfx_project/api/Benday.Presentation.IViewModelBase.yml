@@ -15,14 +15,14 @@ items:
   type: Interface
   source:
     remote:
-      path: Benday.Presentation/IViewModelBase.cs
-      branch: master
+      path: Benday.Presentation.Core/IViewModelBase.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IViewModelBase
-    path: ../Benday.Presentation/IViewModelBase.cs
+    path: ../Benday.Presentation.Core/IViewModelBase.cs
     startLine: 9
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Interface for a view model that might need to show a message box to the user.
   example: []
@@ -44,14 +44,14 @@ items:
   type: Event
   source:
     remote:
-      path: Benday.Presentation/IViewModelBase.cs
-      branch: master
+      path: Benday.Presentation.Core/IViewModelBase.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: MessageBoxRequested
-    path: ../Benday.Presentation/IViewModelBase.cs
+    path: ../Benday.Presentation.Core/IViewModelBase.cs
     startLine: 14
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Event raised when the view model requests a message box to be shown to the user.
   example: []

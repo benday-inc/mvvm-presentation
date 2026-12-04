@@ -20,14 +20,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/ProgressBarViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/ProgressBarViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ProgressBarViewModel
-    path: ../Benday.Presentation/ProgressBarViewModel.cs
+    path: ../Benday.Presentation.Core/ProgressBarViewModel.cs
     startLine: 12
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: >-
     View model class that provides properties and methods for showing and updating a progress bar in a long-running operation. 
@@ -68,14 +68,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/ProgressBarViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/ProgressBarViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/ProgressBarViewModel.cs
+    path: ../Benday.Presentation.Core/ProgressBarViewModel.cs
     startLine: 14
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public ProgressBarViewModel()
@@ -97,14 +97,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ProgressBarViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/ProgressBarViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsProgressBarVisible
-    path: ../Benday.Presentation/ProgressBarViewModel.cs
+    path: ../Benday.Presentation.Core/ProgressBarViewModel.cs
     startLine: 22
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets a value indicating whether the progress bar is visible.
   example: []
@@ -130,14 +130,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ProgressBarViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/ProgressBarViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ProgressBarMessage
-    path: ../Benday.Presentation/ProgressBarViewModel.cs
+    path: ../Benday.Presentation.Core/ProgressBarViewModel.cs
     startLine: 38
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the progress bar message.
   example: []
@@ -163,14 +163,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ProgressBarViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/ProgressBarViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsCancelable
-    path: ../Benday.Presentation/ProgressBarViewModel.cs
+    path: ../Benday.Presentation.Core/ProgressBarViewModel.cs
     startLine: 54
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets value indicating if the operation is cancelable.
   example: []
@@ -196,14 +196,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ProgressBarViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/ProgressBarViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: CancelOperationCommand
-    path: ../Benday.Presentation/ProgressBarViewModel.cs
+    path: ../Benday.Presentation.Core/ProgressBarViewModel.cs
     startLine: 69
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the cancel operation command.
   example: []
@@ -229,14 +229,14 @@ items:
   type: Event
   source:
     remote:
-      path: Benday.Presentation/ProgressBarViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/ProgressBarViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: OnCancelRequested
-    path: ../Benday.Presentation/ProgressBarViewModel.cs
+    path: ../Benday.Presentation.Core/ProgressBarViewModel.cs
     startLine: 83
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Event raised when the cancel operation is requested.
   example: []

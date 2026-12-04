@@ -13,12 +13,8 @@ items:
   fullName: Benday.Presentation.Controls.Resource
   type: Class
   source:
-    remote:
-      path: Benday.Presentation.Controls/obj/Release/net10.0-android/designtime/__Microsoft.Android.Resource.Designer.cs
-      branch: master
-      repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Resource
-    path: ../Benday.Presentation.Controls/obj/Release/net10.0-android/designtime/__Microsoft.Android.Resource.Designer.cs
+    path: C:\code\benday-inc\mvvm-presentation\Benday.Presentation.Controls\obj\Release\net10.0-android\__Microsoft.Android.Resource.Designer.cs
     startLine: 14
   assemblies:
   - Benday.Presentation.Controls

@@ -20,14 +20,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/MessageBoxEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/MessageBoxEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: MessageBoxEventArgs
-    path: ../Benday.Presentation/MessageBoxEventArgs.cs
+    path: ../Benday.Presentation.Core/MessageBoxEventArgs.cs
     startLine: 8
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Event arguments for requesting that a message box to be shown to the user.
   example: []
@@ -59,14 +59,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/MessageBoxEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/MessageBoxEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/MessageBoxEventArgs.cs
+    path: ../Benday.Presentation.Core/MessageBoxEventArgs.cs
     startLine: 10
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public MessageBoxEventArgs(string message)
@@ -91,14 +91,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/MessageBoxEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/MessageBoxEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/MessageBoxEventArgs.cs
+    path: ../Benday.Presentation.Core/MessageBoxEventArgs.cs
     startLine: 23
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Initializes a new instance of the MessageBoxEventArgs class.
   example: []
@@ -129,14 +129,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/MessageBoxEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/MessageBoxEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/MessageBoxEventArgs.cs
+    path: ../Benday.Presentation.Core/MessageBoxEventArgs.cs
     startLine: 38
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Initializes a new instance of the MessageBoxEventArgs class.
   example: []
@@ -165,14 +165,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/MessageBoxEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/MessageBoxEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Message
-    path: ../Benday.Presentation/MessageBoxEventArgs.cs
+    path: ../Benday.Presentation.Core/MessageBoxEventArgs.cs
     startLine: 47
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: The message to show to the user.
   example: []
@@ -196,14 +196,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/MessageBoxEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/MessageBoxEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsUnexpectedException
-    path: ../Benday.Presentation/MessageBoxEventArgs.cs
+    path: ../Benday.Presentation.Core/MessageBoxEventArgs.cs
     startLine: 52
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: True if the exception was unexpected.
   example: []
@@ -227,14 +227,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/MessageBoxEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/MessageBoxEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Exception
-    path: ../Benday.Presentation/MessageBoxEventArgs.cs
+    path: ../Benday.Presentation.Core/MessageBoxEventArgs.cs
     startLine: 57
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: The exception that was thrown.
   example: []

@@ -18,14 +18,14 @@ items:
   type: Interface
   source:
     remote:
-      path: Benday.Presentation/ISelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/ISelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ISelectableItem
-    path: ../Benday.Presentation/ISelectableItem.cs
+    path: ../Benday.Presentation.Core/ISelectableItem.cs
     startLine: 9
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: >-
     Interface for a view model that can be selected. This is typically used in a list of items where the user can select one or more items.
@@ -35,6 +35,8 @@ items:
   syntax:
     content: 'public interface ISelectableItem : ISelectable, INotifyPropertyChanged'
     content.vb: Public Interface ISelectableItem Inherits ISelectable, INotifyPropertyChanged
+  derivedClasses:
+  - Benday.Presentation.SelectableItem
   inheritedMembers:
   - Benday.Presentation.ISelectable.IsSelected
   - System.ComponentModel.INotifyPropertyChanged.PropertyChanged
@@ -51,14 +53,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ISelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/ISelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Text
-    path: ../Benday.Presentation/ISelectableItem.cs
+    path: ../Benday.Presentation.Core/ISelectableItem.cs
     startLine: 14
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the text to display to the user.
   example: []
@@ -82,14 +84,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ISelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/ISelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Value
-    path: ../Benday.Presentation/ISelectableItem.cs
+    path: ../Benday.Presentation.Core/ISelectableItem.cs
     startLine: 19
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the value of the item.
   example: []
@@ -113,14 +115,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ISelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/ISelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Id
-    path: ../Benday.Presentation/ISelectableItem.cs
+    path: ../Benday.Presentation.Core/ISelectableItem.cs
     startLine: 24
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the id of the item.  Typically an integer primary key.
   example: []
@@ -144,14 +146,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ISelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/ISelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: TooltipText
-    path: ../Benday.Presentation/ISelectableItem.cs
+    path: ../Benday.Presentation.Core/ISelectableItem.cs
     startLine: 29
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the tooltip text.
   example: []

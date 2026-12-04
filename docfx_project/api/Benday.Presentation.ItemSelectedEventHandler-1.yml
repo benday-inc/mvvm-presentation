@@ -14,14 +14,14 @@ items:
   type: Delegate
   source:
     remote:
-      path: Benday.Presentation/ItemSelectedEventHandler.cs
-      branch: master
+      path: Benday.Presentation.Core/ItemSelectedEventHandler.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ItemSelectedEventHandler
-    path: ../Benday.Presentation/ItemSelectedEventHandler.cs
+    path: ../Benday.Presentation.Core/ItemSelectedEventHandler.cs
     startLine: 11
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Delegate for handling item selected events in a SelectableCollectionViewModel.
   example: []

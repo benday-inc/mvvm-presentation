@@ -14,14 +14,14 @@ items:
   type: Delegate
   source:
     remote:
-      path: Benday.Presentation/MessageBoxEventHandler.cs
-      branch: master
+      path: Benday.Presentation.Core/MessageBoxEventHandler.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: MessageBoxEventHandler
-    path: ../Benday.Presentation/MessageBoxEventHandler.cs
+    path: ../Benday.Presentation.Core/MessageBoxEventHandler.cs
     startLine: 10
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Delegate for requesting a message box to be shown to the user.
   example: []

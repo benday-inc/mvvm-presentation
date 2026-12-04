@@ -6,6 +6,7 @@ items:
   parent: Benday.Presentation
   children:
   - Benday.Presentation.ExceptionHandlingRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Action)
+  - Benday.Presentation.ExceptionHandlingRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Action,System.Func{System.Boolean})
   - Benday.Presentation.ExceptionHandlingRelayCommand.CanExecute(System.Object)
   - Benday.Presentation.ExceptionHandlingRelayCommand.CanExecuteChanged
   - Benday.Presentation.ExceptionHandlingRelayCommand.Execute(System.Object)
@@ -19,14 +20,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/ExceptionHandlingRelayCommand.cs
-      branch: master
+      path: Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ExceptionHandlingRelayCommand
-    path: ../Benday.Presentation/ExceptionHandlingRelayCommand.cs
+    path: ../Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
     startLine: 10
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: >-
     A relay command that handles exceptions by showing them to the user. This class wraps an existing action and
@@ -62,14 +63,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/ExceptionHandlingRelayCommand.cs
-      branch: master
+      path: Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/ExceptionHandlingRelayCommand.cs
-    startLine: 28
+    path: ../Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+    startLine: 33
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Creates a new instance of the <xref href="Benday.Presentation.ExceptionHandlingRelayCommand" data-throw-if-not-resolved="false"></xref> class.
   example: []
@@ -91,6 +92,56 @@ items:
   nameWithType.vb: ExceptionHandlingRelayCommand.New(IMessageManager, Action)
   fullName.vb: Benday.Presentation.ExceptionHandlingRelayCommand.New(Benday.Presentation.IMessageManager, System.Action)
   name.vb: New(IMessageManager, Action)
+- uid: Benday.Presentation.ExceptionHandlingRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Action,System.Func{System.Boolean})
+  commentId: M:Benday.Presentation.ExceptionHandlingRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Action,System.Func{System.Boolean})
+  id: '#ctor(Benday.Presentation.IMessageManager,System.Action,System.Func{System.Boolean})'
+  parent: Benday.Presentation.ExceptionHandlingRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: ExceptionHandlingRelayCommand(IMessageManager, Action, Func<bool>?)
+  nameWithType: ExceptionHandlingRelayCommand.ExceptionHandlingRelayCommand(IMessageManager, Action, Func<bool>?)
+  fullName: Benday.Presentation.ExceptionHandlingRelayCommand.ExceptionHandlingRelayCommand(Benday.Presentation.IMessageManager, System.Action, System.Func<bool>?)
+  type: Constructor
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: .ctor
+    path: ../Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+    startLine: 47
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: >-
+    Creates a new instance of the <xref href="Benday.Presentation.ExceptionHandlingRelayCommand" data-throw-if-not-resolved="false"></xref> class
+
+    that can be enabled and disabled.
+  example: []
+  syntax:
+    content: public ExceptionHandlingRelayCommand(IMessageManager msgManager, Action execute, Func<bool>? canExecute)
+    parameters:
+    - id: msgManager
+      type: Benday.Presentation.IMessageManager
+      description: Instance of IMessageManager to use
+    - id: execute
+      type: System.Action
+      description: The action to perform
+    - id: canExecute
+      type: System.Func{System.Boolean}
+      description: >-
+        Returns true when the command can run. Call
+            <xref href="Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged" data-throw-if-not-resolved="false"></xref> when the answer changes. Null means always.
+    content.vb: Public Sub New(msgManager As IMessageManager, execute As Action, canExecute As Func(Of Boolean))
+  overload: Benday.Presentation.ExceptionHandlingRelayCommand.#ctor*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: ''
+  nameWithType.vb: ExceptionHandlingRelayCommand.New(IMessageManager, Action, Func(Of Boolean))
+  fullName.vb: Benday.Presentation.ExceptionHandlingRelayCommand.New(Benday.Presentation.IMessageManager, System.Action, System.Func(Of Boolean))
+  name.vb: New(IMessageManager, Action, Func(Of Boolean))
 - uid: Benday.Presentation.ExceptionHandlingRelayCommand.CanExecuteChanged
   commentId: E:Benday.Presentation.ExceptionHandlingRelayCommand.CanExecuteChanged
   id: CanExecuteChanged
@@ -104,16 +155,16 @@ items:
   type: Event
   source:
     remote:
-      path: Benday.Presentation/ExceptionHandlingRelayCommand.cs
-      branch: master
+      path: Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: CanExecuteChanged
-    path: ../Benday.Presentation/ExceptionHandlingRelayCommand.cs
-    startLine: 35
+    path: ../Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+    startLine: 57
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
-  summary: Occurs when changes take place that affect whether or not the command should execute.
+  summary: Raised by <xref href="Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged" data-throw-if-not-resolved="false"></xref> to tell the view to ask CanExecute again.
   example: []
   syntax:
     content: public event EventHandler? CanExecuteChanged
@@ -135,14 +186,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/ExceptionHandlingRelayCommand.cs
-      branch: master
+      path: Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: CanExecute
-    path: ../Benday.Presentation/ExceptionHandlingRelayCommand.cs
-    startLine: 43
+    path: ../Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+    startLine: 64
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Returns true if the command can be executed.
   example: []
@@ -154,7 +205,7 @@ items:
       description: ''
     return:
       type: System.Boolean
-      description: This class always returns true.
+      description: The result of the canExecute function, or true when none was supplied.
     content.vb: Public Function CanExecute(parameter As Object) As Boolean
   overload: Benday.Presentation.ExceptionHandlingRelayCommand.CanExecute*
   implements:
@@ -175,14 +226,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/ExceptionHandlingRelayCommand.cs
-      branch: master
+      path: Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Execute
-    path: ../Benday.Presentation/ExceptionHandlingRelayCommand.cs
-    startLine: 52
+    path: ../Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+    startLine: 73
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Executes the action and handles any exceptions by showing them to the user.
   example: []
@@ -212,16 +263,16 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/ExceptionHandlingRelayCommand.cs
-      branch: master
+      path: Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: NotifyCanExecuteChanged
-    path: ../Benday.Presentation/ExceptionHandlingRelayCommand.cs
-    startLine: 64
+    path: ../Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs
+    startLine: 88
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
-  summary: Notifies that the <xref href="System.Windows.Input.ICommand.CanExecute(System.Object)" data-throw-if-not-resolved="false"></xref> property has changed.
+  summary: Raises <xref href="Benday.Presentation.ExceptionHandlingRelayCommand.CanExecuteChanged" data-throw-if-not-resolved="false"></xref>.
   example: []
   syntax:
     content: public void NotifyCanExecuteChanged()
@@ -616,6 +667,87 @@ references:
   name: Action
   nameWithType: Action
   fullName: System.Action
+- uid: Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged
+  commentId: M:Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged
+  href: Benday.Presentation.ExceptionHandlingRelayCommand.html#Benday_Presentation_ExceptionHandlingRelayCommand_NotifyCanExecuteChanged
+  name: NotifyCanExecuteChanged()
+  nameWithType: ExceptionHandlingRelayCommand.NotifyCanExecuteChanged()
+  fullName: Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged()
+  spec.csharp:
+  - uid: Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged
+    name: NotifyCanExecuteChanged
+    href: Benday.Presentation.ExceptionHandlingRelayCommand.html#Benday_Presentation_ExceptionHandlingRelayCommand_NotifyCanExecuteChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged
+    name: NotifyCanExecuteChanged
+    href: Benday.Presentation.ExceptionHandlingRelayCommand.html#Benday_Presentation_ExceptionHandlingRelayCommand_NotifyCanExecuteChanged
+  - name: (
+  - name: )
+- uid: System.Func{System.Boolean}
+  commentId: T:System.Func{System.Boolean}
+  parent: System
+  definition: System.Func`1
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<bool>
+  nameWithType: Func<bool>
+  fullName: System.Func<bool>
+  nameWithType.vb: Func(Of Boolean)
+  fullName.vb: System.Func(Of Boolean)
+  name.vb: Func(Of Boolean)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: System.Func`1
+  commentId: T:System.Func`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<TResult>
+  nameWithType: Func<TResult>
+  fullName: System.Func<TResult>
+  nameWithType.vb: Func(Of TResult)
+  fullName.vb: System.Func(Of TResult)
+  name.vb: Func(Of TResult)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
 - uid: System.Windows.Input.ICommand.CanExecuteChanged
   commentId: E:System.Windows.Input.ICommand.CanExecuteChanged
   parent: System.Windows.Input.ICommand
@@ -721,6 +853,12 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.object
   - name: )
+- uid: Benday.Presentation.ExceptionHandlingRelayCommand.CanExecuteChanged
+  commentId: E:Benday.Presentation.ExceptionHandlingRelayCommand.CanExecuteChanged
+  href: Benday.Presentation.ExceptionHandlingRelayCommand.html#Benday_Presentation_ExceptionHandlingRelayCommand_CanExecuteChanged
+  name: CanExecuteChanged
+  nameWithType: ExceptionHandlingRelayCommand.CanExecuteChanged
+  fullName: Benday.Presentation.ExceptionHandlingRelayCommand.CanExecuteChanged
 - uid: Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged*
   commentId: Overload:Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged
   href: Benday.Presentation.ExceptionHandlingRelayCommand.html#Benday_Presentation_ExceptionHandlingRelayCommand_NotifyCanExecuteChanged

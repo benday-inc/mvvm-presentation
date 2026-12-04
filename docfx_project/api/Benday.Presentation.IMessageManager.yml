@@ -16,20 +16,23 @@ items:
   type: Interface
   source:
     remote:
-      path: Benday.Presentation/IMessageManager.cs
-      branch: master
+      path: Benday.Presentation.Core/IMessageManager.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IMessageManager
-    path: ../Benday.Presentation/IMessageManager.cs
+    path: ../Benday.Presentation.Core/IMessageManager.cs
     startLine: 7
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Interface for requesting showing messages to the user from inside of a view model.
   example: []
   syntax:
     content: public interface IMessageManager
     content.vb: Public Interface IMessageManager
+  derivedClasses:
+  - Benday.Presentation.MessageBoxMessageManager
+  - Benday.Presentation.Wpf.MessageBoxMessageManager
 - uid: Benday.Presentation.IMessageManager.ShowMessage(System.Exception)
   commentId: M:Benday.Presentation.IMessageManager.ShowMessage(System.Exception)
   id: ShowMessage(System.Exception)
@@ -43,14 +46,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/IMessageManager.cs
-      branch: master
+      path: Benday.Presentation.Core/IMessageManager.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ShowMessage
-    path: ../Benday.Presentation/IMessageManager.cs
+    path: ../Benday.Presentation.Core/IMessageManager.cs
     startLine: 14
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Show a message to the user for an exception.
   example: []
@@ -78,14 +81,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/IMessageManager.cs
-      branch: master
+      path: Benday.Presentation.Core/IMessageManager.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ShowMessage
-    path: ../Benday.Presentation/IMessageManager.cs
+    path: ../Benday.Presentation.Core/IMessageManager.cs
     startLine: 22
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Show a message to the user.
   example: []

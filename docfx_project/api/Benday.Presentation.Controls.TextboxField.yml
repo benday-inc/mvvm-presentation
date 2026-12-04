@@ -17,12 +17,8 @@ items:
   fullName: Benday.Presentation.Controls.TextboxField
   type: Class
   source:
-    remote:
-      path: Benday.Presentation.Controls/obj/Release/net10.0-android/Microsoft.Maui.Controls.SourceGen/Microsoft.Maui.Controls.SourceGen.XamlGenerator/TextboxField.xaml.sg.cs
-      branch: master
-      repo: https://github.com/benday-inc/mvvm-presentation.git
     id: TextboxField
-    path: ../Benday.Presentation.Controls/obj/Release/net10.0-android/Microsoft.Maui.Controls.SourceGen/Microsoft.Maui.Controls.SourceGen.XamlGenerator/TextboxField.xaml.sg.cs
+    path: C:\code\benday-inc\mvvm-presentation\Benday.Presentation.Controls\obj\Release\net10.0-android\Microsoft.Maui.Controls.SourceGen\Microsoft.Maui.Controls.SourceGen.XamlGenerator\TextboxField.xaml.sg.cs
     startLine: 12
   assemblies:
   - Benday.Presentation.Controls
@@ -308,7 +304,7 @@ items:
   source:
     remote:
       path: Benday.Presentation.Controls/TextboxField.xaml.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
     path: ../Benday.Presentation.Controls/TextboxField.xaml.cs
@@ -339,7 +335,7 @@ items:
   source:
     remote:
       path: Benday.Presentation.Controls/TextboxField.xaml.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: LabelText
     path: ../Benday.Presentation.Controls/TextboxField.xaml.cs
@@ -370,7 +366,7 @@ items:
   source:
     remote:
       path: Benday.Presentation.Controls/TextboxField.xaml.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SetLabelText
     path: ../Benday.Presentation.Controls/TextboxField.xaml.cs
@@ -407,7 +403,7 @@ items:
   source:
     remote:
       path: Benday.Presentation.Controls/TextboxField.xaml.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: LabelTextProperty
     path: ../Benday.Presentation.Controls/TextboxField.xaml.cs
@@ -4554,7 +4550,7 @@ references:
   commentId: M:Benday.Presentation.ILabeledField.SetLabelText(System.String)
   parent: Benday.Presentation.ILabeledField
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.string
+  href: Benday.Presentation.ILabeledField.html#Benday_Presentation_ILabeledField_SetLabelText_System_String_
   name: SetLabelText(string)
   nameWithType: ILabeledField.SetLabelText(string)
   fullName: Benday.Presentation.ILabeledField.SetLabelText(string)
@@ -4564,6 +4560,7 @@ references:
   spec.csharp:
   - uid: Benday.Presentation.ILabeledField.SetLabelText(System.String)
     name: SetLabelText
+    href: Benday.Presentation.ILabeledField.html#Benday_Presentation_ILabeledField_SetLabelText_System_String_
   - name: (
   - uid: System.String
     name: string
@@ -4573,6 +4570,7 @@ references:
   spec.vb:
   - uid: Benday.Presentation.ILabeledField.SetLabelText(System.String)
     name: SetLabelText
+    href: Benday.Presentation.ILabeledField.html#Benday_Presentation_ILabeledField_SetLabelText_System_String_
   - name: (
   - uid: System.String
     name: String

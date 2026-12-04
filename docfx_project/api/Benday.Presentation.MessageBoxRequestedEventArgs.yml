@@ -16,14 +16,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/MessageBoxRequestedEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/MessageBoxRequestedEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: MessageBoxRequestedEventArgs
-    path: ../Benday.Presentation/MessageBoxRequestedEventArgs.cs
+    path: ../Benday.Presentation.Core/MessageBoxRequestedEventArgs.cs
     startLine: 5
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public class MessageBoxRequestedEventArgs
@@ -51,14 +51,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/MessageBoxRequestedEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/MessageBoxRequestedEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/MessageBoxRequestedEventArgs.cs
+    path: ../Benday.Presentation.Core/MessageBoxRequestedEventArgs.cs
     startLine: 7
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public MessageBoxRequestedEventArgs(Exception ex)
@@ -83,14 +83,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/MessageBoxRequestedEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/MessageBoxRequestedEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Message
-    path: ../Benday.Presentation/MessageBoxRequestedEventArgs.cs
+    path: ../Benday.Presentation.Core/MessageBoxRequestedEventArgs.cs
     startLine: 12
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public string Message { get; }

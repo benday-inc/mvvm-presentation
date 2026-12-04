@@ -1,0 +1,97 @@
+### YamlMime:ManagedReference
+items:
+- uid: Benday.Presentation.Wpf.Controls
+  commentId: N:Benday.Presentation.Wpf.Controls
+  id: Benday.Presentation.Wpf.Controls
+  children:
+  - Benday.Presentation.Wpf.Controls.ComboboxField
+  - Benday.Presentation.Wpf.Controls.FieldControlBase
+  - Benday.Presentation.Wpf.Controls.LabelField
+  - Benday.Presentation.Wpf.Controls.ListboxField
+  - Benday.Presentation.Wpf.Controls.TextEditorField
+  - Benday.Presentation.Wpf.Controls.TextboxField
+  langs:
+  - csharp
+  - vb
+  name: Benday.Presentation.Wpf.Controls
+  nameWithType: Benday.Presentation.Wpf.Controls
+  fullName: Benday.Presentation.Wpf.Controls
+  type: Namespace
+  assemblies:
+  - Benday.Presentation.Wpf
+references:
+- uid: Benday.Presentation.Wpf.Controls.ComboboxField
+  commentId: T:Benday.Presentation.Wpf.Controls.ComboboxField
+  href: Benday.Presentation.Wpf.Controls.ComboboxField.html
+  name: ComboboxField
+  nameWithType: ComboboxField
+  fullName: Benday.Presentation.Wpf.Controls.ComboboxField
+- uid: Benday.Presentation.Wpf.Controls.FieldControlBase
+  commentId: T:Benday.Presentation.Wpf.Controls.FieldControlBase
+  parent: Benday.Presentation.Wpf.Controls
+  href: Benday.Presentation.Wpf.Controls.FieldControlBase.html
+  name: FieldControlBase
+  nameWithType: FieldControlBase
+  fullName: Benday.Presentation.Wpf.Controls.FieldControlBase
+- uid: Benday.Presentation.Wpf.Controls.LabelField
+  commentId: T:Benday.Presentation.Wpf.Controls.LabelField
+  href: Benday.Presentation.Wpf.Controls.LabelField.html
+  name: LabelField
+  nameWithType: LabelField
+  fullName: Benday.Presentation.Wpf.Controls.LabelField
+- uid: Benday.Presentation.Wpf.Controls.ListboxField
+  commentId: T:Benday.Presentation.Wpf.Controls.ListboxField
+  href: Benday.Presentation.Wpf.Controls.ListboxField.html
+  name: ListboxField
+  nameWithType: ListboxField
+  fullName: Benday.Presentation.Wpf.Controls.ListboxField
+- uid: Benday.Presentation.Wpf.Controls.TextboxField
+  commentId: T:Benday.Presentation.Wpf.Controls.TextboxField
+  href: Benday.Presentation.Wpf.Controls.TextboxField.html
+  name: TextboxField
+  nameWithType: TextboxField
+  fullName: Benday.Presentation.Wpf.Controls.TextboxField
+- uid: Benday.Presentation.Wpf.Controls.TextEditorField
+  commentId: T:Benday.Presentation.Wpf.Controls.TextEditorField
+  href: Benday.Presentation.Wpf.Controls.TextEditorField.html
+  name: TextEditorField
+  nameWithType: TextEditorField
+  fullName: Benday.Presentation.Wpf.Controls.TextEditorField
+- uid: Benday.Presentation.Wpf.Controls
+  commentId: N:Benday.Presentation.Wpf.Controls
+  href: Benday.html
+  name: Benday.Presentation.Wpf.Controls
+  nameWithType: Benday.Presentation.Wpf.Controls
+  fullName: Benday.Presentation.Wpf.Controls
+  spec.csharp:
+  - uid: Benday
+    name: Benday
+    href: Benday.html
+  - name: .
+  - uid: Benday.Presentation
+    name: Presentation
+    href: Benday.Presentation.html
+  - name: .
+  - uid: Benday.Presentation.Wpf
+    name: Wpf
+    href: Benday.Presentation.Wpf.html
+  - name: .
+  - uid: Benday.Presentation.Wpf.Controls
+    name: Controls
+    href: Benday.Presentation.Wpf.Controls.html
+  spec.vb:
+  - uid: Benday
+    name: Benday
+    href: Benday.html
+  - name: .
+  - uid: Benday.Presentation
+    name: Presentation
+    href: Benday.Presentation.html
+  - name: .
+  - uid: Benday.Presentation.Wpf
+    name: Wpf
+    href: Benday.Presentation.Wpf.html
+  - name: .
+  - uid: Benday.Presentation.Wpf.Controls
+    name: Controls
+    href: Benday.Presentation.Wpf.Controls.html

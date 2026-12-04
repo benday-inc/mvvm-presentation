@@ -1,0 +1,125 @@
+### YamlMime:ManagedReference
+items:
+- uid: Benday.Presentation.Wpf.ValueConverters
+  commentId: N:Benday.Presentation.Wpf.ValueConverters
+  id: Benday.Presentation.Wpf.ValueConverters
+  children:
+  - Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase
+  - Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter
+  - Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter
+  - Benday.Presentation.Wpf.ValueConverters.SmartValueConverter
+  - Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter
+  - Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter
+  - Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter
+  - Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter
+  - Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter
+  - Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter
+  langs:
+  - csharp
+  - vb
+  name: Benday.Presentation.Wpf.ValueConverters
+  nameWithType: Benday.Presentation.Wpf.ValueConverters
+  fullName: Benday.Presentation.Wpf.ValueConverters
+  type: Namespace
+  assemblies:
+  - Benday.Presentation.Wpf
+references:
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase
+  parent: Benday.Presentation.Wpf.ValueConverters
+  href: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html
+  name: BendayValueConverterBase
+  nameWithType: BendayValueConverterBase
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase
+- uid: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter
+  href: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.html
+  name: NotVisibilityValueConverter
+  nameWithType: NotVisibilityValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter
+  href: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.html
+  name: ShortDateValueConverter
+  nameWithType: ShortDateValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.SmartValueConverter
+  href: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.html
+  name: SmartValueConverter
+  nameWithType: SmartValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter
+  href: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html
+  name: StringFormatValueConverter
+  nameWithType: StringFormatValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter
+  href: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.html
+  name: StringOrInt32ValueConverter
+  nameWithType: StringOrInt32ValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter
+  href: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.html
+  name: ToUpperCaseValueConverter
+  nameWithType: ToUpperCaseValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter
+  href: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.html
+  name: VisibilityValueConverter
+  nameWithType: VisibilityValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter
+  href: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.html
+  name: VisibleIfNotNullValueConverter
+  nameWithType: VisibleIfNotNullValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter
+  href: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.html
+  name: VisibleIfNullValueConverter
+  nameWithType: VisibleIfNullValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters
+  commentId: N:Benday.Presentation.Wpf.ValueConverters
+  href: Benday.html
+  name: Benday.Presentation.Wpf.ValueConverters
+  nameWithType: Benday.Presentation.Wpf.ValueConverters
+  fullName: Benday.Presentation.Wpf.ValueConverters
+  spec.csharp:
+  - uid: Benday
+    name: Benday
+    href: Benday.html
+  - name: .
+  - uid: Benday.Presentation
+    name: Presentation
+    href: Benday.Presentation.html
+  - name: .
+  - uid: Benday.Presentation.Wpf
+    name: Wpf
+    href: Benday.Presentation.Wpf.html
+  - name: .
+  - uid: Benday.Presentation.Wpf.ValueConverters
+    name: ValueConverters
+    href: Benday.Presentation.Wpf.ValueConverters.html
+  spec.vb:
+  - uid: Benday
+    name: Benday
+    href: Benday.html
+  - name: .
+  - uid: Benday.Presentation
+    name: Presentation
+    href: Benday.Presentation.html
+  - name: .
+  - uid: Benday.Presentation.Wpf
+    name: Wpf
+    href: Benday.Presentation.Wpf.html
+  - name: .
+  - uid: Benday.Presentation.Wpf.ValueConverters
+    name: ValueConverters
+    href: Benday.Presentation.Wpf.ValueConverters.html

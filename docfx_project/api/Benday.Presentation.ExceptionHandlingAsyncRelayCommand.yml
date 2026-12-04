@@ -1,0 +1,1433 @@
+### YamlMime:ManagedReference
+items:
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  commentId: T:Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  id: ExceptionHandlingAsyncRelayCommand
+  parent: Benday.Presentation
+  children:
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task})
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task},System.Func{System.Boolean})
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(System.Object)
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute(System.Object)
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync(System.Object)
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand.PropertyChanged
+  langs:
+  - csharp
+  - vb
+  name: ExceptionHandlingAsyncRelayCommand
+  nameWithType: ExceptionHandlingAsyncRelayCommand
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  type: Class
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: ExceptionHandlingAsyncRelayCommand
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 11
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: >-
+    An async relay command that handles exceptions by showing them to the user. It wraps an
+
+    async action and awaits it when the command is invoked. If the action throws, the exception
+
+    is caught and shown via IMessageManager.ShowMessage(). While the action is running,
+
+    <xref href="Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning" data-throw-if-not-resolved="false"></xref> is true and (by default) the command cannot be executed again.
+  example: []
+  syntax:
+    content: 'public class ExceptionHandlingAsyncRelayCommand : IAsyncRelayCommand, IRelayCommand, ICommand, INotifyPropertyChanged'
+    content.vb: Public Class ExceptionHandlingAsyncRelayCommand Implements IAsyncRelayCommand, IRelayCommand, ICommand, INotifyPropertyChanged
+  inheritance:
+  - System.Object
+  implements:
+  - CommunityToolkit.Mvvm.Input.IAsyncRelayCommand
+  - CommunityToolkit.Mvvm.Input.IRelayCommand
+  - System.Windows.Input.ICommand
+  - System.ComponentModel.INotifyPropertyChanged
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task})
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task})
+  id: '#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task})'
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: ExceptionHandlingAsyncRelayCommand(IMessageManager, Func<Task>)
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand(IMessageManager, Func<Task>)
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand(Benday.Presentation.IMessageManager, System.Func<System.Threading.Tasks.Task>)
+  type: Constructor
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: .ctor
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 23
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: Creates a new instance of the <xref href="Benday.Presentation.ExceptionHandlingAsyncRelayCommand" data-throw-if-not-resolved="false"></xref> class.
+  example: []
+  syntax:
+    content: public ExceptionHandlingAsyncRelayCommand(IMessageManager msgManager, Func<Task> execute)
+    parameters:
+    - id: msgManager
+      type: Benday.Presentation.IMessageManager
+      description: Instance of IMessageManager to use
+    - id: execute
+      type: System.Func{System.Threading.Tasks.Task}
+      description: The async action to perform
+    content.vb: Public Sub New(msgManager As IMessageManager, execute As Func(Of Task))
+  overload: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: ''
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.New(IMessageManager, Func(Of Task))
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.New(Benday.Presentation.IMessageManager, System.Func(Of System.Threading.Tasks.Task))
+  name.vb: New(IMessageManager, Func(Of Task))
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task},System.Func{System.Boolean})
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task},System.Func{System.Boolean})
+  id: '#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task},System.Func{System.Boolean})'
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: ExceptionHandlingAsyncRelayCommand(IMessageManager, Func<Task>, Func<bool>?)
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand(IMessageManager, Func<Task>, Func<bool>?)
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand(Benday.Presentation.IMessageManager, System.Func<System.Threading.Tasks.Task>, System.Func<bool>?)
+  type: Constructor
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: .ctor
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 38
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: >-
+    Creates a new instance of the <xref href="Benday.Presentation.ExceptionHandlingAsyncRelayCommand" data-throw-if-not-resolved="false"></xref> class
+
+    that can be enabled and disabled.
+  example: []
+  syntax:
+    content: public ExceptionHandlingAsyncRelayCommand(IMessageManager msgManager, Func<Task> execute, Func<bool>? canExecute)
+    parameters:
+    - id: msgManager
+      type: Benday.Presentation.IMessageManager
+      description: Instance of IMessageManager to use
+    - id: execute
+      type: System.Func{System.Threading.Tasks.Task}
+      description: The async action to perform
+    - id: canExecute
+      type: System.Func{System.Boolean}
+      description: >-
+        Returns true when the command can run. Call
+            <xref href="Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged" data-throw-if-not-resolved="false"></xref> when the answer changes. Null means
+            whenever the action is not already running.
+    content.vb: Public Sub New(msgManager As IMessageManager, execute As Func(Of Task), canExecute As Func(Of Boolean))
+  overload: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: ''
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.New(IMessageManager, Func(Of Task), Func(Of Boolean))
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.New(Benday.Presentation.IMessageManager, System.Func(Of System.Threading.Tasks.Task), System.Func(Of Boolean))
+  name.vb: New(IMessageManager, Func(Of Task), Func(Of Boolean))
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+  commentId: E:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+  id: CanExecuteChanged
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: CanExecuteChanged
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+  type: Event
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: CanExecuteChanged
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 65
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: >-
+    Raised when the answer from <xref href="Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(System.Object)" data-throw-if-not-resolved="false"></xref> may have changed,
+
+    including when the action starts and finishes.
+  example: []
+  syntax:
+    content: public event EventHandler? CanExecuteChanged
+    return:
+      type: System.EventHandler
+    content.vb: Public Event CanExecuteChanged As EventHandler
+  implements:
+  - System.Windows.Input.ICommand.CanExecuteChanged
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.PropertyChanged
+  commentId: E:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.PropertyChanged
+  id: PropertyChanged
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: PropertyChanged
+  nameWithType: ExceptionHandlingAsyncRelayCommand.PropertyChanged
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.PropertyChanged
+  type: Event
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: PropertyChanged
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 74
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: Raised when <xref href="Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning" data-throw-if-not-resolved="false"></xref> or <xref href="Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask" data-throw-if-not-resolved="false"></xref> change.
+  example: []
+  syntax:
+    content: public event PropertyChangedEventHandler? PropertyChanged
+    return:
+      type: System.ComponentModel.PropertyChangedEventHandler
+    content.vb: Public Event PropertyChanged As PropertyChangedEventHandler
+  implements:
+  - System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  commentId: P:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  id: ExecutionTask
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: ExecutionTask
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  type: Property
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: ExecutionTask
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 83
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: The task for the most recent execution, if any.
+  example: []
+  syntax:
+    content: public Task? ExecutionTask { get; }
+    parameters: []
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: Public ReadOnly Property ExecutionTask As Task
+  overload: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask*
+  implements:
+  - CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.ExecutionTask
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  commentId: P:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  id: CanBeCanceled
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: CanBeCanceled
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  type: Property
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: CanBeCanceled
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 88
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: 'Always false: the wrapped action does not take a cancellation token.'
+  example: []
+  syntax:
+    content: public bool CanBeCanceled { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property CanBeCanceled As Boolean
+  overload: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled*
+  implements:
+  - CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.CanBeCanceled
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  commentId: P:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  id: IsCancellationRequested
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: IsCancellationRequested
+  nameWithType: ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  type: Property
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: IsCancellationRequested
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 93
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: 'Always false: the wrapped action does not take a cancellation token.'
+  example: []
+  syntax:
+    content: public bool IsCancellationRequested { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsCancellationRequested As Boolean
+  overload: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested*
+  implements:
+  - CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.IsCancellationRequested
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  commentId: P:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  id: IsRunning
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: IsRunning
+  nameWithType: ExceptionHandlingAsyncRelayCommand.IsRunning
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  type: Property
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: IsRunning
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 98
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: True while the action is running.
+  example: []
+  syntax:
+    content: public bool IsRunning { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsRunning As Boolean
+  overload: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning*
+  implements:
+  - CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.IsRunning
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel
+  id: Cancel
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: Cancel()
+  nameWithType: ExceptionHandlingAsyncRelayCommand.Cancel()
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel()
+  type: Method
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: Cancel
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 103
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: 'Does nothing: the wrapped action does not take a cancellation token.'
+  example: []
+  syntax:
+    content: public void Cancel()
+    content.vb: Public Sub Cancel()
+  overload: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel*
+  implements:
+  - CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.Cancel
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(System.Object)
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(System.Object)
+  id: CanExecute(System.Object)
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: CanExecute(object?)
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanExecute(object?)
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(object?)
+  type: Method
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: CanExecute
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 111
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: Returns true if the command can be executed. False while the action is running.
+  example: []
+  syntax:
+    content: public bool CanExecute(object? parameter)
+    parameters:
+    - id: parameter
+      type: System.Object
+    return:
+      type: System.Boolean
+    content.vb: Public Function CanExecute(parameter As Object) As Boolean
+  overload: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute*
+  implements:
+  - System.Windows.Input.ICommand.CanExecute(System.Object)
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.CanExecute(Object)
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(Object)
+  name.vb: CanExecute(Object)
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute(System.Object)
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute(System.Object)
+  id: Execute(System.Object)
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: Execute(object?)
+  nameWithType: ExceptionHandlingAsyncRelayCommand.Execute(object?)
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute(object?)
+  type: Method
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: Execute
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 119
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: Starts the action without waiting for it. Exceptions are shown to the user, never thrown.
+  example: []
+  syntax:
+    content: public void Execute(object? parameter)
+    parameters:
+    - id: parameter
+      type: System.Object
+    content.vb: Public Sub Execute(parameter As Object)
+  overload: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute*
+  implements:
+  - System.Windows.Input.ICommand.Execute(System.Object)
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.Execute(Object)
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute(Object)
+  name.vb: Execute(Object)
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync(System.Object)
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync(System.Object)
+  id: ExecuteAsync(System.Object)
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: ExecuteAsync(object?)
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExecuteAsync(object?)
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync(object?)
+  type: Method
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: ExecuteAsync
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 128
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: >-
+    Runs the action and returns a task that completes when it has finished, after any
+
+    exception has been shown to the user. The returned task does not fault.
+  example: []
+  syntax:
+    content: public Task ExecuteAsync(object? parameter)
+    parameters:
+    - id: parameter
+      type: System.Object
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: Public Function ExecuteAsync(parameter As Object) As Task
+  overload: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync*
+  implements:
+  - CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.ExecuteAsync(System.Object)
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.ExecuteAsync(Object)
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync(Object)
+  name.vb: ExecuteAsync(Object)
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+  id: NotifyCanExecuteChanged
+  parent: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  langs:
+  - csharp
+  - vb
+  name: NotifyCanExecuteChanged()
+  nameWithType: ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged()
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged()
+  type: Method
+  source:
+    remote:
+      path: Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+      branch: split-core-add-wpf
+      repo: https://github.com/benday-inc/mvvm-presentation.git
+    id: NotifyCanExecuteChanged
+    path: ../Benday.Presentation.Core/ExceptionHandlingAsyncRelayCommand.cs
+    startLine: 136
+  assemblies:
+  - Benday.Presentation.Core
+  namespace: Benday.Presentation
+  summary: Raises <xref href="Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecuteChanged" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public void NotifyCanExecuteChanged()
+    content.vb: Public Sub NotifyCanExecuteChanged()
+  overload: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged*
+  implements:
+  - CommunityToolkit.Mvvm.Input.IRelayCommand.NotifyCanExecuteChanged
+references:
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  commentId: P:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_IsRunning
+  name: IsRunning
+  nameWithType: ExceptionHandlingAsyncRelayCommand.IsRunning
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+- uid: Benday.Presentation
+  commentId: N:Benday.Presentation
+  href: Benday.html
+  name: Benday.Presentation
+  nameWithType: Benday.Presentation
+  fullName: Benday.Presentation
+  spec.csharp:
+  - uid: Benday
+    name: Benday
+    href: Benday.html
+  - name: .
+  - uid: Benday.Presentation
+    name: Presentation
+    href: Benday.Presentation.html
+  spec.vb:
+  - uid: Benday
+    name: Benday
+    href: Benday.html
+  - name: .
+  - uid: Benday.Presentation
+    name: Presentation
+    href: Benday.Presentation.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand
+  commentId: T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand
+  parent: CommunityToolkit.Mvvm.Input
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand
+  name: IAsyncRelayCommand
+  nameWithType: IAsyncRelayCommand
+  fullName: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand
+- uid: CommunityToolkit.Mvvm.Input.IRelayCommand
+  commentId: T:CommunityToolkit.Mvvm.Input.IRelayCommand
+  parent: CommunityToolkit.Mvvm.Input
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.irelaycommand
+  name: IRelayCommand
+  nameWithType: IRelayCommand
+  fullName: CommunityToolkit.Mvvm.Input.IRelayCommand
+- uid: System.Windows.Input.ICommand
+  commentId: T:System.Windows.Input.ICommand
+  parent: System.Windows.Input
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.input.icommand
+  name: ICommand
+  nameWithType: ICommand
+  fullName: System.Windows.Input.ICommand
+- uid: System.ComponentModel.INotifyPropertyChanged
+  commentId: T:System.ComponentModel.INotifyPropertyChanged
+  parent: System.ComponentModel
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.componentmodel.inotifypropertychanged
+  name: INotifyPropertyChanged
+  nameWithType: INotifyPropertyChanged
+  fullName: System.ComponentModel.INotifyPropertyChanged
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: CommunityToolkit.Mvvm.Input
+  commentId: N:CommunityToolkit.Mvvm.Input
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/communitytoolkit
+  name: CommunityToolkit.Mvvm.Input
+  nameWithType: CommunityToolkit.Mvvm.Input
+  fullName: CommunityToolkit.Mvvm.Input
+  spec.csharp:
+  - uid: CommunityToolkit
+    name: CommunityToolkit
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit
+  - name: .
+  - uid: CommunityToolkit.Mvvm
+    name: Mvvm
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm
+  - name: .
+  - uid: CommunityToolkit.Mvvm.Input
+    name: Input
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input
+  spec.vb:
+  - uid: CommunityToolkit
+    name: CommunityToolkit
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit
+  - name: .
+  - uid: CommunityToolkit.Mvvm
+    name: Mvvm
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm
+  - name: .
+  - uid: CommunityToolkit.Mvvm.Input
+    name: Input
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input
+- uid: System.Windows.Input
+  commentId: N:System.Windows.Input
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Windows.Input
+  nameWithType: System.Windows.Input
+  fullName: System.Windows.Input
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Input
+    name: Input
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.input
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Windows
+    name: Windows
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows
+  - name: .
+  - uid: System.Windows.Input
+    name: Input
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.input
+- uid: System.ComponentModel
+  commentId: N:System.ComponentModel
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.ComponentModel
+  nameWithType: System.ComponentModel
+  fullName: System.ComponentModel
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.ComponentModel
+    name: ComponentModel
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.componentmodel
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.ComponentModel
+    name: ComponentModel
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.componentmodel
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  commentId: T:Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html
+  name: ExceptionHandlingAsyncRelayCommand
+  nameWithType: ExceptionHandlingAsyncRelayCommand
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+- uid: System.ArgumentNullException
+  commentId: T:System.ArgumentNullException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentnullexception
+  name: ArgumentNullException
+  nameWithType: ArgumentNullException
+  fullName: System.ArgumentNullException
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor*
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand__ctor_Benday_Presentation_IMessageManager_System_Func_System_Threading_Tasks_Task__
+  name: ExceptionHandlingAsyncRelayCommand
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.New
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.New
+  name.vb: New
+- uid: Benday.Presentation.IMessageManager
+  commentId: T:Benday.Presentation.IMessageManager
+  parent: Benday.Presentation
+  href: Benday.Presentation.IMessageManager.html
+  name: IMessageManager
+  nameWithType: IMessageManager
+  fullName: Benday.Presentation.IMessageManager
+- uid: System.Func{System.Threading.Tasks.Task}
+  commentId: T:System.Func{System.Threading.Tasks.Task}
+  parent: System
+  definition: System.Func`1
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<Task>
+  nameWithType: Func<Task>
+  fullName: System.Func<System.Threading.Tasks.Task>
+  nameWithType.vb: Func(Of Task)
+  fullName.vb: System.Func(Of System.Threading.Tasks.Task)
+  name.vb: Func(Of Task)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - uid: System.Threading.Tasks.Task
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Threading.Tasks.Task
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  - name: )
+- uid: System.Func`1
+  commentId: T:System.Func`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<TResult>
+  nameWithType: Func<TResult>
+  fullName: System.Func<TResult>
+  nameWithType.vb: Func(Of TResult)
+  fullName.vb: System.Func(Of TResult)
+  name.vb: Func(Of TResult)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_NotifyCanExecuteChanged
+  name: NotifyCanExecuteChanged()
+  nameWithType: ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged()
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged()
+  spec.csharp:
+  - uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+    name: NotifyCanExecuteChanged
+    href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_NotifyCanExecuteChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+    name: NotifyCanExecuteChanged
+    href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_NotifyCanExecuteChanged
+  - name: (
+  - name: )
+- uid: System.Func{System.Boolean}
+  commentId: T:System.Func{System.Boolean}
+  parent: System
+  definition: System.Func`1
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<bool>
+  nameWithType: Func<bool>
+  fullName: System.Func<bool>
+  nameWithType.vb: Func(Of Boolean)
+  fullName.vb: System.Func(Of Boolean)
+  name.vb: Func(Of Boolean)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(System.Object)
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(System.Object)
+  isExternal: true
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_CanExecute_System_Object_
+  name: CanExecute(object)
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanExecute(object)
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(object)
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.CanExecute(Object)
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(Object)
+  name.vb: CanExecute(Object)
+  spec.csharp:
+  - uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(System.Object)
+    name: CanExecute
+    href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_CanExecute_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(System.Object)
+    name: CanExecute
+    href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_CanExecute_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Windows.Input.ICommand.CanExecuteChanged
+  commentId: E:System.Windows.Input.ICommand.CanExecuteChanged
+  parent: System.Windows.Input.ICommand
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.input.icommand.canexecutechanged
+  name: CanExecuteChanged
+  nameWithType: ICommand.CanExecuteChanged
+  fullName: System.Windows.Input.ICommand.CanExecuteChanged
+- uid: System.EventHandler
+  commentId: T:System.EventHandler
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler
+  name: EventHandler
+  nameWithType: EventHandler
+  fullName: System.EventHandler
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  commentId: P:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_ExecutionTask
+  name: ExecutionTask
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+- uid: System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+  commentId: E:System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+  parent: System.ComponentModel.INotifyPropertyChanged
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.componentmodel.inotifypropertychanged.propertychanged
+  name: PropertyChanged
+  nameWithType: INotifyPropertyChanged.PropertyChanged
+  fullName: System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+- uid: System.ComponentModel.PropertyChangedEventHandler
+  commentId: T:System.ComponentModel.PropertyChangedEventHandler
+  parent: System.ComponentModel
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.componentmodel.propertychangedeventhandler
+  name: PropertyChangedEventHandler
+  nameWithType: PropertyChangedEventHandler
+  fullName: System.ComponentModel.PropertyChangedEventHandler
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask*
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_ExecutionTask
+  name: ExecutionTask
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+- uid: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.ExecutionTask
+  commentId: P:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.ExecutionTask
+  parent: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand.executiontask
+  name: ExecutionTask
+  nameWithType: IAsyncRelayCommand.ExecutionTask
+  fullName: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.ExecutionTask
+- uid: System.Threading.Tasks.Task
+  commentId: T:System.Threading.Tasks.Task
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  name: Task
+  nameWithType: Task
+  fullName: System.Threading.Tasks.Task
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled*
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_CanBeCanceled
+  name: CanBeCanceled
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+- uid: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.CanBeCanceled
+  commentId: P:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.CanBeCanceled
+  parent: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand.canbecanceled
+  name: CanBeCanceled
+  nameWithType: IAsyncRelayCommand.CanBeCanceled
+  fullName: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.CanBeCanceled
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested*
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_IsCancellationRequested
+  name: IsCancellationRequested
+  nameWithType: ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+- uid: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.IsCancellationRequested
+  commentId: P:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.IsCancellationRequested
+  parent: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand.iscancellationrequested
+  name: IsCancellationRequested
+  nameWithType: IAsyncRelayCommand.IsCancellationRequested
+  fullName: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.IsCancellationRequested
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning*
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_IsRunning
+  name: IsRunning
+  nameWithType: ExceptionHandlingAsyncRelayCommand.IsRunning
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+- uid: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.IsRunning
+  commentId: P:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.IsRunning
+  parent: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand.isrunning
+  name: IsRunning
+  nameWithType: IAsyncRelayCommand.IsRunning
+  fullName: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.IsRunning
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel*
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_Cancel
+  name: Cancel
+  nameWithType: ExceptionHandlingAsyncRelayCommand.Cancel
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel
+- uid: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.Cancel
+  commentId: M:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.Cancel
+  parent: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand.cancel
+  name: Cancel()
+  nameWithType: IAsyncRelayCommand.Cancel()
+  fullName: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.Cancel()
+  spec.csharp:
+  - uid: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.Cancel
+    name: Cancel
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand.cancel
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.Cancel
+    name: Cancel
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand.cancel
+  - name: (
+  - name: )
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute*
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_CanExecute_System_Object_
+  name: CanExecute
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanExecute
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute
+- uid: System.Windows.Input.ICommand.CanExecute(System.Object)
+  commentId: M:System.Windows.Input.ICommand.CanExecute(System.Object)
+  parent: System.Windows.Input.ICommand
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.input.icommand.canexecute
+  name: CanExecute(object)
+  nameWithType: ICommand.CanExecute(object)
+  fullName: System.Windows.Input.ICommand.CanExecute(object)
+  nameWithType.vb: ICommand.CanExecute(Object)
+  fullName.vb: System.Windows.Input.ICommand.CanExecute(Object)
+  name.vb: CanExecute(Object)
+  spec.csharp:
+  - uid: System.Windows.Input.ICommand.CanExecute(System.Object)
+    name: CanExecute
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.input.icommand.canexecute
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Input.ICommand.CanExecute(System.Object)
+    name: CanExecute
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.input.icommand.canexecute
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute*
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_Execute_System_Object_
+  name: Execute
+  nameWithType: ExceptionHandlingAsyncRelayCommand.Execute
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute
+- uid: System.Windows.Input.ICommand.Execute(System.Object)
+  commentId: M:System.Windows.Input.ICommand.Execute(System.Object)
+  parent: System.Windows.Input.ICommand
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.windows.input.icommand.execute
+  name: Execute(object)
+  nameWithType: ICommand.Execute(object)
+  fullName: System.Windows.Input.ICommand.Execute(object)
+  nameWithType.vb: ICommand.Execute(Object)
+  fullName.vb: System.Windows.Input.ICommand.Execute(Object)
+  name.vb: Execute(Object)
+  spec.csharp:
+  - uid: System.Windows.Input.ICommand.Execute(System.Object)
+    name: Execute
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.input.icommand.execute
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Windows.Input.ICommand.Execute(System.Object)
+    name: Execute
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.windows.input.icommand.execute
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync*
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_ExecuteAsync_System_Object_
+  name: ExecuteAsync
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExecuteAsync
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync
+- uid: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.ExecuteAsync(System.Object)
+  commentId: M:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.ExecuteAsync(System.Object)
+  parent: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand.executeasync
+  name: ExecuteAsync(object)
+  nameWithType: IAsyncRelayCommand.ExecuteAsync(object)
+  fullName: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.ExecuteAsync(object)
+  nameWithType.vb: IAsyncRelayCommand.ExecuteAsync(Object)
+  fullName.vb: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.ExecuteAsync(Object)
+  name.vb: ExecuteAsync(Object)
+  spec.csharp:
+  - uid: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.ExecuteAsync(System.Object)
+    name: ExecuteAsync
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand.executeasync
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: CommunityToolkit.Mvvm.Input.IAsyncRelayCommand.ExecuteAsync(System.Object)
+    name: ExecuteAsync
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand.executeasync
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+  commentId: E:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_CanExecuteChanged
+  name: CanExecuteChanged
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged*
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_NotifyCanExecuteChanged
+  name: NotifyCanExecuteChanged
+  nameWithType: ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+- uid: CommunityToolkit.Mvvm.Input.IRelayCommand.NotifyCanExecuteChanged
+  commentId: M:CommunityToolkit.Mvvm.Input.IRelayCommand.NotifyCanExecuteChanged
+  parent: CommunityToolkit.Mvvm.Input.IRelayCommand
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.irelaycommand.notifycanexecutechanged
+  name: NotifyCanExecuteChanged()
+  nameWithType: IRelayCommand.NotifyCanExecuteChanged()
+  fullName: CommunityToolkit.Mvvm.Input.IRelayCommand.NotifyCanExecuteChanged()
+  spec.csharp:
+  - uid: CommunityToolkit.Mvvm.Input.IRelayCommand.NotifyCanExecuteChanged
+    name: NotifyCanExecuteChanged
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.irelaycommand.notifycanexecutechanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: CommunityToolkit.Mvvm.Input.IRelayCommand.NotifyCanExecuteChanged
+    name: NotifyCanExecuteChanged
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.irelaycommand.notifycanexecutechanged
+  - name: (
+  - name: )

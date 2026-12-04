@@ -17,7 +17,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/MessageBoxMessageManager.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: MessageBoxMessageManager
     path: ../Benday.Presentation/MessageBoxMessageManager.cs
@@ -59,7 +59,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/MessageBoxMessageManager.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ShowMessage
     path: ../Benday.Presentation/MessageBoxMessageManager.cs
@@ -96,7 +96,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/MessageBoxMessageManager.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ShowMessage
     path: ../Benday.Presentation/MessageBoxMessageManager.cs

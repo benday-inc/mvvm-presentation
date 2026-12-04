@@ -17,14 +17,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/PresentationExtensionMethods.cs
-      branch: master
+      path: Benday.Presentation.Core/PresentationExtensionMethods.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: PresentationExtensionMethods
-    path: ../Benday.Presentation/PresentationExtensionMethods.cs
+    path: ../Benday.Presentation.Core/PresentationExtensionMethods.cs
     startLine: 5
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public static class PresentationExtensionMethods
@@ -53,14 +53,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/PresentationExtensionMethods.cs
-      branch: master
+      path: Benday.Presentation.Core/PresentationExtensionMethods.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: CaseInsensitiveContains
-    path: ../Benday.Presentation/PresentationExtensionMethods.cs
+    path: ../Benday.Presentation.Core/PresentationExtensionMethods.cs
     startLine: 7
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public static bool CaseInsensitiveContains(this string text, string value, StringComparison stringComparison = StringComparison.CurrentCultureIgnoreCase)
@@ -92,14 +92,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/PresentationExtensionMethods.cs
-      branch: master
+      path: Benday.Presentation.Core/PresentationExtensionMethods.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsNullOrWhitespace
-    path: ../Benday.Presentation/PresentationExtensionMethods.cs
+    path: ../Benday.Presentation.Core/PresentationExtensionMethods.cs
     startLine: 13
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public static bool IsNullOrWhitespace(this string text)
@@ -127,14 +127,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/PresentationExtensionMethods.cs
-      branch: master
+      path: Benday.Presentation.Core/PresentationExtensionMethods.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsNull
-    path: ../Benday.Presentation/PresentationExtensionMethods.cs
+    path: ../Benday.Presentation.Core/PresentationExtensionMethods.cs
     startLine: 18
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public static bool IsNull(this string text)

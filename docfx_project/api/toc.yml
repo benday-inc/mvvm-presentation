@@ -4,6 +4,9 @@ items:
   name: Benday.Presentation
   type: Namespace
   items:
+  - uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+    name: ExceptionHandlingAsyncRelayCommand
+    type: Class
   - uid: Benday.Presentation.ExceptionHandlingRelayCommand
     name: ExceptionHandlingRelayCommand
     type: Class
@@ -101,9 +104,6 @@ items:
   - uid: Benday.Presentation.Controls.ListboxField
     name: ListboxField
     type: Class
-  - uid: Benday.Presentation.Controls.PlatformClass1
-    name: PlatformClass1
-    type: Class
   - uid: Benday.Presentation.Controls.Resource
     name: Resource
     type: Class
@@ -145,6 +145,69 @@ items:
     name: VisibleIfNotNullValueConverter
     type: Class
   - uid: Benday.Presentation.ValueConverters.VisibleIfNullValueConverter
+    name: VisibleIfNullValueConverter
+    type: Class
+- uid: Benday.Presentation.Wpf
+  name: Benday.Presentation.Wpf
+  type: Namespace
+  items:
+  - uid: Benday.Presentation.Wpf.MessageBoxMessageManager
+    name: MessageBoxMessageManager
+    type: Class
+- uid: Benday.Presentation.Wpf.Controls
+  name: Benday.Presentation.Wpf.Controls
+  type: Namespace
+  items:
+  - uid: Benday.Presentation.Wpf.Controls.ComboboxField
+    name: ComboboxField
+    type: Class
+  - uid: Benday.Presentation.Wpf.Controls.FieldControlBase
+    name: FieldControlBase
+    type: Class
+  - uid: Benday.Presentation.Wpf.Controls.LabelField
+    name: LabelField
+    type: Class
+  - uid: Benday.Presentation.Wpf.Controls.ListboxField
+    name: ListboxField
+    type: Class
+  - uid: Benday.Presentation.Wpf.Controls.TextEditorField
+    name: TextEditorField
+    type: Class
+  - uid: Benday.Presentation.Wpf.Controls.TextboxField
+    name: TextboxField
+    type: Class
+- uid: Benday.Presentation.Wpf.ValueConverters
+  name: Benday.Presentation.Wpf.ValueConverters
+  type: Namespace
+  items:
+  - uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase
+    name: BendayValueConverterBase
+    type: Class
+  - uid: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter
+    name: NotVisibilityValueConverter
+    type: Class
+  - uid: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter
+    name: ShortDateValueConverter
+    type: Class
+  - uid: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter
+    name: SmartValueConverter
+    type: Class
+  - uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter
+    name: StringFormatValueConverter
+    type: Class
+  - uid: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter
+    name: StringOrInt32ValueConverter
+    type: Class
+  - uid: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter
+    name: ToUpperCaseValueConverter
+    type: Class
+  - uid: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter
+    name: VisibilityValueConverter
+    type: Class
+  - uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter
+    name: VisibleIfNotNullValueConverter
+    type: Class
+  - uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter
     name: VisibleIfNullValueConverter
     type: Class
 memberLayout: SamePage
