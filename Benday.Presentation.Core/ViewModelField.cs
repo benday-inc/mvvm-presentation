@@ -60,7 +60,7 @@ public class ViewModelField<T> : ViewModelBase, INotifyPropertyChanged, IVisible
         set
         {
             if (EqualityComparer<T>.Default.Equals(
-                _Value, value) == false)
+                _Value!, value!) == false)
             {
                 _Value = value;
                 RaisePropertyChanged("Value");

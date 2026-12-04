@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.0;net10.0;net11.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
     <RootNamespace>Benday.Presentation</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -26,7 +27,7 @@
     <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
     <Version>$(TheVersion)</Version>
     <PackageReleaseNotes>
-v3.0.0 - First release. The view models, interfaces and commands that used to live in Benday.Presentation (which required .NET MAUI) now live here with no UI framework dependency.
+v3.0.0 - First release. The view models, interfaces and commands that used to live in Benday.Presentation (which required .NET MAUI) now live here with no UI framework dependency. Targets .NET 10, .NET 11 and .NET Standard 2.0.
   - SelectableCollectionViewModel unsubscribes from items that are removed, cleared or replaced, and no longer subscribes twice
   - ViewModelField&lt;T&gt;.Value returns null instead of throwing when T is a reference type other than string and no value has been set
   - Added ExceptionHandlingAsyncRelayCommand for async actions

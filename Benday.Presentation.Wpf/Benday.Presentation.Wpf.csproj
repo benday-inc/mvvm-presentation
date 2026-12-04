@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0-windows;net10.0-windows</TargetFrameworks>
+    <TargetFrameworks>net10.0-windows;net11.0-windows</TargetFrameworks>
     <UseWPF>true</UseWPF>
     <!-- Lets the project compile on macOS and Linux too (it still only runs on Windows). -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
@@ -29,7 +29,7 @@
     <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
     <Version>$(TheVersion)</Version>
     <PackageReleaseNotes>
-v3.0.0 - First release. WPF controls, value converters, styles and MessageBoxMessageManager for the Benday.Presentation view models. The version number matches the Benday.Presentation.Core release it is built on.
+v3.0.0 - First release. WPF controls, value converters, styles and MessageBoxMessageManager for the Benday.Presentation view models, for .NET 10 and .NET 11. The version number matches the Benday.Presentation.Core release it is built on.
     </PackageReleaseNotes>
   </PropertyGroup>
 

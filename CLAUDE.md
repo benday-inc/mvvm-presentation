@@ -8,8 +8,8 @@ Four NuGet packages for MVVM development on WPF and .NET MAUI. The view models
 are written once, on plain .NET, and each UI framework gets a thin layer on top.
 
 ```
-Benday.Presentation.Core          net8.0, net10.0            the view models; no UI framework
-├── Benday.Presentation.Wpf       net8.0-windows, net10.0-windows   controls, converters, styles, MessageBoxMessageManager
+Benday.Presentation.Core          netstandard2.0, net10.0, net11.0   the view models; no UI framework
+├── Benday.Presentation.Wpf       net10.0-windows, net11.0-windows  controls, converters, styles, MessageBoxMessageManager
 └── Benday.Presentation           .NET MAUI 10 and 11        converters, styles, MessageBoxMessageManager
     └── Benday.Presentation.Controls   .NET MAUI 10 and 11   controls
 ```
@@ -74,16 +74,16 @@ resolves once the matching versions are on a feed.
 
 | Project | Targets | Notes |
 | --- | --- | --- |
-| Benday.Presentation.Core | net8.0; net10.0 | |
+| Benday.Presentation.Core | netstandard2.0; net10.0; net11.0 | netstandard2.0 is for .NET Framework and other older hosts; it compiles the same source, with a small `ReferenceEqualityComparer` stand-in, and no test project runs against it |
 | Benday.Presentation | net10.0 and net11.0, each plain, -ios, -maccatalyst, and -windows10.0.19041.0 on Windows | MAUI |
 | Benday.Presentation.Controls | net10.0 and net11.0: -android, -ios, -maccatalyst, -windows10.0.19041.0 | MAUI; Android min 24 (.NET 11 requires it) |
-| Benday.Presentation.Wpf | net8.0-windows; net10.0-windows | |
+| Benday.Presentation.Wpf | net10.0-windows; net11.0-windows | |
 | Benday.Presentation.DemoApp | net11.0 platforms | MAUI demo |
 | Benday.Presentation.Wpf.DemoApp | net10.0-windows | WPF demo |
 | Benday.Presentation.DemoApp.Api | net10.0 | `MainPageViewModel`, shared by both demos; references Core only |
-| Benday.Presentation.UnitTests | net10.0 | tests for Core |
+| Benday.Presentation.UnitTests | net10.0; net11.0 | tests for Core |
 | Benday.Presentation.DemoApp.UnitTests | net10.0 | tests for the demo view model |
-| Benday.Presentation.Wpf.UnitTests | net10.0-windows | converters, controls, message manager |
+| Benday.Presentation.Wpf.UnitTests | net10.0-windows; net11.0-windows | converters, controls, message manager |
 
 The MAUI projects take their MAUI version from the SDK:
 `<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />`.
