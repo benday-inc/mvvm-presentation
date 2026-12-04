@@ -14,17 +14,20 @@
 
   <PropertyGroup>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <Authors>Benjamin Day Consulting, Inc.</Authors>
+    <Authors>benday</Authors>
     <Description>MVVM toolkit for WPF: TextboxField, TextEditorField, ComboboxField, ListboxField and LabelField controls that bind to a whole ViewModelField or list view model with one binding, plus value converters, styles and a MessageBox-based IMessageManager. Built on Benday.Presentation.Core, the same view models the .NET MAUI packages use.</Description>
-    <Copyright>2024-2026</Copyright>
+    <Copyright>2026</Copyright>
     <PackageProjectUrl>https://github.com/benday-inc/mvvm-presentation</PackageProjectUrl>
     <PackageIcon>bdc_mark_128_128.png</PackageIcon>
     <PackageReadmeFile>README-for-nuget-wpf.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/benday-inc/mvvm-presentation.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>WPF;MVVM;ViewModel;dotnet;Windows;data-binding;forms;controls;UI</PackageTags>
     <Title>Benday.Presentation.Wpf - WPF MVVM Toolkit and Controls</Title>
-    <Version>3.0.0</Version>
+    <TheVersion>3.0.0</TheVersion>
+    <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
+    <Version>$(TheVersion)</Version>
     <PackageReleaseNotes>
 v3.0.0 - First release. WPF controls, value converters, styles and MessageBoxMessageManager for the Benday.Presentation view models. The version number matches the Benday.Presentation.Core release it is built on.
     </PackageReleaseNotes>

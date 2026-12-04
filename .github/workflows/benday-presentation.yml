@@ -1,0 +1,120 @@
+name: Benday.Presentation CI
+
+# Builds, tests and packs the four packages; a push to master also publishes
+# them to nuget.org. The packages share one version number and are released
+# together. A version that is already on nuget.org is skipped, so a push that
+# does not change <TheVersion> publishes nothing.
+
+on:
+  push:
+    branches: [ "master" ]
+    paths-ignore:
+      - 'docs/**'
+      - 'docfx_project/**'
+  pull_request:
+    branches: [ "master" ]
+    paths-ignore:
+      - 'docs/**'
+      - 'docfx_project/**'
+  workflow_dispatch:
+
+jobs:
+  # Benday.Presentation.Core and Benday.Presentation.Wpf, with every test
+  # project. Windows, because the WPF tests create real controls.
+  core-and-wpf:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Restore
+        run: dotnet restore Benday.Presentation-Wpf.sln
+
+      - name: Build (Release)
+        run: dotnet build Benday.Presentation-Wpf.sln --configuration Release --no-restore
+
+      - name: Run Tests (Release)
+        run: dotnet test --solution Benday.Presentation-Wpf.sln --configuration Release --no-build
+
+      - name: Pack Benday.Presentation.Core
+        run: dotnet pack Benday.Presentation.Core/Benday.Presentation.Core.csproj --no-build --configuration Release --output ./artifacts
+
+      - name: Pack Benday.Presentation.Wpf
+        run: dotnet pack Benday.Presentation.Wpf/Benday.Presentation.Wpf.csproj --no-build --configuration Release --output ./artifacts
+
+      - name: Upload NuGet packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: nuget-packages-core-and-wpf
+          path: ./artifacts/*.nupkg
+
+  # Benday.Presentation and Benday.Presentation.Controls, the .NET MAUI
+  # packages. Windows, so the Windows target frameworks are in the packages
+  # along with Android, iOS and Mac Catalyst. The MAUI demo app is not built.
+  maui:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Install the MAUI workload
+        run: dotnet workload install maui
+
+      - name: Restore Benday.Presentation.Controls
+        run: dotnet restore Benday.Presentation.Controls/Benday.Presentation.Controls.csproj
+
+      - name: Build Benday.Presentation.Controls (Release)
+        run: dotnet build Benday.Presentation.Controls/Benday.Presentation.Controls.csproj --configuration Release --no-restore
+
+      - name: Pack Benday.Presentation
+        run: dotnet pack Benday.Presentation/Benday.Presentation.csproj --no-build --configuration Release --output ./artifacts
+
+      - name: Pack Benday.Presentation.Controls
+        run: dotnet pack Benday.Presentation.Controls/Benday.Presentation.Controls.csproj --no-build --configuration Release --output ./artifacts
+
+      - name: Upload NuGet packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: nuget-packages-maui
+          path: ./artifacts/*.nupkg
+
+  deploy:
+    needs: [core-and-wpf, maui]
+    runs-on: ubuntu-latest
+    environment: nuget-deploy
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: nuget-packages-*
+          merge-multiple: true
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Push to NuGet
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if [ -z "$NUGET_API_KEY" ]; then
+            echo "Error: NUGET_API_KEY secret is not set"
+            exit 1
+          fi
+          dotnet nuget push *.nupkg -k "$NUGET_API_KEY" -s https://api.nuget.org/v3/index.json --skip-duplicate

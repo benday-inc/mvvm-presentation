@@ -11,17 +11,20 @@
 
   <PropertyGroup>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <Authors>Benjamin Day Consulting, Inc.</Authors>
+    <Authors>benday</Authors>
     <Description>The UI-framework-neutral core of the Benday.Presentation MVVM toolkit: ViewModelField for form binding, SelectableCollectionViewModel for lists with selection tracking, MessagingViewModelBase and IMessageManager for ViewModel-driven dialogs, and exception-handling relay commands. Use it directly from view model and test projects, or through Benday.Presentation (.NET MAUI) or Benday.Presentation.Wpf (WPF).</Description>
-    <Copyright>2024-2026</Copyright>
+    <Copyright>2026</Copyright>
     <PackageProjectUrl>https://github.com/benday-inc/mvvm-presentation</PackageProjectUrl>
     <PackageIcon>bdc_mark_128_128.png</PackageIcon>
     <PackageReadmeFile>README-for-nuget-core.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/benday-inc/mvvm-presentation.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>MVVM;ViewModel;WPF;MAUI;dotnet;data-binding;forms</PackageTags>
     <Title>Benday.Presentation.Core - MVVM view models without a UI framework</Title>
-    <Version>3.0.0</Version>
+    <TheVersion>3.0.0</TheVersion>
+    <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
+    <Version>$(TheVersion)</Version>
     <PackageReleaseNotes>
 v3.0.0 - First release. The view models, interfaces and commands that used to live in Benday.Presentation (which required .NET MAUI) now live here with no UI framework dependency.
   - SelectableCollectionViewModel unsubscribes from items that are removed, cleared or replaced, and no longer subscribes twice

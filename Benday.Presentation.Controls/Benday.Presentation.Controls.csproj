@@ -17,18 +17,21 @@
     <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <Authors>Benjamin Day Consulting, Inc.</Authors>
-    <Copyright>2024-2026</Copyright>
+    <Authors>benday</Authors>
+    <Copyright>2026</Copyright>
     <PackageProjectUrl>https://github.com/benday-inc/mvvm-presentation</PackageProjectUrl>
     <PackageIcon>bdc_mark_128_128.png</PackageIcon>
     <PackageReadmeFile>README-for-nuget-controls.md</PackageReadmeFile>
     <Description>Ready-to-use .NET MAUI controls for MVVM apps including TextboxField, ComboboxField, ListboxField, and LabelField. Bind entire ViewModelField objects for automatic label, validation, and visibility support. Works with Benday.Presentation toolkit.</Description>
-    <RepositoryUrl>https://github.com/benday-inc/mvvm-presentation</RepositoryUrl>
+    <RepositoryUrl>https://github.com/benday-inc/mvvm-presentation.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>MAUI;MVVM;ViewModel;Xamarin;dotnet;mobile;iOS;Android;macOS;Windows;data-binding;forms;controls;UI</PackageTags>
     <Configurations>Debug;Release;Debug-nuget-pkgs</Configurations>
     <Title>Benday.Presentation.Controls - MAUI MVVM Controls</Title>
-    <Version>3.0.0</Version>
+    <TheVersion>3.0.0</TheVersion>
+    <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
+    <Version>$(TheVersion)</Version>
     <PackageReleaseNotes>
 v3.0.0 - .NET 11 support (alongside .NET 10). Depends on Benday.Presentation 3.0, whose view models now come from Benday.Presentation.Core. The Windows target is 10.0.19041 again, so apps no longer need the 10.0.26100 SDK to use the controls.
 v2.1.1 - Fixing missing Windows support in the NuGet package
@@ -69,16 +72,6 @@ v1.0 - Initial release
       </ItemGroup>
     </Otherwise>
   </Choose>
- 
-  <ItemGroup>
-    <None Update="bdc_mark_128_128.png">
-      <Pack>True</Pack>
-      <PackagePath>\</PackagePath>
-    </None>
-    <None Update="README-for-nuget.md">
-      <Pack>True</Pack>
-      <PackagePath>\</PackagePath>
-    </None>
-  </ItemGroup>
+
 
 </Project>

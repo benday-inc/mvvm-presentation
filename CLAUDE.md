@@ -175,3 +175,27 @@ and shown in both demo apps through `MainPageViewModel`.
 repo root (`README-for-nuget-core.md`, `-presentation.md`, `-controls.md`,
 `-wpf.md`), packed by that project's csproj. `docfx_project/` builds the API
 site (`generate-docfx-docs.sh`).
+
+## Versions and releasing
+
+The four packages share one version number and are released together. Each
+package csproj sets it once, as `<TheVersion>` (`Version` and
+`AssemblyVersion` derive from it); change all four, and add a line to each
+`<PackageReleaseNotes>`.
+
+`.github/workflows/benday-presentation.yml` runs on pull requests and on
+pushes to `master` (changes only under `docs/` or `docfx_project/` don't
+trigger it):
+
+- `core-and-wpf` (Windows): builds `Benday.Presentation-Wpf.sln` in Release,
+  runs every test project, packs Core and Wpf.
+- `maui` (Windows): installs the MAUI workload, builds
+  `Benday.Presentation.Controls` (and with it `Benday.Presentation` and
+  Core), packs the two MAUI packages. The MAUI demo app is not built.
+- `deploy` (push to `master` only): pushes all four packages to nuget.org
+  with `--skip-duplicate`, so a push that doesn't change the version
+  publishes nothing. It needs the `nuget-deploy` environment and its
+  `NUGET_API_KEY` secret on the GitHub repo.
+
+**Merging to `master` with a new `<TheVersion>` publishes.** There is no
+separate release step.

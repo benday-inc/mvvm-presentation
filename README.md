@@ -185,6 +185,10 @@ dotnet build Benday.Presentation-Maui.sln    # Core, MAUI packages, MAUI demo (n
 dotnet test --solution Benday.Presentation-Wpf.sln
 ```
 
+Pull requests and pushes to `master` are built and tested by GitHub Actions
+(`.github/workflows/benday-presentation.yml`); a push to `master` also publishes
+any package version that is not on nuget.org yet.
+
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.

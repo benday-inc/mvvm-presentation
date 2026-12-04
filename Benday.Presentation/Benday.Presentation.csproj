@@ -21,17 +21,20 @@
 	<PropertyGroup>
 	  <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0;net11.0-windows10.0.19041.0</TargetFrameworks>
 	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-	  <Authors>Benjamin Day Consulting, Inc.</Authors>
+	  <Authors>benday</Authors>
 	  <Description>MVVM toolkit for .NET MAUI: value converters, styles and a Shell-based IMessageManager on top of Benday.Presentation.Core, which supplies ViewModelField for form binding, SelectableCollectionViewModel for lists with selection tracking, and MessagingViewModelBase for ViewModel-driven dialogs. Reduces boilerplate and simplifies data binding in MAUI apps.</Description>
-	  <Copyright>2024-2026</Copyright>
+	  <Copyright>2026</Copyright>
 	  <PackageProjectUrl>https://github.com/benday-inc/mvvm-presentation</PackageProjectUrl>
 	  <PackageIcon>bdc_mark_128_128.png</PackageIcon>
 	  <PackageReadmeFile>README-for-nuget-presentation.md</PackageReadmeFile>
 	  <RepositoryUrl>https://github.com/benday-inc/mvvm-presentation.git</RepositoryUrl>
+	  <RepositoryType>git</RepositoryType>
 	  <PackageLicenseExpression>MIT</PackageLicenseExpression>
 	  <PackageTags>MAUI;MVVM;ViewModel;Xamarin;dotnet;mobile;iOS;Android;macOS;Windows;data-binding;forms;controls</PackageTags>
 	  <Title>Benday.Presentation - MAUI MVVM Toolkit</Title>
-	  <Version>3.0.0</Version>
+	  <TheVersion>3.0.0</TheVersion>
+	  <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
+	  <Version>$(TheVersion)</Version>
 	  <PackageReleaseNotes>
 v3.0.0 - .NET 11 support (alongside .NET 10). The view models, interfaces and commands moved to the new Benday.Presentation.Core package, which has no MAUI dependency and is shared with Benday.Presentation.Wpf.
   - Namespaces are unchanged and the moved types are type-forwarded, so existing code and existing binaries keep working
