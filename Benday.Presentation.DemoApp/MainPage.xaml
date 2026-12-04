@@ -23,6 +23,9 @@
                 Text="Message Box"
                 Command="{Binding ShowMessageCommand}"></Button>
             <Button
+                Text="Async Command (2 seconds)"
+                Command="{Binding SlowOperationCommand}"></Button>
+            <Button
                 Text="Error Message Box"
                 Command="{Binding ShowErrorMessageCommand}"></Button>
             <Button
@@ -60,6 +63,10 @@
                 BindingContext="{Binding IntField}">
             </PresentationControls:TextboxField>
 
+            <PresentationControls:TextEditorField
+                LabelText="Notes Field"
+                BindingContext="{Binding NotesField}">
+            </PresentationControls:TextEditorField>
             <PresentationControls:ComboboxField
                 LabelText="Combo Field"
                 BindingContext="{Binding SingleSelectField}">

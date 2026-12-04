@@ -2,23 +2,31 @@
 
 MVVM toolkit for .NET MAUI that reduces boilerplate and simplifies data binding.
 
+Since version 3.0 the view models themselves live in
+[Benday.Presentation.Core](https://www.nuget.org/packages/Benday.Presentation.Core/), which has no
+MAUI dependency and is shared with the WPF package. This package depends on it and adds the MAUI
+pieces: value converters, styles and `MessageBoxMessageManager`. Namespaces did not change, so
+code written against 2.x compiles as it is.
+
 [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Written by Benjamin Day
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer
-https://www.benday.com
-https://www.slidespeaker.ai
-info@benday.com
-YouTube: https://www.youtube.com/@_benday
+Written by Benjamin Day  
+Pluralsight Author | Microsoft MVP  
+https://www.benday.com  
+https://www.honestcheetah.com  
+info@benday.com  
+YouTube: https://www.youtube.com/@_benday  
+
+> 📖 **New book:** [*Azure Cosmos DB for .NET Developers: From Document Thinking to Production Patterns*](https://a.co/d/0dYOd6D8) — It's the book on Cosmos DB for .NET developers! Document modeling with aggregate roots, hierarchical partition keys, request unit economics, Change Feed patterns, and a complete production case study — all in C# and ASP.NET Core.
 
 ## Key Features
 
 - **ViewModelField<T>** - Wrap form fields with built-in support for labels, validation messages, visibility, and enabled state
 - **SelectableCollectionViewModel<T>** - Observable collections with automatic selection tracking (single or multi-select), drag-and-drop reordering via `Move()`, and selection interception via `BeforeSetSelectedItem`
 - **MessagingViewModelBase** - Display message boxes and dialogs from your ViewModels
-- **ExceptionHandlingRelayCommand** - Commands that catch and display exceptions automatically
+- **ExceptionHandlingRelayCommand / ExceptionHandlingAsyncRelayCommand** - Commands that catch and display exceptions automatically
 - **Value Converters** - Common converters for MAUI data binding including `VisibleIfNullValueConverter` and `VisibleIfNotNullValueConverter`
 
 ## Suggestions, Problems, or Bugs?
@@ -36,8 +44,8 @@ dotnet add package Benday.Presentation
 ```csharp
 public class MyViewModel : ViewModelBase
 {
-    public ViewModelField<string> FirstName { get; } = new("First Name");
-    public ViewModelField<string> LastName { get; } = new("Last Name");
+    public ViewModelField<string> FirstName { get; } = new(string.Empty);
+    public ViewModelField<string> LastName { get; } = new(string.Empty);
 
     public void Validate()
     {
@@ -53,4 +61,6 @@ Full documentation: https://benday-inc.github.io/mvvm-presentation/
 
 ## Related Packages
 
+- **[Benday.Presentation.Core](https://www.nuget.org/packages/Benday.Presentation.Core/)** - The view models, with no UI framework (required dependency)
+- **[Benday.Presentation.Wpf](https://www.nuget.org/packages/Benday.Presentation.Wpf/)** - The WPF equivalent of this package and the controls
 - **[Benday.Presentation.Controls](https://www.nuget.org/packages/Benday.Presentation.Controls/)** - Ready-to-use MAUI controls that bind to ViewModelField objects

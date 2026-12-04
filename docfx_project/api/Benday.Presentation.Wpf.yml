@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: Benday.Presentation.Wpf
+  commentId: N:Benday.Presentation.Wpf
+  id: Benday.Presentation.Wpf
+  children:
+  - Benday.Presentation.Wpf.MessageBoxMessageManager
+  langs:
+  - csharp
+  - vb
+  name: Benday.Presentation.Wpf
+  nameWithType: Benday.Presentation.Wpf
+  fullName: Benday.Presentation.Wpf
+  type: Namespace
+  assemblies:
+  - Benday.Presentation.Wpf
+references:
+- uid: Benday.Presentation.Wpf.MessageBoxMessageManager
+  commentId: T:Benday.Presentation.Wpf.MessageBoxMessageManager
+  href: Benday.Presentation.Wpf.MessageBoxMessageManager.html
+  name: MessageBoxMessageManager
+  nameWithType: MessageBoxMessageManager
+  fullName: Benday.Presentation.Wpf.MessageBoxMessageManager

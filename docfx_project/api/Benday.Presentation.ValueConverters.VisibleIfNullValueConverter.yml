@@ -17,7 +17,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/ValueConverters/VisibleIfNullValueConverter.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: VisibleIfNullValueConverter
     path: ../Benday.Presentation/ValueConverters/VisibleIfNullValueConverter.cs
@@ -64,7 +64,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/ValueConverters/VisibleIfNullValueConverter.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ConvertTo
     path: ../Benday.Presentation/ValueConverters/VisibleIfNullValueConverter.cs
@@ -106,7 +106,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/ValueConverters/VisibleIfNullValueConverter.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ConvertFrom
     path: ../Benday.Presentation/ValueConverters/VisibleIfNullValueConverter.cs

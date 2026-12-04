@@ -23,14 +23,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/MultiSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/MultiSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: MultiSelectListViewModel
-    path: ../Benday.Presentation/MultiSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/MultiSelectListViewModel.cs
     startLine: 7
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: 'public class MultiSelectListViewModel : SingleSelectListViewModel, INotifyPropertyChanged, IVisibleField'
@@ -58,6 +58,7 @@ items:
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.Remove(Benday.Presentation.ISelectableItem)
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.ItemsPropertyName
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.Items
+  - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.SubscribedItemCount
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.GetSelectedItems
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.SelectedItem
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.Count
@@ -94,14 +95,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/MultiSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/MultiSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/MultiSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/MultiSelectListViewModel.cs
     startLine: 9
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: protected MultiSelectListViewModel()
@@ -123,14 +124,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/MultiSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/MultiSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/MultiSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/MultiSelectListViewModel.cs
     startLine: 14
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public MultiSelectListViewModel(IList<ISelectableItem> values)
@@ -155,14 +156,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/MultiSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/MultiSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectedItems
-    path: ../Benday.Presentation/MultiSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/MultiSelectListViewModel.cs
     startLine: 21
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public IList<ISelectableItem> SelectedItems { get; set; }
@@ -184,14 +185,14 @@ items:
   type: Field
   source:
     remote:
-      path: Benday.Presentation/MultiSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/MultiSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: HasSelectedItemsPropertyName
-    path: ../Benday.Presentation/MultiSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/MultiSelectListViewModel.cs
     startLine: 37
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: protected const string HasSelectedItemsPropertyName = "HasSelectedItems"
@@ -211,14 +212,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/MultiSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/MultiSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: HasSelectedItems
-    path: ../Benday.Presentation/MultiSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/MultiSelectListViewModel.cs
     startLine: 39
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public virtual bool HasSelectedItems { get; }
@@ -240,14 +241,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/MultiSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/MultiSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectByValue
-    path: ../Benday.Presentation/MultiSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/MultiSelectListViewModel.cs
     startLine: 66
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public void SelectByValue(IList<int> values)
@@ -272,14 +273,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/MultiSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/MultiSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectByValue
-    path: ../Benday.Presentation/MultiSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/MultiSelectListViewModel.cs
     startLine: 78
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public void SelectByValue(IList<string> values)
@@ -304,14 +305,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/MultiSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/MultiSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectByValue
-    path: ../Benday.Presentation/MultiSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/MultiSelectListViewModel.cs
     startLine: 94
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Searches the list of items for the specified value and selects the item if found.
   example: []
@@ -340,14 +341,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/MultiSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/MultiSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: OnItemPropertyChanged
-    path: ../Benday.Presentation/MultiSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/MultiSelectListViewModel.cs
     startLine: 104
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   example: []
   syntax:
@@ -759,6 +760,16 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<Benday.Presentation.ISelectableItem>.Items
   nameWithType.vb: SelectableCollectionViewModel(Of ISelectableItem).Items
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of Benday.Presentation.ISelectableItem).Items
+- uid: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.SubscribedItemCount
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.SubscribedItemCount
+  parent: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}
+  definition: Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_SubscribedItemCount
+  name: SubscribedItemCount
+  nameWithType: SelectableCollectionViewModel<ISelectableItem>.SubscribedItemCount
+  fullName: Benday.Presentation.SelectableCollectionViewModel<Benday.Presentation.ISelectableItem>.SubscribedItemCount
+  nameWithType.vb: SelectableCollectionViewModel(Of ISelectableItem).SubscribedItemCount
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of Benday.Presentation.ISelectableItem).SubscribedItemCount
 - uid: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.GetSelectedItems
   commentId: M:Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.GetSelectedItems
   parent: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}
@@ -1409,6 +1420,14 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<T>.Items
   nameWithType.vb: SelectableCollectionViewModel(Of T).Items
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).Items
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_SubscribedItemCount
+  name: SubscribedItemCount
+  nameWithType: SelectableCollectionViewModel<T>.SubscribedItemCount
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.SubscribedItemCount
+  nameWithType.vb: SelectableCollectionViewModel(Of T).SubscribedItemCount
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).SubscribedItemCount
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.GetSelectedItems
   commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.GetSelectedItems
   href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_GetSelectedItems

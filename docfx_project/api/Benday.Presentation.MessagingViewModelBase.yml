@@ -16,14 +16,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/MessagingViewModelBase.cs
-      branch: master
+      path: Benday.Presentation.Core/MessagingViewModelBase.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: MessagingViewModelBase
-    path: ../Benday.Presentation/MessagingViewModelBase.cs
+    path: ../Benday.Presentation.Core/MessagingViewModelBase.cs
     startLine: 8
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Base class for a view model that might need to show a message box to the user.
   example: []
@@ -60,14 +60,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/MessagingViewModelBase.cs
-      branch: master
+      path: Benday.Presentation.Core/MessagingViewModelBase.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/MessagingViewModelBase.cs
+    path: ../Benday.Presentation.Core/MessagingViewModelBase.cs
     startLine: 12
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public MessagingViewModelBase(IMessageManager messageManager)
@@ -92,14 +92,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/MessagingViewModelBase.cs
-      branch: master
+      path: Benday.Presentation.Core/MessagingViewModelBase.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Messages
-    path: ../Benday.Presentation/MessagingViewModelBase.cs
+    path: ../Benday.Presentation.Core/MessagingViewModelBase.cs
     startLine: 20
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: The message manager to use for showing messages to the user.
   example: []

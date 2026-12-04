@@ -4,72 +4,198 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This repository contains two NuGet packages for .NET MAUI MVVM development:
-- **Benday.Presentation**: Core MVVM utilities (ViewModelBase, SelectableCollectionViewModel, ViewModelField, value converters)
-- **Benday.Presentation.Controls**: MAUI UI controls (TextboxField, ListboxField, ComboboxField, LabelField) that bind to Benday.Presentation view models
+Four NuGet packages for MVVM development on WPF and .NET MAUI. The view models
+are written once, on plain .NET, and each UI framework gets a thin layer on top.
+
+```
+Benday.Presentation.Core          net10.0, net11.0           the view models; no UI framework
+├── Benday.Presentation.Wpf       net10.0-windows, net11.0-windows  controls, converters, styles, MessageBoxMessageManager
+└── Benday.Presentation           .NET MAUI 10 and 11        converters, styles, MessageBoxMessageManager
+    └── Benday.Presentation.Controls   .NET MAUI 10 and 11   controls
+```
+
+- **Benday.Presentation.Core**: ViewModelBase, ViewModelField, SelectableCollectionViewModel,
+  FilterableListViewModel, Single/MultiSelectListViewModel, MessagingViewModelBase,
+  IMessageManager, ExceptionHandlingRelayCommand, ExceptionHandlingAsyncRelayCommand.
+  **Its namespace is `Benday.Presentation`**, not `Benday.Presentation.Core`
+  (`RootNamespace` in the csproj), because these types lived in the MAUI
+  package until 3.0. Nothing in here may reference MAUI or WPF.
+- **Benday.Presentation** (MAUI): what is left after the split. `TypeForwards.cs`
+  forwards every type that moved to Core, so assemblies compiled against 2.x
+  still load. A type added to Core later does not need a forward.
+- **Benday.Presentation.Controls** (MAUI): TextboxField, TextEditorField,
+  ComboboxField, ListboxField, LabelField.
+- **Benday.Presentation.Wpf**: one package with the same five controls
+  (`Benday.Presentation.Wpf.Controls`), the converters
+  (`Benday.Presentation.Wpf.ValueConverters`), `Styles/Styles.xaml` and a
+  `MessageBoxMessageManager`.
+
+All four packages share one version number (3.0.0); bump them together.
 
 ## Build Commands
 
+There are two solutions because MAUI needs a workload and WPF needs Windows.
+
 ```bash
-# Build entire solution
+# Core, WPF, the WPF demo and every test project. No MAUI workload needed.
+dotnet build Benday.Presentation-Wpf.sln
+
+# Core, the MAUI packages and the MAUI demo. Needs the MAUI workload.
 dotnet build Benday.Presentation-Maui.sln
 
-# Build specific project
-dotnet build Benday.Presentation/Benday.Presentation.csproj
+# Tests run on Microsoft.Testing.Platform (see global.json), so it is
+# --project / --solution, not a bare path
+dotnet test --solution Benday.Presentation-Wpf.sln
+dotnet test --project Benday.Presentation.UnitTests/Benday.Presentation.UnitTests.csproj
 
-# Run all tests
-dotnet test
+# One test class or method (xunit v3 filters, after the --)
+dotnet test --project Benday.Presentation.UnitTests/Benday.Presentation.UnitTests.csproj -- --filter-class "*SelectableCollectionViewModelFixture"
+dotnet test --project Benday.Presentation.UnitTests/Benday.Presentation.UnitTests.csproj -- --filter-method "*SelectedItemPropertyShouldBePopulated*"
 
-# Run specific test project
-dotnet test Benday.Presentation.UnitTests/Benday.Presentation.UnitTests.csproj
-
-# Run single test
-dotnet test --filter "FullyQualifiedName~SelectableCollectionViewModelFixture.SelectedItemPropertyShouldBePopulatedWhenIsSelectedIsSetOnAnItem"
-
-# Run demo app on iOS simulator (update device UDID as needed)
-dotnet build Benday.Presentation.DemoApp -t:Run -f net8.0-ios -p:_DeviceName=:v2:udid=<DEVICE_UDID>
-
-# Run demo app on Mac Catalyst
-dotnet build Benday.Presentation.DemoApp -t:Run -f net8.0-maccatalyst
+# Demo apps
+dotnet run --project Benday.Presentation.Wpf.DemoApp
+dotnet build Benday.Presentation.DemoApp -t:Run -f net11.0-windows10.0.19041.0
+dotnet build Benday.Presentation.DemoApp -t:Run -f net11.0-maccatalyst
+./run-on-iphone-simulator.sh
 ```
+
+If `dotnet test` prints nothing or mentions VSTest, the project has not been
+restored since a change to its csproj: build it once, then run the tests.
+
+Building a library project also packs it (`GeneratePackageOnBuild`); the
+.nupkg lands in that project's `bin/<Configuration>/`.
+
+The `Debug-nuget-pkgs` configuration swaps the project references between the
+libraries for package references (the `<Choose>` blocks in the csproj files).
+It is for checking that the published packages work together, and only
+resolves once the matching versions are on a feed.
 
 ## Solution Structure
 
-- **Benday.Presentation**: Core library targeting net8.0, net8.0-ios, net8.0-maccatalyst, net8.0-windows
-- **Benday.Presentation.Controls**: MAUI controls with XAML files
-- **Benday.Presentation.DemoApp**: Sample MAUI app demonstrating all features
-- **Benday.Presentation.DemoApp.Api**: ViewModels for the demo app (platform-independent)
-- **Benday.Presentation.UnitTests**: xUnit tests for Benday.Presentation
-- **Benday.Presentation.DemoApp.UnitTests**: xUnit tests for demo app ViewModels
+| Project | Targets | Notes |
+| --- | --- | --- |
+| Benday.Presentation.Core | net10.0; net11.0 | |
+| Benday.Presentation | net10.0 and net11.0, each plain, -ios, -maccatalyst, and -windows10.0.19041.0 on Windows | MAUI |
+| Benday.Presentation.Controls | net10.0 and net11.0: -android, -ios, -maccatalyst, -windows10.0.19041.0 | MAUI; Android min 24 (.NET 11 requires it) |
+| Benday.Presentation.Wpf | net10.0-windows; net11.0-windows | |
+| Benday.Presentation.DemoApp | net11.0 platforms | MAUI demo |
+| Benday.Presentation.Wpf.DemoApp | net10.0-windows | WPF demo |
+| Benday.Presentation.DemoApp.Api | net10.0 | `MainPageViewModel`, shared by both demos; references Core only |
+| Benday.Presentation.UnitTests | net10.0; net11.0 | tests for Core |
+| Benday.Presentation.DemoApp.UnitTests | net10.0 | tests for the demo view model |
+| Benday.Presentation.Wpf.UnitTests | net10.0-windows; net11.0-windows | converters, controls, message manager |
+
+The MAUI projects take their MAUI version from the SDK:
+`<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />`.
+Don't pin a number there.
 
 ## Architecture
 
-### Key MVVM Pattern Classes
+### Key classes (Core)
 
-1. **ViewModelBase**: Base class providing `INotifyPropertyChanged` implementation via `RaisePropertyChanged()`
+1. **ViewModelBase**: `INotifyPropertyChanged` via `RaisePropertyChanged()`.
 
-2. **ViewModelField<T>**: Wraps a single form field value with observable properties for `Value`, `IsVisible`, `IsEnabled`, `IsValid`, and `ValidationMessage`. Controls bind to a single ViewModelField instance rather than individual properties.
+2. **ViewModelField<T>**: one object per form field with `Value`, `IsVisible`,
+   `IsEnabled`, `IsValid` and `ValidationMessage`. A control binds to the
+   whole field. **The constructor argument is the initial value, not a label**
+   (`new ViewModelField<string>(string.Empty)`); the label is the control's
+   `LabelText`. Setters raise PropertyChanged even when the value is unchanged;
+   existing callers rely on that, so leave it.
 
-3. **SelectableCollectionViewModel<T>**: Collection of `ISelectable` items with automatic selection management. Single-select by default; set `AllowMultipleSelections = true` for multi-select. Automatically manages `IsSelected` property on items and raises `OnItemSelected` event.
+3. **SelectableCollectionViewModel<T>**: a collection of `ISelectable` items
+   with selection tracking. Single-select by default; `AllowMultipleSelections
+   = true` for multi-select. It subscribes to each item's PropertyChanged and
+   must unsubscribe when an item is removed, the list is cleared, or `Items` is
+   replaced. `SubscribedItemCount` exists so tests can check that;
+   `SelectableCollectionViewModelSubscriptionFixture` covers it.
 
-4. **SingleSelectListViewModel**: Specialized collection for dropdown/combobox scenarios using `ISelectableItem` items
+4. **SingleSelectListViewModel / MultiSelectListViewModel**: the collection
+   over `ISelectableItem` (`SelectableItem(isSelected, text)`), for comboboxes
+   and listboxes.
 
-5. **MessagingViewModelBase**: Extends ViewModelBase with `IMessageManager` for displaying message boxes from ViewModels
+5. **MessagingViewModelBase**: ViewModelBase plus an `IMessageManager`
+   (`Messages`) for showing message boxes from a view model.
 
-6. **ExceptionHandlingRelayCommand**: Command wrapper that catches exceptions and displays them via `IMessageManager`
+6. **ExceptionHandlingRelayCommand / ExceptionHandlingAsyncRelayCommand**:
+   commands that catch an exception and show it through the `IMessageManager`.
+   Both take an optional `canExecute`. The async one reports that it cannot
+   execute while it is running.
 
-### Test Conventions
+### Binding pattern
 
-- Tests use xUnit with FluentAssertions
-- Test classes follow `*Fixture` naming convention
-- System under test accessed via `SystemUnderTest` property pattern
-- Tests verify property change notifications and selection behavior
+Bind the whole field object as the control's context; the control shows the
+label, the value, the validation message, and follows `IsVisible` and
+`IsEnabled`.
 
-### MAUI Controls Binding Pattern
-
-Controls in Benday.Presentation.Controls bind to ViewModelField instances:
 ```xml
-<controls:TextboxField BindingContext="{Binding StringField}" />
+<!-- MAUI -->
+<controls:TextboxField LabelText="First Name" BindingContext="{Binding StringField}" />
+
+<!-- WPF -->
+<controls:TextboxField LabelText="First Name" DataContext="{Binding StringField}" />
 ```
 
-Rather than binding to individual properties, bind the entire field object as the BindingContext.
+WPF controls derive from `FieldControlBase`, which loads the package's
+`Styles/Styles.xaml` itself unless the application defines `FieldLabelStyle`,
+so a consuming app needs nothing in App.xaml. Override the look by defining
+the `Field*Style` keys in the app's resources. Each control's parts are named
+(`_Label`, `_ValidationMessage`, `_Textbox`, `_Combobox`, `_Listbox`,
+`_Value`); the tests find them by name.
+
+A MAUI app has to merge `Styles/Styles.xaml` from Benday.Presentation in
+App.xaml (see the demo app).
+
+### Keeping the two UI layers in step
+
+A control or converter added to one UI package should be added to the other,
+and shown in both demo apps through `MainPageViewModel`.
+
+## Test Conventions
+
+- xunit v3 on Microsoft.Testing.Platform. Test projects are executables
+  (`OutputType Exe`), reference `xunit.v3.mtp-v2`, and have an
+  `xunit.runner.json`.
+- Assertions come from **Benday.Common.Testing**: `AssertThat.AreEqual(expected,
+  actual, "message")` and friends, plus the fluent `ShouldContain`,
+  `ShouldBeEmpty`, `ShouldHaveSingleElement`, `ShouldAllSatisfy`,
+  `ShouldBeOfType`. Every assertion takes a message saying what was expected.
+  No FluentAssertions, no MSTest, and prefer `AssertThat` over xunit's `Assert`.
+- Test classes are named `*Fixture`; the system under test is reached through
+  a `SystemUnderTest` property.
+- `NotifyPropertyChangedTester` checks property change notifications;
+  `FakeMessageManager` records what a view model tried to show.
+- WPF tests that create controls must run on an STA thread:
+  `StaThread.Run(() => { ... })`, with `StaThread.DoEvents()` to let bindings
+  settle. `MessageBoxMessageManager.ShowMessageBox` is `protected virtual` so a
+  test subclass can record the call instead of opening a dialog.
+
+## Docs
+
+`README.md` is the repo page. Each package has its own NuGet README at the
+repo root (`README-for-nuget-core.md`, `-presentation.md`, `-controls.md`,
+`-wpf.md`), packed by that project's csproj. `docfx_project/` builds the API
+site (`generate-docfx-docs.sh`).
+
+## Versions and releasing
+
+The four packages share one version number and are released together. Each
+package csproj sets it once, as `<TheVersion>` (`Version` and
+`AssemblyVersion` derive from it); change all four, and add a line to each
+`<PackageReleaseNotes>`.
+
+`.github/workflows/benday-presentation.yml` runs on pull requests and on
+pushes to `master` (changes only under `docs/` or `docfx_project/` don't
+trigger it):
+
+- `core-and-wpf` (Windows): builds `Benday.Presentation-Wpf.sln` in Release,
+  runs every test project, packs Core and Wpf.
+- `maui` (Windows): installs the MAUI workload, builds
+  `Benday.Presentation.Controls` (and with it `Benday.Presentation` and
+  Core), packs the two MAUI packages. The MAUI demo app is not built.
+- `deploy` (push to `master` only): pushes all four packages to nuget.org
+  with `--skip-duplicate`, so a push that doesn't change the version
+  publishes nothing. It needs the `nuget-deploy` environment and its
+  `NUGET_API_KEY` secret on the GitHub repo.
+
+**Merging to `master` with a new `<TheVersion>` publishes.** There is no
+separate release step.

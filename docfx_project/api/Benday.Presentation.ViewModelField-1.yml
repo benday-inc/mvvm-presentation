@@ -24,14 +24,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/ViewModelField.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ViewModelField
-    path: ../Benday.Presentation/ViewModelField.cs
-    startLine: 19
+    path: ../Benday.Presentation.Core/ViewModelField.cs
+    startLine: 18
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: >-
     View model class that represents a field on a form. For example, "FirstName", "LastName", "Age", or "BirthDate".
@@ -79,14 +79,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/ViewModelField.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/ViewModelField.cs
-    startLine: 21
+    path: ../Benday.Presentation.Core/ViewModelField.cs
+    startLine: 20
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public ViewModelField()
@@ -108,14 +108,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/ViewModelField.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/ViewModelField.cs
-    startLine: 29
+    path: ../Benday.Presentation.Core/ViewModelField.cs
+    startLine: 28
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public ViewModelField(T initialValue)
@@ -140,14 +140,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ViewModelField.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Value
-    path: ../Benday.Presentation/ViewModelField.cs
-    startLine: 39
+    path: ../Benday.Presentation.Core/ViewModelField.cs
+    startLine: 38
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the Value of this field. This observable property.
   example: []
@@ -173,14 +173,14 @@ items:
   type: Event
   source:
     remote:
-      path: Benday.Presentation/ViewModelField.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: OnValueChanged
-    path: ../Benday.Presentation/ViewModelField.cs
-    startLine: 83
+    path: ../Benday.Presentation.Core/ViewModelField.cs
+    startLine: 74
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Event raised when the Value property changes on this field.
   example: []
@@ -204,14 +204,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/ViewModelField.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: RaiseOnValueChanged
-    path: ../Benday.Presentation/ViewModelField.cs
-    startLine: 88
+    path: ../Benday.Presentation.Core/ViewModelField.cs
+    startLine: 79
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Raises the OnValueChanged event.
   example: []
@@ -234,14 +234,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ViewModelField.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsVisible
-    path: ../Benday.Presentation/ViewModelField.cs
-    startLine: 104
+    path: ../Benday.Presentation.Core/ViewModelField.cs
+    startLine: 95
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Should the field be visible on the form?
   example: []
@@ -269,14 +269,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ViewModelField.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsValid
-    path: ../Benday.Presentation/ViewModelField.cs
-    startLine: 125
+    path: ../Benday.Presentation.Core/ViewModelField.cs
+    startLine: 116
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: >-
     Represents the validation status of this field.  If IsValid is false, then ValidationMessage should contain a message.
@@ -307,14 +307,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ViewModelField.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsEnabled
-    path: ../Benday.Presentation/ViewModelField.cs
-    startLine: 144
+    path: ../Benday.Presentation.Core/ViewModelField.cs
+    startLine: 135
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Should the field be enabled on the form?
   example: []
@@ -340,14 +340,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ViewModelField.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ValidationMessage
-    path: ../Benday.Presentation/ViewModelField.cs
-    startLine: 164
+    path: ../Benday.Presentation.Core/ViewModelField.cs
+    startLine: 155
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: >-
     Gets or sets the ValidationMessage property. This observable property. This is intended to be displayed when IsValid is false.
@@ -376,14 +376,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/ViewModelField.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ToString
-    path: ../Benday.Presentation/ViewModelField.cs
-    startLine: 182
+    path: ../Benday.Presentation.Core/ViewModelField.cs
+    startLine: 173
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Returns the Value property of this field as a string. If Value is null, returns String.Empty.
   example: []

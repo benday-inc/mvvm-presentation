@@ -19,7 +19,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/ValueConverters/BendayValueConverterBase.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: BendayValueConverterBase
     path: ../Benday.Presentation/ValueConverters/BendayValueConverterBase.cs
@@ -68,7 +68,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/ValueConverters/BendayValueConverterBase.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Convert
     path: ../Benday.Presentation/ValueConverters/BendayValueConverterBase.cs
@@ -111,7 +111,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/ValueConverters/BendayValueConverterBase.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ConvertBack
     path: ../Benday.Presentation/ValueConverters/BendayValueConverterBase.cs
@@ -154,7 +154,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/ValueConverters/BendayValueConverterBase.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ConvertTo
     path: ../Benday.Presentation/ValueConverters/BendayValueConverterBase.cs
@@ -190,7 +190,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/ValueConverters/BendayValueConverterBase.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ConvertFrom
     path: ../Benday.Presentation/ValueConverters/BendayValueConverterBase.cs

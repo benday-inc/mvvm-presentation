@@ -24,14 +24,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/SelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectableItem
-    path: ../Benday.Presentation/SelectableItem.cs
+    path: ../Benday.Presentation.Core/SelectableItem.cs
     startLine: 10
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: >-
     A view model that can be selected. This is useful for list boxes and combo boxes when you want to bind to a list of items
@@ -72,14 +72,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/SelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/SelectableItem.cs
+    path: ../Benday.Presentation.Core/SelectableItem.cs
     startLine: 12
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public SelectableItem()
@@ -101,14 +101,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/SelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/SelectableItem.cs
+    path: ../Benday.Presentation.Core/SelectableItem.cs
     startLine: 22
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Initializes a new instance of the SelectableItem class.
   example: []
@@ -139,14 +139,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/SelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/SelectableItem.cs
+    path: ../Benday.Presentation.Core/SelectableItem.cs
     startLine: 34
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Initializes a new instance of the SelectableItemViewModel class.
   example: []
@@ -182,14 +182,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/SelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/SelectableItem.cs
+    path: ../Benday.Presentation.Core/SelectableItem.cs
     startLine: 42
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public SelectableItem(bool isSelected, string text, int value)
@@ -218,14 +218,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/SelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsSelected
-    path: ../Benday.Presentation/SelectableItem.cs
+    path: ../Benday.Presentation.Core/SelectableItem.cs
     startLine: 55
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the IsSelected property. This observable property.
   example: []
@@ -251,14 +251,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/SelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Text
-    path: ../Benday.Presentation/SelectableItem.cs
+    path: ../Benday.Presentation.Core/SelectableItem.cs
     startLine: 77
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the Text property. This observable property.
   example: []
@@ -284,14 +284,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/SelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Value
-    path: ../Benday.Presentation/SelectableItem.cs
+    path: ../Benday.Presentation.Core/SelectableItem.cs
     startLine: 96
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the Value property. This observable property.
   example: []
@@ -317,14 +317,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/SelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ToString
-    path: ../Benday.Presentation/SelectableItem.cs
+    path: ../Benday.Presentation.Core/SelectableItem.cs
     startLine: 113
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Returns the value of the Text property.
   example: []
@@ -349,14 +349,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/SelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Id
-    path: ../Benday.Presentation/SelectableItem.cs
+    path: ../Benday.Presentation.Core/SelectableItem.cs
     startLine: 124
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the Id property. This observable property.
   example: []
@@ -382,14 +382,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/SelectableItem.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableItem.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: TooltipText
-    path: ../Benday.Presentation/SelectableItem.cs
+    path: ../Benday.Presentation.Core/SelectableItem.cs
     startLine: 143
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the TooltipText property. This observable property.
   example: []

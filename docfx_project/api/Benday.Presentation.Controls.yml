@@ -8,7 +8,6 @@ items:
   - Benday.Presentation.Controls.DependencyPropertyUtility
   - Benday.Presentation.Controls.LabelField
   - Benday.Presentation.Controls.ListboxField
-  - Benday.Presentation.Controls.PlatformClass1
   - Benday.Presentation.Controls.Resource
   - Benday.Presentation.Controls.TextEditorField
   - Benday.Presentation.Controls.TextboxField
@@ -46,12 +45,6 @@ references:
   name: ListboxField
   nameWithType: ListboxField
   fullName: Benday.Presentation.Controls.ListboxField
-- uid: Benday.Presentation.Controls.PlatformClass1
-  commentId: T:Benday.Presentation.Controls.PlatformClass1
-  href: Benday.Presentation.Controls.PlatformClass1.html
-  name: PlatformClass1
-  nameWithType: PlatformClass1
-  fullName: Benday.Presentation.Controls.PlatformClass1
 - uid: Benday.Presentation.Controls.TextboxField
   commentId: T:Benday.Presentation.Controls.TextboxField
   href: Benday.Presentation.Controls.TextboxField.html

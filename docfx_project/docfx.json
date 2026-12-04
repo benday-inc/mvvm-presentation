@@ -4,8 +4,10 @@
       "src": [
         {
           "files": [
+            "**/Benday.Presentation.Core.csproj",
             "**/Benday.Presentation.csproj",
-            "**/Benday.Presentation.Controls.csproj"
+            "**/Benday.Presentation.Controls.csproj",
+            "**/Benday.Presentation.Wpf.csproj"
           ],
           "src": "../"
         }

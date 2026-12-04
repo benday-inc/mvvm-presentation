@@ -18,14 +18,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/ViewModelBase.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelBase.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ViewModelBase
-    path: ../Benday.Presentation/ViewModelBase.cs
+    path: ../Benday.Presentation.Core/ViewModelBase.cs
     startLine: 9
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Base class for view models that provides an implementation of INotifyPropertyChanged.
   example: []
@@ -63,14 +63,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/ViewModelBase.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelBase.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: RaisePropertyChanged
-    path: ../Benday.Presentation/ViewModelBase.cs
+    path: ../Benday.Presentation.Core/ViewModelBase.cs
     startLine: 15
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Raises the PropertyChanged event for the specified property name.
   example: []
@@ -98,14 +98,14 @@ items:
   type: Event
   source:
     remote:
-      path: Benday.Presentation/ViewModelBase.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelBase.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: PropertyChanged
-    path: ../Benday.Presentation/ViewModelBase.cs
+    path: ../Benday.Presentation.Core/ViewModelBase.cs
     startLine: 31
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Event raised when a property value changes.
   example: []
@@ -129,14 +129,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ViewModelBase.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelBase.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: HasPropertyChangedSubscriber
-    path: ../Benday.Presentation/ViewModelBase.cs
+    path: ../Benday.Presentation.Core/ViewModelBase.cs
     startLine: 36
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets a value indicating whether there is a subscriber to the PropertyChanged event.
   example: []
@@ -160,14 +160,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ViewModelBase.cs
-      branch: master
+      path: Benday.Presentation.Core/ViewModelBase.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: DebuggingTag
-    path: ../Benday.Presentation/ViewModelBase.cs
+    path: ../Benday.Presentation.Core/ViewModelBase.cs
     startLine: 48
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Optional debugging tag for view model instances.
   example: []

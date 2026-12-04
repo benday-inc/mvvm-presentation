@@ -1,4 +1,3 @@
-using FluentAssertions;
 using System;
 using System.ComponentModel;
 
@@ -39,15 +38,14 @@ public class ProgressBarViewModelTester : NotifyPropertyChangedTester
 
     public void AssertProgressBarWasVisibleAndEndedInvisible()
     {
-        IsVisibleValues.Should().HaveCountGreaterOrEqualTo(2)
-            .And.Contain(true, "Progress bar was never visible.")
-            .And.ContainItemsAssignableTo<bool>();
-
-        IsVisibleValues[^1].Should().BeFalse("Did not end with progress bar not visible.");
+        AssertThat.IsTrue(IsVisibleValues.Count >= 2,
+            "Progress bar visibility should have changed at least twice.");
+        IsVisibleValues.ShouldContain(true, "Progress bar was never visible.");
+        AssertThat.IsFalse(IsVisibleValues[^1], "Did not end with progress bar not visible.");
     }
 
     public void AssertMessage(string expectedMessage)
     {
-        MessageValues.Should().Contain(expectedMessage, "Never got the message '{0}'.", expectedMessage);
+        MessageValues.ShouldContain(expectedMessage, $"Never got the message '{expectedMessage}'.");
     }
 }

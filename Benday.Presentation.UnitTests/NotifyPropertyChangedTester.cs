@@ -1,4 +1,3 @@
-using FluentAssertions;
 using System;
 using System.ComponentModel;
 
@@ -32,17 +31,28 @@ public class NotifyPropertyChangedTester
 
     public void AssertChange(int changeIndex, string expectedPropertyName)
     {
-        Changes.Should().NotBeNull("Changes collection was null.");
+        AssertThat.IsTrue(Changes.Count > changeIndex,
+            $"Changes collection contains '{Changes.Count}' items and does not have an element at index '{changeIndex}'.");
 
-        Changes.Should().HaveCountGreaterThan(changeIndex, $"Changes collection contains '{Changes.Count}' items and does not have an element at index '{changeIndex}'.");
-
-        Changes[changeIndex].Should().Be(expectedPropertyName, $"Change at index '{changeIndex}' is '{Changes[changeIndex]}' and is not equal to '{expectedPropertyName}'.");
+        AssertThat.AreEqual(expectedPropertyName, Changes[changeIndex],
+            $"Change at index '{changeIndex}' is '{Changes[changeIndex]}' and is not equal to '{expectedPropertyName}'.");
     }
 
     public void AssertChange(string expectedPropertyName)
     {
-        Changes.Should().NotBeNull("Changes collection was null.");
+        Changes.ShouldContain(expectedPropertyName,
+            $"Changes collection does not contain a change for a property named '{expectedPropertyName}'.");
+    }
 
-        Changes.Should().Contain(expectedPropertyName, $"Changes collection does not contain a change for a property named '{expectedPropertyName}'.");
+    public void AssertNoChange(string propertyName)
+    {
+        Changes.ShouldNotContain(propertyName,
+            $"Changes collection should not contain a change for a property named '{propertyName}'.");
+    }
+
+    public void AssertChangeCount(string propertyName, int expectedCount)
+    {
+        AssertThat.AreEqual(expectedCount, Changes.Count(x => x == propertyName),
+            $"Wrong number of changes for a property named '{propertyName}'.");
     }
 }

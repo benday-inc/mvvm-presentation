@@ -1,41 +1,61 @@
-# Benday.Presentation & Benday.Presentation.Controls
+# Benday.Presentation
 
-MVVM toolkit and controls for .NET MAUI that reduce boilerplate and simplify data binding.
+MVVM view models and controls for WPF and .NET MAUI that reduce boilerplate and simplify data binding.
+Write the view models once, on plain .NET, and put either UI on top.
 
 [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Written by Benjamin Day
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer
-https://www.benday.com
-https://www.slidespeaker.ai
-info@benday.com
-YouTube: https://www.youtube.com/@_benday
+Written by Benjamin Day  
+Pluralsight Author | Microsoft MVP  
+https://www.benday.com  
+https://www.honestcheetah.com  
+info@benday.com  
+YouTube: https://www.youtube.com/@_benday  
+
+> 📖 **New book:** [*Azure Cosmos DB for .NET Developers: From Document Thinking to Production Patterns*](https://a.co/d/0dYOd6D8) — It's the book on Cosmos DB for .NET developers! Document modeling with aggregate roots, hierarchical partition keys, request unit economics, Change Feed patterns, and a complete production case study — all in C# and ASP.NET Core.
 
 ## Packages
 
-| Package | Description | NuGet |
-|---------|-------------|-------|
-| **Benday.Presentation** | Core MVVM toolkit | [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/) |
-| **Benday.Presentation.Controls** | MAUI UI controls | [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.Controls.svg)](https://www.nuget.org/packages/Benday.Presentation.Controls/) |
+| Package | For | What's in it | NuGet |
+|---------|-----|--------------|-------|
+| **Benday.Presentation.Core** | Any .NET project | The view models, interfaces and commands. No UI framework. | [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.Core.svg)](https://www.nuget.org/packages/Benday.Presentation.Core/) |
+| **Benday.Presentation.Wpf** | WPF | Field controls, value converters, styles, `MessageBoxMessageManager` | [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.Wpf.svg)](https://www.nuget.org/packages/Benday.Presentation.Wpf/) |
+| **Benday.Presentation** | .NET MAUI | Value converters, styles, `MessageBoxMessageManager` | [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/) |
+| **Benday.Presentation.Controls** | .NET MAUI | Field controls | [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.Controls.svg)](https://www.nuget.org/packages/Benday.Presentation.Controls/) |
+
+```
+Benday.Presentation.Core          (net10.0, net11.0)
+├── Benday.Presentation.Wpf       (net10.0-windows, net11.0-windows)
+└── Benday.Presentation           (.NET MAUI 10 and 11)
+    └── Benday.Presentation.Controls
+```
+
+Up to version 2.1 the view models lived in Benday.Presentation, which required MAUI. In 3.0 they
+moved to Benday.Presentation.Core. The namespace is still `Benday.Presentation` and the MAUI
+package forwards the moved types, so existing MAUI code keeps working.
 
 ## Key Features
 
-### Benday.Presentation
+### Benday.Presentation.Core
 
-- **ViewModelField<T>** - Wrap form fields with built-in support for labels, validation messages, visibility, and enabled state
+- **ViewModelField<T>** - One object per form field: `Value`, `IsVisible`, `IsEnabled`, `IsValid` and `ValidationMessage`
 - **SelectableCollectionViewModel<T>** - Observable collections with automatic selection tracking (single or multi-select), drag-and-drop reordering via `Move()`, and selection interception via `BeforeSetSelectedItem`
-- **MessagingViewModelBase** - Display message boxes and dialogs from your ViewModels
-- **ExceptionHandlingRelayCommand** - Commands that catch and display exceptions automatically
-- **Value Converters** - Common converters for MAUI data binding including `VisibleIfNullValueConverter` and `VisibleIfNotNullValueConverter`
+- **FilterableListViewModel<T>** - A selectable collection with a `Filter` text property
+- **MessagingViewModelBase / IMessageManager** - Display message boxes and dialogs from your ViewModels
+- **ExceptionHandlingRelayCommand / ExceptionHandlingAsyncRelayCommand** - Commands that catch and display exceptions automatically
 
-### Benday.Presentation.Controls
+### The controls (Benday.Presentation.Wpf and Benday.Presentation.Controls)
 
 - **TextboxField** - Text input with label and validation
+- **TextEditorField** - Multi-line text input
 - **ComboboxField** - Dropdown selection bound to SelectableCollectionViewModel
-- **ListboxField** - List selection with single or multi-select support
+- **ListboxField** - List selection bound to SelectableCollectionViewModel
 - **LabelField** - Display-only field with consistent styling
+
+Both UI packages also have value converters (including `VisibleIfNullValueConverter` and
+`VisibleIfNotNullValueConverter`) and an `IMessageManager` that shows a native message box.
 
 ## Suggestions, Problems, or Bugs?
 
@@ -44,42 +64,90 @@ YouTube: https://www.youtube.com/@_benday
 ## Installing
 
 ```bash
+# WPF
+dotnet add package Benday.Presentation.Wpf
+
+# .NET MAUI
 dotnet add package Benday.Presentation
 dotnet add package Benday.Presentation.Controls
+
+# a view model or test project with no UI
+dotnet add package Benday.Presentation.Core
 ```
 
 ## Quick Start
 
-### ViewModel
+### ViewModel (the same for WPF and MAUI)
 
 ```csharp
-public class PersonViewModel : ViewModelBase
-{
-    public ViewModelField<string> FirstName { get; } = new("First Name");
-    public ViewModelField<string> LastName { get; } = new("Last Name");
-    public SingleSelectListViewModel Country { get; } = new();
+using Benday.Presentation;
 
-    public void Validate()
+public class PersonViewModel : MessagingViewModelBase
+{
+    public PersonViewModel(IMessageManager messages) : base(messages)
+    {
+        SaveCommand = new ExceptionHandlingAsyncRelayCommand(Messages, SaveAsync);
+    }
+
+    public ViewModelField<string> FirstName { get; } = new(string.Empty);
+    public ViewModelField<string> LastName { get; } = new(string.Empty);
+    public SingleSelectListViewModel Country { get; } = new(new[]
+    {
+        new SelectableItem(true, "Canada"),
+        new SelectableItem(false, "United States")
+    });
+
+    public ExceptionHandlingAsyncRelayCommand SaveCommand { get; }
+
+    private async Task SaveAsync()
     {
         FirstName.IsValid = !string.IsNullOrEmpty(FirstName.Value);
         FirstName.ValidationMessage = FirstName.IsValid ? "" : "First name is required";
+
+        if (FirstName.IsValid)
+        {
+            await Task.Delay(500); // save somewhere; an exception here is shown to the user
+        }
     }
 }
 ```
 
-### XAML
+### WPF XAML
+
+```xml
+<Window xmlns:controls="clr-namespace:Benday.Presentation.Wpf.Controls;assembly=Benday.Presentation.Wpf">
+
+    <StackPanel>
+        <controls:TextboxField LabelText="First Name" DataContext="{Binding FirstName}" />
+        <controls:TextboxField LabelText="Last Name" DataContext="{Binding LastName}" />
+        <controls:ComboboxField LabelText="Country" DataContext="{Binding Country}" />
+        <Button Content="Save" Command="{Binding SaveCommand}" />
+    </StackPanel>
+
+</Window>
+```
+
+Set the window's `DataContext` to `new PersonViewModel(new Benday.Presentation.Wpf.MessageBoxMessageManager())`.
+The controls need no styles or converters in App.xaml.
+
+### MAUI XAML
 
 ```xml
 <ContentPage xmlns:controls="clr-namespace:Benday.Presentation.Controls;assembly=Benday.Presentation.Controls">
 
     <VerticalStackLayout>
-        <controls:TextboxField BindingContext="{Binding FirstName}" />
-        <controls:TextboxField BindingContext="{Binding LastName}" />
-        <controls:ComboboxField BindingContext="{Binding Country}" />
+        <controls:TextboxField LabelText="First Name" BindingContext="{Binding FirstName}" />
+        <controls:TextboxField LabelText="Last Name" BindingContext="{Binding LastName}" />
+        <controls:ComboboxField LabelText="Country" BindingContext="{Binding Country}" />
+        <Button Text="Save" Command="{Binding SaveCommand}" />
     </VerticalStackLayout>
 
 </ContentPage>
 ```
+
+Set the page's `BindingContext` to `new PersonViewModel(new Benday.Presentation.MessageBoxMessageManager())`.
+In MAUI, App.xaml has to merge `Styles/Styles.xaml` from Benday.Presentation and declare
+`NotVisibilityValueConverterInstance`; see `Benday.Presentation.DemoApp/App.xaml`.
 
 The controls automatically handle labels, validation messages, visibility, and enabled state.
 
@@ -87,9 +155,12 @@ The controls automatically handle labels, validation messages, visibility, and e
 
 Full documentation: https://benday-inc.github.io/mvvm-presentation/
 
-## Demo Application
+## Demo Applications
 
-The **Benday.Presentation.DemoApp** project demonstrates all features across platforms:
+Two demo apps show every control over the same `MainPageViewModel` (in **Benday.Presentation.DemoApp.Api**, a plain .NET project):
+
+- **Benday.Presentation.Wpf.DemoApp** - WPF. `dotnet run --project Benday.Presentation.Wpf.DemoApp`
+- **Benday.Presentation.DemoApp** - .NET MAUI 11, across platforms:
 
 | iOS | macOS | Windows |
 |-----|-------|---------|
@@ -104,7 +175,21 @@ The **Benday.Presentation.DemoApp** project demonstrates all features across pla
 | `SelectableCollectionViewModel<T>` | Collection with selection tracking, `OnItemSelected` event, `Move()` for reordering, `BeforeSetSelectedItem` for interception |
 | `SingleSelectListViewModel` | Specialized collection for dropdown/combobox scenarios |
 | `MessagingViewModelBase` | Extends ViewModelBase with `IMessageManager` for dialogs |
-| `ExceptionHandlingRelayCommand` | Command that catches and displays exceptions |
+| `FilterableListViewModel<T>` | A selectable collection filtered by its `Filter` text |
+| `ExceptionHandlingRelayCommand` | Command that catches and displays exceptions; optional `canExecute` |
+| `ExceptionHandlingAsyncRelayCommand` | The async version: awaits the action, cannot be re-run while it is running |
+
+## Building
+
+```bash
+dotnet build Benday.Presentation-Wpf.sln     # Core, WPF, WPF demo, all tests (no MAUI workload needed)
+dotnet build Benday.Presentation-Maui.sln    # Core, MAUI packages, MAUI demo (needs the MAUI workload)
+dotnet test --solution Benday.Presentation-Wpf.sln
+```
+
+Pull requests and pushes to `master` are built and tested by GitHub Actions
+(`.github/workflows/benday-presentation.yml`); a push to `master` also publishes
+any package version that is not on nuget.org yet.
 
 ## License
 

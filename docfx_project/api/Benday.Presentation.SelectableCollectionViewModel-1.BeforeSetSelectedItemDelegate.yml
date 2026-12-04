@@ -14,14 +14,14 @@ items:
   type: Delegate
   source:
     remote:
-      path: Benday.Presentation/SelectableCollectionViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SelectableCollectionViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: BeforeSetSelectedItemDelegate
-    path: ../Benday.Presentation/SelectableCollectionViewModel.cs
-    startLine: 423
+    path: ../Benday.Presentation.Core/SelectableCollectionViewModel.cs
+    startLine: 495
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: >-
     Delegate for intercepting selected item changes before they are applied.

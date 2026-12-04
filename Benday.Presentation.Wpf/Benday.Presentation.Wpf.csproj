@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-windows;net11.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <!-- Lets the project compile on macOS and Linux too (it still only runs on Windows). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <Configurations>Debug;Release;Debug-nuget-pkgs</Configurations>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Authors>benday</Authors>
+    <Description>MVVM toolkit for WPF: TextboxField, TextEditorField, ComboboxField, ListboxField and LabelField controls that bind to a whole ViewModelField or list view model with one binding, plus value converters, styles and a MessageBox-based IMessageManager. Built on Benday.Presentation.Core, the same view models the .NET MAUI packages use.</Description>
+    <Copyright>2026</Copyright>
+    <PackageProjectUrl>https://github.com/benday-inc/mvvm-presentation</PackageProjectUrl>
+    <PackageIcon>bdc_mark_128_128.png</PackageIcon>
+    <PackageReadmeFile>README-for-nuget-wpf.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/benday-inc/mvvm-presentation.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>WPF;MVVM;ViewModel;dotnet;Windows;data-binding;forms;controls;UI</PackageTags>
+    <Title>Benday.Presentation.Wpf - WPF MVVM Toolkit and Controls</Title>
+    <TheVersion>3.0.0</TheVersion>
+    <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
+    <Version>$(TheVersion)</Version>
+    <PackageReleaseNotes>
+v3.0.0 - First release. WPF controls, value converters, styles and MessageBoxMessageManager for the Benday.Presentation view models, for .NET 10 and .NET 11. The version number matches the Benday.Presentation.Core release it is built on.
+    </PackageReleaseNotes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\bdc_mark_128_128.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\README-for-nuget-wpf.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+  <Choose>
+    <When Condition="'$(Configuration)'=='Debug-nuget-pkgs'">
+      <ItemGroup>
+        <PackageReference Include="Benday.Presentation.Core" Version="3.0.*" />
+      </ItemGroup>
+    </When>
+    <Otherwise>
+      <ItemGroup>
+        <ProjectReference Include="..\Benday.Presentation.Core\Benday.Presentation.Core.csproj" />
+      </ItemGroup>
+    </Otherwise>
+  </Choose>
+
+</Project>

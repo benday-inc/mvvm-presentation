@@ -17,14 +17,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/FilterableListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/FilterableListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: FilterableListViewModel
-    path: ../Benday.Presentation/FilterableListViewModel.cs
+    path: ../Benday.Presentation.Core/FilterableListViewModel.cs
     startLine: 7
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: 'public class FilterableListViewModel<T> : SelectableCollectionViewModel<T>, INotifyPropertyChanged where T : class, ISelectableItem'
@@ -46,6 +46,7 @@ items:
   - Benday.Presentation.SelectableCollectionViewModel{{T}}.Remove({T})
   - Benday.Presentation.SelectableCollectionViewModel{{T}}.ItemsPropertyName
   - Benday.Presentation.SelectableCollectionViewModel{{T}}.Items
+  - Benday.Presentation.SelectableCollectionViewModel{{T}}.SubscribedItemCount
   - Benday.Presentation.SelectableCollectionViewModel{{T}}.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   - Benday.Presentation.SelectableCollectionViewModel{{T}}.GetSelectedItems
   - Benday.Presentation.SelectableCollectionViewModel{{T}}.SelectedItem
@@ -86,14 +87,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/FilterableListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/FilterableListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Initialize
-    path: ../Benday.Presentation/FilterableListViewModel.cs
+    path: ../Benday.Presentation.Core/FilterableListViewModel.cs
     startLine: 9
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Resets the collection to the specified values.
   example: []
@@ -122,14 +123,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/FilterableListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/FilterableListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Filter
-    path: ../Benday.Presentation/FilterableListViewModel.cs
+    path: ../Benday.Presentation.Core/FilterableListViewModel.cs
     startLine: 21
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: public string Filter { get; set; }
@@ -153,14 +154,14 @@ items:
   type: Field
   source:
     remote:
-      path: Benday.Presentation/FilterableListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/FilterableListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: _OriginalItems
-    path: ../Benday.Presentation/FilterableListViewModel.cs
+    path: ../Benday.Presentation.Core/FilterableListViewModel.cs
     startLine: 35
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: protected ObservableCollection<T>? _OriginalItems
@@ -365,6 +366,16 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<T>.Items
   nameWithType.vb: SelectableCollectionViewModel(Of T).Items
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).Items
+- uid: Benday.Presentation.SelectableCollectionViewModel{{T}}.SubscribedItemCount
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel{`0}.SubscribedItemCount
+  parent: Benday.Presentation.SelectableCollectionViewModel{{T}}
+  definition: Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_SubscribedItemCount
+  name: SubscribedItemCount
+  nameWithType: SelectableCollectionViewModel<T>.SubscribedItemCount
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.SubscribedItemCount
+  nameWithType.vb: SelectableCollectionViewModel(Of T).SubscribedItemCount
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).SubscribedItemCount
 - uid: Benday.Presentation.SelectableCollectionViewModel{{T}}.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   commentId: M:Benday.Presentation.SelectableCollectionViewModel{`0}.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   parent: Benday.Presentation.SelectableCollectionViewModel{{T}}
@@ -1054,6 +1065,14 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<T>.Items
   nameWithType.vb: SelectableCollectionViewModel(Of T).Items
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).Items
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_SubscribedItemCount
+  name: SubscribedItemCount
+  nameWithType: SelectableCollectionViewModel<T>.SubscribedItemCount
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.SubscribedItemCount
+  nameWithType.vb: SelectableCollectionViewModel(Of T).SubscribedItemCount
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).SubscribedItemCount
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   isExternal: true

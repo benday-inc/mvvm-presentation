@@ -15,20 +15,31 @@ items:
   type: Interface
   source:
     remote:
-      path: Benday.Presentation/ILabeledField.cs
-      branch: master
+      path: Benday.Presentation.Core/ILabeledField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ILabeledField
-    path: ../Benday.Presentation/ILabeledField.cs
+    path: ../Benday.Presentation.Core/ILabeledField.cs
     startLine: 11
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Interface for a field control that has a label.
   example: []
   syntax:
     content: public interface ILabeledField
     content.vb: Public Interface ILabeledField
+  derivedClasses:
+  - Benday.Presentation.Controls.ComboboxField
+  - Benday.Presentation.Controls.ListboxField
+  - Benday.Presentation.Controls.TextEditorField
+  - Benday.Presentation.Controls.TextboxField
+  - Benday.Presentation.Wpf.Controls.ComboboxField
+  - Benday.Presentation.Wpf.Controls.FieldControlBase
+  - Benday.Presentation.Wpf.Controls.LabelField
+  - Benday.Presentation.Wpf.Controls.ListboxField
+  - Benday.Presentation.Wpf.Controls.TextEditorField
+  - Benday.Presentation.Wpf.Controls.TextboxField
 - uid: Benday.Presentation.ILabeledField.SetLabelText(System.String)
   commentId: M:Benday.Presentation.ILabeledField.SetLabelText(System.String)
   id: SetLabelText(System.String)
@@ -42,14 +53,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/ILabeledField.cs
-      branch: master
+      path: Benday.Presentation.Core/ILabeledField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SetLabelText
-    path: ../Benday.Presentation/ILabeledField.cs
+    path: ../Benday.Presentation.Core/ILabeledField.cs
     startLine: 17
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Sets the label text.
   example: []

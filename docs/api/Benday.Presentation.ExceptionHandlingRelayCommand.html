@@ -111,7 +111,7 @@ executes it when the command is invoked. If the action throws an exception, the 
     </div>
   </div>
   <h6><strong>Namespace</strong>: <a class="xref" href="Benday.html">Benday</a>.<a class="xref" href="Benday.Presentation.html">Presentation</a></h6>
-  <h6><strong>Assembly</strong>: Benday.Presentation.dll</h6>
+  <h6><strong>Assembly</strong>: Benday.Presentation.Core.dll</h6>
   <h5 id="Benday_Presentation_ExceptionHandlingRelayCommand_syntax">Syntax</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public class ExceptionHandlingRelayCommand : IRelayCommand, ICommand</code></pre>
@@ -120,10 +120,10 @@ executes it when the command is invoked. If the action throws an exception, the 
 </h3>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand__ctor_Benday_Presentation_IMessageManager_System_Action_.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand.%23ctor(Benday.Presentation.IMessageManager%2CSystem.Action)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/new/split-core-add-wpf/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand__ctor_Benday_Presentation_IMessageManager_System_Action_.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand.%23ctor(Benday.Presentation.IMessageManager%2CSystem.Action)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/ExceptionHandlingRelayCommand.cs/#L29">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/split-core-add-wpf/Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs/#L34">View Source</a>
   </span>
   <a id="Benday_Presentation_ExceptionHandlingRelayCommand__ctor_" data-uid="Benday.Presentation.ExceptionHandlingRelayCommand.#ctor*"></a>
   <h4 id="Benday_Presentation_ExceptionHandlingRelayCommand__ctor_Benday_Presentation_IMessageManager_System_Action_" data-uid="Benday.Presentation.ExceptionHandlingRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Action)">ExceptionHandlingRelayCommand(IMessageManager, Action)</h4>
@@ -173,14 +173,77 @@ executes it when the command is invoked. If the action throws an exception, the 
       </tr>
     </tbody>
   </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/benday-inc/mvvm-presentation/new/split-core-add-wpf/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand__ctor_Benday_Presentation_IMessageManager_System_Action_System_Func_System_Boolean__.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand.%23ctor(Benday.Presentation.IMessageManager%2CSystem.Action%2CSystem.Func%7BSystem.Boolean%7D)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/split-core-add-wpf/Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs/#L48">View Source</a>
+  </span>
+  <a id="Benday_Presentation_ExceptionHandlingRelayCommand__ctor_" data-uid="Benday.Presentation.ExceptionHandlingRelayCommand.#ctor*"></a>
+  <h4 id="Benday_Presentation_ExceptionHandlingRelayCommand__ctor_Benday_Presentation_IMessageManager_System_Action_System_Func_System_Boolean__" data-uid="Benday.Presentation.ExceptionHandlingRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Action,System.Func{System.Boolean})">ExceptionHandlingRelayCommand(IMessageManager, Action, Func&lt;bool&gt;?)</h4>
+  <div class="markdown level1 summary"><p>Creates a new instance of the <a class="xref" href="Benday.Presentation.ExceptionHandlingRelayCommand.html">ExceptionHandlingRelayCommand</a> class
+that can be enabled and disabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExceptionHandlingRelayCommand(IMessageManager msgManager, Action execute, Func&lt;bool&gt;? canExecute)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Benday.Presentation.IMessageManager.html">IMessageManager</a></td>
+        <td><span class="parametername">msgManager</span></td>
+        <td><p>Instance of IMessageManager to use</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></td>
+        <td><span class="parametername">execute</span></td>
+        <td><p>The action to perform</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</td>
+        <td><span class="parametername">canExecute</span></td>
+        <td><p>Returns true when the command can run. Call
+<a class="xref" href="Benday.Presentation.ExceptionHandlingRelayCommand.html#Benday_Presentation_ExceptionHandlingRelayCommand_NotifyCanExecuteChanged">NotifyCanExecuteChanged()</a> when the answer changes. Null means always.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
   <h3 id="methods">Methods
 </h3>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand_CanExecute_System_Object_.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand.CanExecute(System.Object)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/new/split-core-add-wpf/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand_CanExecute_System_Object_.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand.CanExecute(System.Object)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/ExceptionHandlingRelayCommand.cs/#L44">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/split-core-add-wpf/Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs/#L65">View Source</a>
   </span>
   <a id="Benday_Presentation_ExceptionHandlingRelayCommand_CanExecute_" data-uid="Benday.Presentation.ExceptionHandlingRelayCommand.CanExecute*"></a>
   <h4 id="Benday_Presentation_ExceptionHandlingRelayCommand_CanExecute_System_Object_" data-uid="Benday.Presentation.ExceptionHandlingRelayCommand.CanExecute(System.Object)">CanExecute(object?)</h4>
@@ -219,17 +282,17 @@ executes it when the command is invoked. If the action throws an exception, the 
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><p>This class always returns true.</p>
+        <td><p>The result of the canExecute function, or true when none was supplied.</p>
 </td>
       </tr>
     </tbody>
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand_Execute_System_Object_.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand.Execute(System.Object)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/new/split-core-add-wpf/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand_Execute_System_Object_.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand.Execute(System.Object)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/ExceptionHandlingRelayCommand.cs/#L53">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/split-core-add-wpf/Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs/#L74">View Source</a>
   </span>
   <a id="Benday_Presentation_ExceptionHandlingRelayCommand_Execute_" data-uid="Benday.Presentation.ExceptionHandlingRelayCommand.Execute*"></a>
   <h4 id="Benday_Presentation_ExceptionHandlingRelayCommand_Execute_System_Object_" data-uid="Benday.Presentation.ExceptionHandlingRelayCommand.Execute(System.Object)">Execute(object?)</h4>
@@ -259,14 +322,14 @@ executes it when the command is invoked. If the action throws an exception, the 
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand_NotifyCanExecuteChanged.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/new/split-core-add-wpf/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand_NotifyCanExecuteChanged.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/ExceptionHandlingRelayCommand.cs/#L65">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/split-core-add-wpf/Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs/#L89">View Source</a>
   </span>
   <a id="Benday_Presentation_ExceptionHandlingRelayCommand_NotifyCanExecuteChanged_" data-uid="Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged*"></a>
   <h4 id="Benday_Presentation_ExceptionHandlingRelayCommand_NotifyCanExecuteChanged" data-uid="Benday.Presentation.ExceptionHandlingRelayCommand.NotifyCanExecuteChanged">NotifyCanExecuteChanged()</h4>
-  <div class="markdown level1 summary"><p>Notifies that the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.windows.input.icommand.canexecute">CanExecute(object)</a> property has changed.</p>
+  <div class="markdown level1 summary"><p>Raises <a class="xref" href="Benday.Presentation.ExceptionHandlingRelayCommand.html#Benday_Presentation_ExceptionHandlingRelayCommand_CanExecuteChanged">CanExecuteChanged</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -277,13 +340,13 @@ executes it when the command is invoked. If the action throws an exception, the 
 </h3>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand_CanExecuteChanged.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand.CanExecuteChanged%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/new/split-core-add-wpf/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand_CanExecuteChanged.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand.CanExecuteChanged%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/ExceptionHandlingRelayCommand.cs/#L36">View Source</a>
+    <a href="https://github.com/benday-inc/mvvm-presentation/blob/split-core-add-wpf/Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs/#L58">View Source</a>
   </span>
   <h4 id="Benday_Presentation_ExceptionHandlingRelayCommand_CanExecuteChanged" data-uid="Benday.Presentation.ExceptionHandlingRelayCommand.CanExecuteChanged">CanExecuteChanged</h4>
-  <div class="markdown level1 summary"><p>Occurs when changes take place that affect whether or not the command should execute.</p>
+  <div class="markdown level1 summary"><p>Raised by <a class="xref" href="Benday.Presentation.ExceptionHandlingRelayCommand.html#Benday_Presentation_ExceptionHandlingRelayCommand_NotifyCanExecuteChanged">NotifyCanExecuteChanged()</a> to tell the view to ask CanExecute again.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -321,10 +384,10 @@ executes it when the command is invoked. If the action throws an exception, the 
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/benday-inc/mvvm-presentation/new/master/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
+                    <a href="https://github.com/benday-inc/mvvm-presentation/new/split-core-add-wpf/apiSpec/new?filename=Benday_Presentation_ExceptionHandlingRelayCommand.md&amp;value=---%0Auid%3A%20Benday.Presentation.ExceptionHandlingRelayCommand%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
                   </li>
                   <li>
-                    <a href="https://github.com/benday-inc/mvvm-presentation/blob/master/Benday.Presentation/ExceptionHandlingRelayCommand.cs/#L11" class="contribution-link">View Source</a>
+                    <a href="https://github.com/benday-inc/mvvm-presentation/blob/split-core-add-wpf/Benday.Presentation.Core/ExceptionHandlingRelayCommand.cs/#L11" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

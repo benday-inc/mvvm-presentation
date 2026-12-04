@@ -26,14 +26,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SingleSelectListViewModel
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 9
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: A view model that can be selected. This is useful for list boxes and combo boxes when you want to bind to a list of items.
   example: []
@@ -58,6 +58,7 @@ items:
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.Remove(Benday.Presentation.ISelectableItem)
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.ItemsPropertyName
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.Items
+  - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.SubscribedItemCount
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.GetSelectedItems
   - Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.SelectedItem
@@ -95,14 +96,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 15
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Initializes a new instance of the SingleSelectListViewModel class with an empty collection.
   example: []
@@ -126,14 +127,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 25
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Initializes a new instance of the SingleSelectListViewModel class with the specified items.
   example: []
@@ -165,14 +166,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 40
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Initializes a new instance of the SingleSelectListViewModel class with the specified items and a selected item.
   example: []
@@ -207,14 +208,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 55
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Initializes a new instance of the SingleSelectListViewModel class with an existing ObservableCollection.
   example: []
@@ -242,14 +243,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 65
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Initializes a new instance of the SingleSelectListViewModel class with an existing ObservableCollection and a selected item.
   example: []
@@ -280,14 +281,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Initialize
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 75
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Initializes the view model with the specified values. Values are copied into a new ObservableCollection.
   example: []
@@ -316,14 +317,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectByText
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 87
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: >-
     Searches the list of items for the specified text and selects the item if found.
@@ -354,14 +355,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: GetByValue
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 101
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   syntax:
     content: protected ISelectableItem? GetByValue(ObservableCollection<ISelectableItem> values, string value)
@@ -390,14 +391,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectByValue
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 114
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Searches the list of items for the specified value and selects the item if found.
   example: []
@@ -425,14 +426,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectByValue
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 123
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Searches the list of items for the specified value and selects the item if found.
   example: []
@@ -460,14 +461,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsVisible
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 134
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the IsVisible property. This observable property.
   example: []
@@ -493,14 +494,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/SingleSelectListViewModel.cs
-      branch: master
+      path: Benday.Presentation.Core/SingleSelectListViewModel.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ValidationMessage
-    path: ../Benday.Presentation/SingleSelectListViewModel.cs
+    path: ../Benday.Presentation.Core/SingleSelectListViewModel.cs
     startLine: 154
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: >-
     Gets or sets the ValidationMessage property. This observable property.
@@ -729,6 +730,16 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<Benday.Presentation.ISelectableItem>.Items
   nameWithType.vb: SelectableCollectionViewModel(Of ISelectableItem).Items
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of Benday.Presentation.ISelectableItem).Items
+- uid: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.SubscribedItemCount
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.SubscribedItemCount
+  parent: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}
+  definition: Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_SubscribedItemCount
+  name: SubscribedItemCount
+  nameWithType: SelectableCollectionViewModel<ISelectableItem>.SubscribedItemCount
+  fullName: Benday.Presentation.SelectableCollectionViewModel<Benday.Presentation.ISelectableItem>.SubscribedItemCount
+  nameWithType.vb: SelectableCollectionViewModel(Of ISelectableItem).SubscribedItemCount
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of Benday.Presentation.ISelectableItem).SubscribedItemCount
 - uid: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   commentId: M:Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   parent: Benday.Presentation.SelectableCollectionViewModel{Benday.Presentation.ISelectableItem}
@@ -1422,6 +1433,14 @@ references:
   fullName: Benday.Presentation.SelectableCollectionViewModel<T>.Items
   nameWithType.vb: SelectableCollectionViewModel(Of T).Items
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).Items
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  href: Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_SubscribedItemCount
+  name: SubscribedItemCount
+  nameWithType: SelectableCollectionViewModel<T>.SubscribedItemCount
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.SubscribedItemCount
+  nameWithType.vb: SelectableCollectionViewModel(Of T).SubscribedItemCount
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).SubscribedItemCount
 - uid: Benday.Presentation.SelectableCollectionViewModel`1.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   commentId: M:Benday.Presentation.SelectableCollectionViewModel`1.OnItemPropertyChanged(System.Object,System.ComponentModel.PropertyChangedEventArgs)
   isExternal: true

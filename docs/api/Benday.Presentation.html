@@ -76,6 +76,12 @@
     <h3 id="classes">
 Classes
 </h3>
+      <h4><a class="xref" href="Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html">ExceptionHandlingAsyncRelayCommand</a></h4>
+      <section><p>An async relay command that handles exceptions by showing them to the user. It wraps an
+async action and awaits it when the command is invoked. If the action throws, the exception
+is caught and shown via IMessageManager.ShowMessage(). While the action is running,
+<a class="xref" href="Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_IsRunning">IsRunning</a> is true and (by default) the command cannot be executed again.</p>
+</section>
       <h4><a class="xref" href="Benday.Presentation.ExceptionHandlingRelayCommand.html">ExceptionHandlingRelayCommand</a></h4>
       <section><p>A relay command that handles exceptions by showing them to the user. This class wraps an existing action and
 executes it when the command is invoked. If the action throws an exception, the exception is caught and is shown via IMessageManager.ShowMessage().</p>

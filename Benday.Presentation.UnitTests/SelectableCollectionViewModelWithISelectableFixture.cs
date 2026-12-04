@@ -1,5 +1,4 @@
 
-using FluentAssertions;
 
 namespace Benday.Presentation.UnitTests;
 
@@ -365,8 +364,8 @@ public class SelectableCollectionViewModelWithISelectableFixture
 
         Assert.Equal(0, otherItems.Count(i => i.IsSelected));
 
-        SystemUnderTest.SelectedItem.Should().NotBeNull();
-        SystemUnderTest.SelectedItem?.Should().BeSameAs(item1);
+        AssertThat.IsNotNull(SystemUnderTest.SelectedItem, "There should be a selected item.");
+        AssertThat.AreSame(item1, SystemUnderTest.SelectedItem, "The wrong item is selected.");
     }
 
     [Fact]
@@ -412,8 +411,8 @@ public class SelectableCollectionViewModelWithISelectableFixture
 
         Assert.Equal(0, otherItems.Count(i => i.IsSelected));
 
-        SystemUnderTest.SelectedItem.Should().NotBeNull();
-        SystemUnderTest.SelectedItem?.Should().BeSameAs(newItem);
+        AssertThat.IsNotNull(SystemUnderTest.SelectedItem, "There should be a selected item.");
+        AssertThat.AreSame(newItem, SystemUnderTest.SelectedItem, "The wrong item is selected.");
     }
 
     [Fact]
@@ -444,8 +443,8 @@ public class SelectableCollectionViewModelWithISelectableFixture
 
         Assert.Equal(0, otherItems.Count(i => i.IsSelected));
 
-        SystemUnderTest.SelectedItem.Should().NotBeNull();
-        SystemUnderTest.SelectedItem?.Should().BeSameAs(item1);
+        AssertThat.IsNotNull(SystemUnderTest.SelectedItem, "There should be a selected item.");
+        AssertThat.AreSame(item1, SystemUnderTest.SelectedItem, "The wrong item is selected.");
 
         foreach (var item in SystemUnderTest.Items)
         {

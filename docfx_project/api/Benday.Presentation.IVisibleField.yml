@@ -15,20 +15,24 @@ items:
   type: Interface
   source:
     remote:
-      path: Benday.Presentation/IVisibleField.cs
-      branch: master
+      path: Benday.Presentation.Core/IVisibleField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IVisibleField
-    path: ../Benday.Presentation/IVisibleField.cs
+    path: ../Benday.Presentation.Core/IVisibleField.cs
     startLine: 8
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Interface for a view model class that will be used by a field control that can be hidden.
   example: []
   syntax:
     content: public interface IVisibleField
     content.vb: Public Interface IVisibleField
+  derivedClasses:
+  - Benday.Presentation.MultiSelectListViewModel
+  - Benday.Presentation.SingleSelectListViewModel
+  - Benday.Presentation.ViewModelField`1
 - uid: Benday.Presentation.IVisibleField.IsVisible
   commentId: P:Benday.Presentation.IVisibleField.IsVisible
   id: IsVisible
@@ -42,14 +46,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/IVisibleField.cs
-      branch: master
+      path: Benday.Presentation.Core/IVisibleField.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsVisible
-    path: ../Benday.Presentation/IVisibleField.cs
+    path: ../Benday.Presentation.Core/IVisibleField.cs
     startLine: 13
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets a value indicating whether the field is visible.
   example: []

@@ -215,12 +215,6 @@ references:
   isSpec: "True"
   fullName: Benday.Presentation.Controls.ListboxField.SetLabelText
   nameWithType: ListboxField.SetLabelText
-- uid: Benday.Presentation.Controls.PlatformClass1
-  name: PlatformClass1
-  href: api/Benday.Presentation.Controls.PlatformClass1.html
-  commentId: T:Benday.Presentation.Controls.PlatformClass1
-  fullName: Benday.Presentation.Controls.PlatformClass1
-  nameWithType: PlatformClass1
 - uid: Benday.Presentation.Controls.Resource
   name: Resource
   href: api/Benday.Presentation.Controls.Resource.html
@@ -347,6 +341,178 @@ references:
   isSpec: "True"
   fullName: Benday.Presentation.Controls.TextboxField.SetLabelText
   nameWithType: TextboxField.SetLabelText
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  name: ExceptionHandlingAsyncRelayCommand
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html
+  commentId: T:Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  nameWithType: ExceptionHandlingAsyncRelayCommand
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task})
+  name: ExceptionHandlingAsyncRelayCommand(IMessageManager, Func<Task>)
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand__ctor_Benday_Presentation_IMessageManager_System_Func_System_Threading_Tasks_Task__
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task})
+  name.vb: New(IMessageManager, Func(Of Task))
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand(Benday.Presentation.IMessageManager, System.Func<System.Threading.Tasks.Task>)
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.New(Benday.Presentation.IMessageManager, System.Func(Of System.Threading.Tasks.Task))
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand(IMessageManager, Func<Task>)
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.New(IMessageManager, Func(Of Task))
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task},System.Func{System.Boolean})
+  name: ExceptionHandlingAsyncRelayCommand(IMessageManager, Func<Task>, Func<bool>?)
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand__ctor_Benday_Presentation_IMessageManager_System_Func_System_Threading_Tasks_Task__System_Func_System_Boolean__
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Func{System.Threading.Tasks.Task},System.Func{System.Boolean})
+  name.vb: New(IMessageManager, Func(Of Task), Func(Of Boolean))
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand(Benday.Presentation.IMessageManager, System.Func<System.Threading.Tasks.Task>, System.Func<bool>?)
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.New(Benday.Presentation.IMessageManager, System.Func(Of System.Threading.Tasks.Task), System.Func(Of Boolean))
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand(IMessageManager, Func<Task>, Func<bool>?)
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.New(IMessageManager, Func(Of Task), Func(Of Boolean))
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor*
+  name: ExceptionHandlingAsyncRelayCommand
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand__ctor_
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.New
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExceptionHandlingAsyncRelayCommand
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.New
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  name: CanBeCanceled
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_CanBeCanceled
+  commentId: P:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled*
+  name: CanBeCanceled
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_CanBeCanceled_
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  isSpec: "True"
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanBeCanceled
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(System.Object)
+  name: CanExecute(object?)
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_CanExecute_System_Object_
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(System.Object)
+  name.vb: CanExecute(Object)
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(object?)
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute(Object)
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanExecute(object?)
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.CanExecute(Object)
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute*
+  name: CanExecute
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_CanExecute_
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute
+  isSpec: "True"
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecute
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanExecute
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+  name: CanExecuteChanged
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_CanExecuteChanged
+  commentId: E:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+  nameWithType: ExceptionHandlingAsyncRelayCommand.CanExecuteChanged
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel
+  name: Cancel()
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_Cancel
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel()
+  nameWithType: ExceptionHandlingAsyncRelayCommand.Cancel()
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel*
+  name: Cancel
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_Cancel_
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel
+  isSpec: "True"
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Cancel
+  nameWithType: ExceptionHandlingAsyncRelayCommand.Cancel
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute(System.Object)
+  name: Execute(object?)
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_Execute_System_Object_
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute(System.Object)
+  name.vb: Execute(Object)
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute(object?)
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute(Object)
+  nameWithType: ExceptionHandlingAsyncRelayCommand.Execute(object?)
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.Execute(Object)
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute*
+  name: Execute
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_Execute_
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute
+  isSpec: "True"
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.Execute
+  nameWithType: ExceptionHandlingAsyncRelayCommand.Execute
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync(System.Object)
+  name: ExecuteAsync(object?)
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_ExecuteAsync_System_Object_
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync(System.Object)
+  name.vb: ExecuteAsync(Object)
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync(object?)
+  fullName.vb: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync(Object)
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExecuteAsync(object?)
+  nameWithType.vb: ExceptionHandlingAsyncRelayCommand.ExecuteAsync(Object)
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync*
+  name: ExecuteAsync
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_ExecuteAsync_
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync
+  isSpec: "True"
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecuteAsync
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExecuteAsync
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  name: ExecutionTask
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_ExecutionTask
+  commentId: P:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExecutionTask
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask*
+  name: ExecutionTask
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_ExecutionTask_
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  isSpec: "True"
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.ExecutionTask
+  nameWithType: ExceptionHandlingAsyncRelayCommand.ExecutionTask
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  name: IsCancellationRequested
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_IsCancellationRequested
+  commentId: P:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  nameWithType: ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested*
+  name: IsCancellationRequested
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_IsCancellationRequested_
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  isSpec: "True"
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+  nameWithType: ExceptionHandlingAsyncRelayCommand.IsCancellationRequested
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  name: IsRunning
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_IsRunning
+  commentId: P:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  nameWithType: ExceptionHandlingAsyncRelayCommand.IsRunning
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning*
+  name: IsRunning
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_IsRunning_
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  isSpec: "True"
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.IsRunning
+  nameWithType: ExceptionHandlingAsyncRelayCommand.IsRunning
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+  name: NotifyCanExecuteChanged()
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_NotifyCanExecuteChanged
+  commentId: M:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged()
+  nameWithType: ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged()
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged*
+  name: NotifyCanExecuteChanged
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_NotifyCanExecuteChanged_
+  commentId: Overload:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+  isSpec: "True"
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+  nameWithType: ExceptionHandlingAsyncRelayCommand.NotifyCanExecuteChanged
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.PropertyChanged
+  name: PropertyChanged
+  href: api/Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html#Benday_Presentation_ExceptionHandlingAsyncRelayCommand_PropertyChanged
+  commentId: E:Benday.Presentation.ExceptionHandlingAsyncRelayCommand.PropertyChanged
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.PropertyChanged
+  nameWithType: ExceptionHandlingAsyncRelayCommand.PropertyChanged
 - uid: Benday.Presentation.ExceptionHandlingRelayCommand
   name: ExceptionHandlingRelayCommand
   href: api/Benday.Presentation.ExceptionHandlingRelayCommand.html
@@ -362,6 +528,15 @@ references:
   fullName.vb: Benday.Presentation.ExceptionHandlingRelayCommand.New(Benday.Presentation.IMessageManager, System.Action)
   nameWithType: ExceptionHandlingRelayCommand.ExceptionHandlingRelayCommand(IMessageManager, Action)
   nameWithType.vb: ExceptionHandlingRelayCommand.New(IMessageManager, Action)
+- uid: Benday.Presentation.ExceptionHandlingRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Action,System.Func{System.Boolean})
+  name: ExceptionHandlingRelayCommand(IMessageManager, Action, Func<bool>?)
+  href: api/Benday.Presentation.ExceptionHandlingRelayCommand.html#Benday_Presentation_ExceptionHandlingRelayCommand__ctor_Benday_Presentation_IMessageManager_System_Action_System_Func_System_Boolean__
+  commentId: M:Benday.Presentation.ExceptionHandlingRelayCommand.#ctor(Benday.Presentation.IMessageManager,System.Action,System.Func{System.Boolean})
+  name.vb: New(IMessageManager, Action, Func(Of Boolean))
+  fullName: Benday.Presentation.ExceptionHandlingRelayCommand.ExceptionHandlingRelayCommand(Benday.Presentation.IMessageManager, System.Action, System.Func<bool>?)
+  fullName.vb: Benday.Presentation.ExceptionHandlingRelayCommand.New(Benday.Presentation.IMessageManager, System.Action, System.Func(Of Boolean))
+  nameWithType: ExceptionHandlingRelayCommand.ExceptionHandlingRelayCommand(IMessageManager, Action, Func<bool>?)
+  nameWithType.vb: ExceptionHandlingRelayCommand.New(IMessageManager, Action, Func(Of Boolean))
 - uid: Benday.Presentation.ExceptionHandlingRelayCommand.#ctor*
   name: ExceptionHandlingRelayCommand
   href: api/Benday.Presentation.ExceptionHandlingRelayCommand.html#Benday_Presentation_ExceptionHandlingRelayCommand__ctor_
@@ -497,64 +672,6 @@ references:
   isSpec: "True"
   fullName: Benday.Presentation.ILabeledField.SetLabelText
   nameWithType: ILabeledField.SetLabelText
-- uid: Benday.Presentation.IMessageBoxSampleViewModel
-  name: IMessageBoxSampleViewModel
-  href: api/Benday.Presentation.IMessageBoxSampleViewModel.html
-  commentId: T:Benday.Presentation.IMessageBoxSampleViewModel
-  fullName: Benday.Presentation.IMessageBoxSampleViewModel
-  nameWithType: IMessageBoxSampleViewModel
-- uid: Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatNeedsAMessageBox
-  name: DoSomethingThatNeedsAMessageBox()
-  href: api/Benday.Presentation.IMessageBoxSampleViewModel.html#Benday_Presentation_IMessageBoxSampleViewModel_DoSomethingThatNeedsAMessageBox
-  commentId: M:Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatNeedsAMessageBox
-  fullName: Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatNeedsAMessageBox()
-  nameWithType: IMessageBoxSampleViewModel.DoSomethingThatNeedsAMessageBox()
-- uid: Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatNeedsAMessageBox*
-  name: DoSomethingThatNeedsAMessageBox
-  href: api/Benday.Presentation.IMessageBoxSampleViewModel.html#Benday_Presentation_IMessageBoxSampleViewModel_DoSomethingThatNeedsAMessageBox_
-  commentId: Overload:Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatNeedsAMessageBox
-  isSpec: "True"
-  fullName: Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatNeedsAMessageBox
-  nameWithType: IMessageBoxSampleViewModel.DoSomethingThatNeedsAMessageBox
-- uid: Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatThrowsAnException
-  name: DoSomethingThatThrowsAnException()
-  href: api/Benday.Presentation.IMessageBoxSampleViewModel.html#Benday_Presentation_IMessageBoxSampleViewModel_DoSomethingThatThrowsAnException
-  commentId: M:Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatThrowsAnException
-  fullName: Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatThrowsAnException()
-  nameWithType: IMessageBoxSampleViewModel.DoSomethingThatThrowsAnException()
-- uid: Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatThrowsAnException*
-  name: DoSomethingThatThrowsAnException
-  href: api/Benday.Presentation.IMessageBoxSampleViewModel.html#Benday_Presentation_IMessageBoxSampleViewModel_DoSomethingThatThrowsAnException_
-  commentId: Overload:Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatThrowsAnException
-  isSpec: "True"
-  fullName: Benday.Presentation.IMessageBoxSampleViewModel.DoSomethingThatThrowsAnException
-  nameWithType: IMessageBoxSampleViewModel.DoSomethingThatThrowsAnException
-- uid: Benday.Presentation.IMessageBoxSampleViewModel.MessageBoxCommand
-  name: MessageBoxCommand
-  href: api/Benday.Presentation.IMessageBoxSampleViewModel.html#Benday_Presentation_IMessageBoxSampleViewModel_MessageBoxCommand
-  commentId: P:Benday.Presentation.IMessageBoxSampleViewModel.MessageBoxCommand
-  fullName: Benday.Presentation.IMessageBoxSampleViewModel.MessageBoxCommand
-  nameWithType: IMessageBoxSampleViewModel.MessageBoxCommand
-- uid: Benday.Presentation.IMessageBoxSampleViewModel.MessageBoxCommand*
-  name: MessageBoxCommand
-  href: api/Benday.Presentation.IMessageBoxSampleViewModel.html#Benday_Presentation_IMessageBoxSampleViewModel_MessageBoxCommand_
-  commentId: Overload:Benday.Presentation.IMessageBoxSampleViewModel.MessageBoxCommand
-  isSpec: "True"
-  fullName: Benday.Presentation.IMessageBoxSampleViewModel.MessageBoxCommand
-  nameWithType: IMessageBoxSampleViewModel.MessageBoxCommand
-- uid: Benday.Presentation.IMessageBoxSampleViewModel.ThrowExceptionCommand
-  name: ThrowExceptionCommand
-  href: api/Benday.Presentation.IMessageBoxSampleViewModel.html#Benday_Presentation_IMessageBoxSampleViewModel_ThrowExceptionCommand
-  commentId: P:Benday.Presentation.IMessageBoxSampleViewModel.ThrowExceptionCommand
-  fullName: Benday.Presentation.IMessageBoxSampleViewModel.ThrowExceptionCommand
-  nameWithType: IMessageBoxSampleViewModel.ThrowExceptionCommand
-- uid: Benday.Presentation.IMessageBoxSampleViewModel.ThrowExceptionCommand*
-  name: ThrowExceptionCommand
-  href: api/Benday.Presentation.IMessageBoxSampleViewModel.html#Benday_Presentation_IMessageBoxSampleViewModel_ThrowExceptionCommand_
-  commentId: Overload:Benday.Presentation.IMessageBoxSampleViewModel.ThrowExceptionCommand
-  isSpec: "True"
-  fullName: Benday.Presentation.IMessageBoxSampleViewModel.ThrowExceptionCommand
-  nameWithType: IMessageBoxSampleViewModel.ThrowExceptionCommand
 - uid: Benday.Presentation.IMessageManager
   name: IMessageManager
   href: api/Benday.Presentation.IMessageManager.html
@@ -583,38 +700,6 @@ references:
   isSpec: "True"
   fullName: Benday.Presentation.IMessageManager.ShowMessage
   nameWithType: IMessageManager.ShowMessage
-- uid: Benday.Presentation.IProgressBarSampleViewModel
-  name: IProgressBarSampleViewModel
-  href: api/Benday.Presentation.IProgressBarSampleViewModel.html
-  commentId: T:Benday.Presentation.IProgressBarSampleViewModel
-  fullName: Benday.Presentation.IProgressBarSampleViewModel
-  nameWithType: IProgressBarSampleViewModel
-- uid: Benday.Presentation.IProgressBarSampleViewModel.RunProgressBar
-  name: RunProgressBar()
-  href: api/Benday.Presentation.IProgressBarSampleViewModel.html#Benday_Presentation_IProgressBarSampleViewModel_RunProgressBar
-  commentId: M:Benday.Presentation.IProgressBarSampleViewModel.RunProgressBar
-  fullName: Benday.Presentation.IProgressBarSampleViewModel.RunProgressBar()
-  nameWithType: IProgressBarSampleViewModel.RunProgressBar()
-- uid: Benday.Presentation.IProgressBarSampleViewModel.RunProgressBar*
-  name: RunProgressBar
-  href: api/Benday.Presentation.IProgressBarSampleViewModel.html#Benday_Presentation_IProgressBarSampleViewModel_RunProgressBar_
-  commentId: Overload:Benday.Presentation.IProgressBarSampleViewModel.RunProgressBar
-  isSpec: "True"
-  fullName: Benday.Presentation.IProgressBarSampleViewModel.RunProgressBar
-  nameWithType: IProgressBarSampleViewModel.RunProgressBar
-- uid: Benday.Presentation.IProgressBarSampleViewModel.RunProgressBarCommand
-  name: RunProgressBarCommand
-  href: api/Benday.Presentation.IProgressBarSampleViewModel.html#Benday_Presentation_IProgressBarSampleViewModel_RunProgressBarCommand
-  commentId: P:Benday.Presentation.IProgressBarSampleViewModel.RunProgressBarCommand
-  fullName: Benday.Presentation.IProgressBarSampleViewModel.RunProgressBarCommand
-  nameWithType: IProgressBarSampleViewModel.RunProgressBarCommand
-- uid: Benday.Presentation.IProgressBarSampleViewModel.RunProgressBarCommand*
-  name: RunProgressBarCommand
-  href: api/Benday.Presentation.IProgressBarSampleViewModel.html#Benday_Presentation_IProgressBarSampleViewModel_RunProgressBarCommand_
-  commentId: Overload:Benday.Presentation.IProgressBarSampleViewModel.RunProgressBarCommand
-  isSpec: "True"
-  fullName: Benday.Presentation.IProgressBarSampleViewModel.RunProgressBarCommand
-  nameWithType: IProgressBarSampleViewModel.RunProgressBarCommand
 - uid: Benday.Presentation.IProgressBarViewModel
   name: IProgressBarViewModel
   href: api/Benday.Presentation.IProgressBarViewModel.html
@@ -1356,18 +1441,6 @@ references:
   fullName.vb: Benday.Presentation.NavigatableList(Of T).Value
   nameWithType: NavigatableList<T>.Value
   nameWithType.vb: NavigatableList(Of T).Value
-- uid: Benday.Presentation.Platforms.iOS
-  name: Benday.Presentation.Platforms.iOS
-  href: api/Benday.Presentation.Platforms.iOS.html
-  commentId: N:Benday.Presentation.Platforms.iOS
-  fullName: Benday.Presentation.Platforms.iOS
-  nameWithType: Benday.Presentation.Platforms.iOS
-- uid: Benday.Presentation.Platforms.iOS.PlatformClass1
-  name: PlatformClass1
-  href: api/Benday.Presentation.Platforms.iOS.PlatformClass1.html
-  commentId: T:Benday.Presentation.Platforms.iOS.PlatformClass1
-  fullName: Benday.Presentation.Platforms.iOS.PlatformClass1
-  nameWithType: PlatformClass1
 - uid: Benday.Presentation.PresentationExtensionMethods
   name: PresentationExtensionMethods
   href: api/Benday.Presentation.PresentationExtensionMethods.html
@@ -1894,6 +1967,23 @@ references:
   fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).SelectedItem
   nameWithType: SelectableCollectionViewModel<T>.SelectedItem
   nameWithType.vb: SelectableCollectionViewModel(Of T).SelectedItem
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  name: SubscribedItemCount
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_SubscribedItemCount
+  commentId: P:Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.SubscribedItemCount
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).SubscribedItemCount
+  nameWithType: SelectableCollectionViewModel<T>.SubscribedItemCount
+  nameWithType.vb: SelectableCollectionViewModel(Of T).SubscribedItemCount
+- uid: Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount*
+  name: SubscribedItemCount
+  href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1_SubscribedItemCount_
+  commentId: Overload:Benday.Presentation.SelectableCollectionViewModel`1.SubscribedItemCount
+  isSpec: "True"
+  fullName: Benday.Presentation.SelectableCollectionViewModel<T>.SubscribedItemCount
+  fullName.vb: Benday.Presentation.SelectableCollectionViewModel(Of T).SubscribedItemCount
+  nameWithType: SelectableCollectionViewModel<T>.SubscribedItemCount
+  nameWithType.vb: SelectableCollectionViewModel(Of T).SubscribedItemCount
 - uid: Benday.Presentation.SelectableCollectionViewModel`1._Items
   name: _Items
   href: api/Benday.Presentation.SelectableCollectionViewModel-1.html#Benday_Presentation_SelectableCollectionViewModel_1__Items
@@ -2860,3 +2950,797 @@ references:
   fullName.vb: Benday.Presentation.ViewModelField(Of T).Value
   nameWithType: ViewModelField<T>.Value
   nameWithType.vb: ViewModelField(Of T).Value
+- uid: Benday.Presentation.Wpf
+  name: Benday.Presentation.Wpf
+  href: api/Benday.Presentation.Wpf.html
+  commentId: N:Benday.Presentation.Wpf
+  fullName: Benday.Presentation.Wpf
+  nameWithType: Benday.Presentation.Wpf
+- uid: Benday.Presentation.Wpf.Controls
+  name: Benday.Presentation.Wpf.Controls
+  href: api/Benday.Presentation.Wpf.Controls.html
+  commentId: N:Benday.Presentation.Wpf.Controls
+  fullName: Benday.Presentation.Wpf.Controls
+  nameWithType: Benday.Presentation.Wpf.Controls
+- uid: Benday.Presentation.Wpf.Controls.ComboboxField
+  name: ComboboxField
+  href: api/Benday.Presentation.Wpf.Controls.ComboboxField.html
+  commentId: T:Benday.Presentation.Wpf.Controls.ComboboxField
+  fullName: Benday.Presentation.Wpf.Controls.ComboboxField
+  nameWithType: ComboboxField
+- uid: Benday.Presentation.Wpf.Controls.ComboboxField.#ctor
+  name: ComboboxField()
+  href: api/Benday.Presentation.Wpf.Controls.ComboboxField.html#Benday_Presentation_Wpf_Controls_ComboboxField__ctor
+  commentId: M:Benday.Presentation.Wpf.Controls.ComboboxField.#ctor
+  name.vb: New()
+  fullName: Benday.Presentation.Wpf.Controls.ComboboxField.ComboboxField()
+  fullName.vb: Benday.Presentation.Wpf.Controls.ComboboxField.New()
+  nameWithType: ComboboxField.ComboboxField()
+  nameWithType.vb: ComboboxField.New()
+- uid: Benday.Presentation.Wpf.Controls.ComboboxField.#ctor*
+  name: ComboboxField
+  href: api/Benday.Presentation.Wpf.Controls.ComboboxField.html#Benday_Presentation_Wpf_Controls_ComboboxField__ctor_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.ComboboxField.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.Wpf.Controls.ComboboxField.ComboboxField
+  fullName.vb: Benday.Presentation.Wpf.Controls.ComboboxField.New
+  nameWithType: ComboboxField.ComboboxField
+  nameWithType.vb: ComboboxField.New
+- uid: Benday.Presentation.Wpf.Controls.ComboboxField.InitializeComponent
+  name: InitializeComponent()
+  href: api/Benday.Presentation.Wpf.Controls.ComboboxField.html#Benday_Presentation_Wpf_Controls_ComboboxField_InitializeComponent
+  commentId: M:Benday.Presentation.Wpf.Controls.ComboboxField.InitializeComponent
+  fullName: Benday.Presentation.Wpf.Controls.ComboboxField.InitializeComponent()
+  nameWithType: ComboboxField.InitializeComponent()
+- uid: Benday.Presentation.Wpf.Controls.ComboboxField.InitializeComponent*
+  name: InitializeComponent
+  href: api/Benday.Presentation.Wpf.Controls.ComboboxField.html#Benday_Presentation_Wpf_Controls_ComboboxField_InitializeComponent_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.ComboboxField.InitializeComponent
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.Controls.ComboboxField.InitializeComponent
+  nameWithType: ComboboxField.InitializeComponent
+- uid: Benday.Presentation.Wpf.Controls.FieldControlBase
+  name: FieldControlBase
+  href: api/Benday.Presentation.Wpf.Controls.FieldControlBase.html
+  commentId: T:Benday.Presentation.Wpf.Controls.FieldControlBase
+  fullName: Benday.Presentation.Wpf.Controls.FieldControlBase
+  nameWithType: FieldControlBase
+- uid: Benday.Presentation.Wpf.Controls.FieldControlBase.#ctor
+  name: FieldControlBase()
+  href: api/Benday.Presentation.Wpf.Controls.FieldControlBase.html#Benday_Presentation_Wpf_Controls_FieldControlBase__ctor
+  commentId: M:Benday.Presentation.Wpf.Controls.FieldControlBase.#ctor
+  name.vb: New()
+  fullName: Benday.Presentation.Wpf.Controls.FieldControlBase.FieldControlBase()
+  fullName.vb: Benday.Presentation.Wpf.Controls.FieldControlBase.New()
+  nameWithType: FieldControlBase.FieldControlBase()
+  nameWithType.vb: FieldControlBase.New()
+- uid: Benday.Presentation.Wpf.Controls.FieldControlBase.#ctor*
+  name: FieldControlBase
+  href: api/Benday.Presentation.Wpf.Controls.FieldControlBase.html#Benday_Presentation_Wpf_Controls_FieldControlBase__ctor_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.FieldControlBase.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.Wpf.Controls.FieldControlBase.FieldControlBase
+  fullName.vb: Benday.Presentation.Wpf.Controls.FieldControlBase.New
+  nameWithType: FieldControlBase.FieldControlBase
+  nameWithType.vb: FieldControlBase.New
+- uid: Benday.Presentation.Wpf.Controls.FieldControlBase.LabelText
+  name: LabelText
+  href: api/Benday.Presentation.Wpf.Controls.FieldControlBase.html#Benday_Presentation_Wpf_Controls_FieldControlBase_LabelText
+  commentId: P:Benday.Presentation.Wpf.Controls.FieldControlBase.LabelText
+  fullName: Benday.Presentation.Wpf.Controls.FieldControlBase.LabelText
+  nameWithType: FieldControlBase.LabelText
+- uid: Benday.Presentation.Wpf.Controls.FieldControlBase.LabelText*
+  name: LabelText
+  href: api/Benday.Presentation.Wpf.Controls.FieldControlBase.html#Benday_Presentation_Wpf_Controls_FieldControlBase_LabelText_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.FieldControlBase.LabelText
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.Controls.FieldControlBase.LabelText
+  nameWithType: FieldControlBase.LabelText
+- uid: Benday.Presentation.Wpf.Controls.FieldControlBase.LabelTextProperty
+  name: LabelTextProperty
+  href: api/Benday.Presentation.Wpf.Controls.FieldControlBase.html#Benday_Presentation_Wpf_Controls_FieldControlBase_LabelTextProperty
+  commentId: F:Benday.Presentation.Wpf.Controls.FieldControlBase.LabelTextProperty
+  fullName: Benday.Presentation.Wpf.Controls.FieldControlBase.LabelTextProperty
+  nameWithType: FieldControlBase.LabelTextProperty
+- uid: Benday.Presentation.Wpf.Controls.FieldControlBase.SetLabelText(System.String)
+  name: SetLabelText(string)
+  href: api/Benday.Presentation.Wpf.Controls.FieldControlBase.html#Benday_Presentation_Wpf_Controls_FieldControlBase_SetLabelText_System_String_
+  commentId: M:Benday.Presentation.Wpf.Controls.FieldControlBase.SetLabelText(System.String)
+  name.vb: SetLabelText(String)
+  fullName: Benday.Presentation.Wpf.Controls.FieldControlBase.SetLabelText(string)
+  fullName.vb: Benday.Presentation.Wpf.Controls.FieldControlBase.SetLabelText(String)
+  nameWithType: FieldControlBase.SetLabelText(string)
+  nameWithType.vb: FieldControlBase.SetLabelText(String)
+- uid: Benday.Presentation.Wpf.Controls.FieldControlBase.SetLabelText*
+  name: SetLabelText
+  href: api/Benday.Presentation.Wpf.Controls.FieldControlBase.html#Benday_Presentation_Wpf_Controls_FieldControlBase_SetLabelText_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.FieldControlBase.SetLabelText
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.Controls.FieldControlBase.SetLabelText
+  nameWithType: FieldControlBase.SetLabelText
+- uid: Benday.Presentation.Wpf.Controls.LabelField
+  name: LabelField
+  href: api/Benday.Presentation.Wpf.Controls.LabelField.html
+  commentId: T:Benday.Presentation.Wpf.Controls.LabelField
+  fullName: Benday.Presentation.Wpf.Controls.LabelField
+  nameWithType: LabelField
+- uid: Benday.Presentation.Wpf.Controls.LabelField.#ctor
+  name: LabelField()
+  href: api/Benday.Presentation.Wpf.Controls.LabelField.html#Benday_Presentation_Wpf_Controls_LabelField__ctor
+  commentId: M:Benday.Presentation.Wpf.Controls.LabelField.#ctor
+  name.vb: New()
+  fullName: Benday.Presentation.Wpf.Controls.LabelField.LabelField()
+  fullName.vb: Benday.Presentation.Wpf.Controls.LabelField.New()
+  nameWithType: LabelField.LabelField()
+  nameWithType.vb: LabelField.New()
+- uid: Benday.Presentation.Wpf.Controls.LabelField.#ctor*
+  name: LabelField
+  href: api/Benday.Presentation.Wpf.Controls.LabelField.html#Benday_Presentation_Wpf_Controls_LabelField__ctor_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.LabelField.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.Wpf.Controls.LabelField.LabelField
+  fullName.vb: Benday.Presentation.Wpf.Controls.LabelField.New
+  nameWithType: LabelField.LabelField
+  nameWithType.vb: LabelField.New
+- uid: Benday.Presentation.Wpf.Controls.LabelField.InitializeComponent
+  name: InitializeComponent()
+  href: api/Benday.Presentation.Wpf.Controls.LabelField.html#Benday_Presentation_Wpf_Controls_LabelField_InitializeComponent
+  commentId: M:Benday.Presentation.Wpf.Controls.LabelField.InitializeComponent
+  fullName: Benday.Presentation.Wpf.Controls.LabelField.InitializeComponent()
+  nameWithType: LabelField.InitializeComponent()
+- uid: Benday.Presentation.Wpf.Controls.LabelField.InitializeComponent*
+  name: InitializeComponent
+  href: api/Benday.Presentation.Wpf.Controls.LabelField.html#Benday_Presentation_Wpf_Controls_LabelField_InitializeComponent_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.LabelField.InitializeComponent
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.Controls.LabelField.InitializeComponent
+  nameWithType: LabelField.InitializeComponent
+- uid: Benday.Presentation.Wpf.Controls.ListboxField
+  name: ListboxField
+  href: api/Benday.Presentation.Wpf.Controls.ListboxField.html
+  commentId: T:Benday.Presentation.Wpf.Controls.ListboxField
+  fullName: Benday.Presentation.Wpf.Controls.ListboxField
+  nameWithType: ListboxField
+- uid: Benday.Presentation.Wpf.Controls.ListboxField.#ctor
+  name: ListboxField()
+  href: api/Benday.Presentation.Wpf.Controls.ListboxField.html#Benday_Presentation_Wpf_Controls_ListboxField__ctor
+  commentId: M:Benday.Presentation.Wpf.Controls.ListboxField.#ctor
+  name.vb: New()
+  fullName: Benday.Presentation.Wpf.Controls.ListboxField.ListboxField()
+  fullName.vb: Benday.Presentation.Wpf.Controls.ListboxField.New()
+  nameWithType: ListboxField.ListboxField()
+  nameWithType.vb: ListboxField.New()
+- uid: Benday.Presentation.Wpf.Controls.ListboxField.#ctor*
+  name: ListboxField
+  href: api/Benday.Presentation.Wpf.Controls.ListboxField.html#Benday_Presentation_Wpf_Controls_ListboxField__ctor_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.ListboxField.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.Wpf.Controls.ListboxField.ListboxField
+  fullName.vb: Benday.Presentation.Wpf.Controls.ListboxField.New
+  nameWithType: ListboxField.ListboxField
+  nameWithType.vb: ListboxField.New
+- uid: Benday.Presentation.Wpf.Controls.ListboxField.InitializeComponent
+  name: InitializeComponent()
+  href: api/Benday.Presentation.Wpf.Controls.ListboxField.html#Benday_Presentation_Wpf_Controls_ListboxField_InitializeComponent
+  commentId: M:Benday.Presentation.Wpf.Controls.ListboxField.InitializeComponent
+  fullName: Benday.Presentation.Wpf.Controls.ListboxField.InitializeComponent()
+  nameWithType: ListboxField.InitializeComponent()
+- uid: Benday.Presentation.Wpf.Controls.ListboxField.InitializeComponent*
+  name: InitializeComponent
+  href: api/Benday.Presentation.Wpf.Controls.ListboxField.html#Benday_Presentation_Wpf_Controls_ListboxField_InitializeComponent_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.ListboxField.InitializeComponent
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.Controls.ListboxField.InitializeComponent
+  nameWithType: ListboxField.InitializeComponent
+- uid: Benday.Presentation.Wpf.Controls.TextEditorField
+  name: TextEditorField
+  href: api/Benday.Presentation.Wpf.Controls.TextEditorField.html
+  commentId: T:Benday.Presentation.Wpf.Controls.TextEditorField
+  fullName: Benday.Presentation.Wpf.Controls.TextEditorField
+  nameWithType: TextEditorField
+- uid: Benday.Presentation.Wpf.Controls.TextEditorField.#ctor
+  name: TextEditorField()
+  href: api/Benday.Presentation.Wpf.Controls.TextEditorField.html#Benday_Presentation_Wpf_Controls_TextEditorField__ctor
+  commentId: M:Benday.Presentation.Wpf.Controls.TextEditorField.#ctor
+  name.vb: New()
+  fullName: Benday.Presentation.Wpf.Controls.TextEditorField.TextEditorField()
+  fullName.vb: Benday.Presentation.Wpf.Controls.TextEditorField.New()
+  nameWithType: TextEditorField.TextEditorField()
+  nameWithType.vb: TextEditorField.New()
+- uid: Benday.Presentation.Wpf.Controls.TextEditorField.#ctor*
+  name: TextEditorField
+  href: api/Benday.Presentation.Wpf.Controls.TextEditorField.html#Benday_Presentation_Wpf_Controls_TextEditorField__ctor_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.TextEditorField.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.Wpf.Controls.TextEditorField.TextEditorField
+  fullName.vb: Benday.Presentation.Wpf.Controls.TextEditorField.New
+  nameWithType: TextEditorField.TextEditorField
+  nameWithType.vb: TextEditorField.New
+- uid: Benday.Presentation.Wpf.Controls.TextEditorField.InitializeComponent
+  name: InitializeComponent()
+  href: api/Benday.Presentation.Wpf.Controls.TextEditorField.html#Benday_Presentation_Wpf_Controls_TextEditorField_InitializeComponent
+  commentId: M:Benday.Presentation.Wpf.Controls.TextEditorField.InitializeComponent
+  fullName: Benday.Presentation.Wpf.Controls.TextEditorField.InitializeComponent()
+  nameWithType: TextEditorField.InitializeComponent()
+- uid: Benday.Presentation.Wpf.Controls.TextEditorField.InitializeComponent*
+  name: InitializeComponent
+  href: api/Benday.Presentation.Wpf.Controls.TextEditorField.html#Benday_Presentation_Wpf_Controls_TextEditorField_InitializeComponent_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.TextEditorField.InitializeComponent
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.Controls.TextEditorField.InitializeComponent
+  nameWithType: TextEditorField.InitializeComponent
+- uid: Benday.Presentation.Wpf.Controls.TextboxField
+  name: TextboxField
+  href: api/Benday.Presentation.Wpf.Controls.TextboxField.html
+  commentId: T:Benday.Presentation.Wpf.Controls.TextboxField
+  fullName: Benday.Presentation.Wpf.Controls.TextboxField
+  nameWithType: TextboxField
+- uid: Benday.Presentation.Wpf.Controls.TextboxField.#ctor
+  name: TextboxField()
+  href: api/Benday.Presentation.Wpf.Controls.TextboxField.html#Benday_Presentation_Wpf_Controls_TextboxField__ctor
+  commentId: M:Benday.Presentation.Wpf.Controls.TextboxField.#ctor
+  name.vb: New()
+  fullName: Benday.Presentation.Wpf.Controls.TextboxField.TextboxField()
+  fullName.vb: Benday.Presentation.Wpf.Controls.TextboxField.New()
+  nameWithType: TextboxField.TextboxField()
+  nameWithType.vb: TextboxField.New()
+- uid: Benday.Presentation.Wpf.Controls.TextboxField.#ctor*
+  name: TextboxField
+  href: api/Benday.Presentation.Wpf.Controls.TextboxField.html#Benday_Presentation_Wpf_Controls_TextboxField__ctor_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.TextboxField.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.Wpf.Controls.TextboxField.TextboxField
+  fullName.vb: Benday.Presentation.Wpf.Controls.TextboxField.New
+  nameWithType: TextboxField.TextboxField
+  nameWithType.vb: TextboxField.New
+- uid: Benday.Presentation.Wpf.Controls.TextboxField.InitializeComponent
+  name: InitializeComponent()
+  href: api/Benday.Presentation.Wpf.Controls.TextboxField.html#Benday_Presentation_Wpf_Controls_TextboxField_InitializeComponent
+  commentId: M:Benday.Presentation.Wpf.Controls.TextboxField.InitializeComponent
+  fullName: Benday.Presentation.Wpf.Controls.TextboxField.InitializeComponent()
+  nameWithType: TextboxField.InitializeComponent()
+- uid: Benday.Presentation.Wpf.Controls.TextboxField.InitializeComponent*
+  name: InitializeComponent
+  href: api/Benday.Presentation.Wpf.Controls.TextboxField.html#Benday_Presentation_Wpf_Controls_TextboxField_InitializeComponent_
+  commentId: Overload:Benday.Presentation.Wpf.Controls.TextboxField.InitializeComponent
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.Controls.TextboxField.InitializeComponent
+  nameWithType: TextboxField.InitializeComponent
+- uid: Benday.Presentation.Wpf.MessageBoxMessageManager
+  name: MessageBoxMessageManager
+  href: api/Benday.Presentation.Wpf.MessageBoxMessageManager.html
+  commentId: T:Benday.Presentation.Wpf.MessageBoxMessageManager
+  fullName: Benday.Presentation.Wpf.MessageBoxMessageManager
+  nameWithType: MessageBoxMessageManager
+- uid: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessage(System.Exception)
+  name: ShowMessage(Exception)
+  href: api/Benday.Presentation.Wpf.MessageBoxMessageManager.html#Benday_Presentation_Wpf_MessageBoxMessageManager_ShowMessage_System_Exception_
+  commentId: M:Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessage(System.Exception)
+  fullName: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessage(System.Exception)
+  nameWithType: MessageBoxMessageManager.ShowMessage(Exception)
+- uid: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessage(System.String,System.String)
+  name: ShowMessage(string, string)
+  href: api/Benday.Presentation.Wpf.MessageBoxMessageManager.html#Benday_Presentation_Wpf_MessageBoxMessageManager_ShowMessage_System_String_System_String_
+  commentId: M:Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessage(System.String,System.String)
+  name.vb: ShowMessage(String, String)
+  fullName: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessage(string, string)
+  fullName.vb: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessage(String, String)
+  nameWithType: MessageBoxMessageManager.ShowMessage(string, string)
+  nameWithType.vb: MessageBoxMessageManager.ShowMessage(String, String)
+- uid: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessage*
+  name: ShowMessage
+  href: api/Benday.Presentation.Wpf.MessageBoxMessageManager.html#Benday_Presentation_Wpf_MessageBoxMessageManager_ShowMessage_
+  commentId: Overload:Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessage
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessage
+  nameWithType: MessageBoxMessageManager.ShowMessage
+- uid: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessageBox(System.String,System.String,System.Windows.MessageBoxImage)
+  name: ShowMessageBox(string, string, MessageBoxImage)
+  href: api/Benday.Presentation.Wpf.MessageBoxMessageManager.html#Benday_Presentation_Wpf_MessageBoxMessageManager_ShowMessageBox_System_String_System_String_System_Windows_MessageBoxImage_
+  commentId: M:Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessageBox(System.String,System.String,System.Windows.MessageBoxImage)
+  name.vb: ShowMessageBox(String, String, MessageBoxImage)
+  fullName: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessageBox(string, string, System.Windows.MessageBoxImage)
+  fullName.vb: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessageBox(String, String, System.Windows.MessageBoxImage)
+  nameWithType: MessageBoxMessageManager.ShowMessageBox(string, string, MessageBoxImage)
+  nameWithType.vb: MessageBoxMessageManager.ShowMessageBox(String, String, MessageBoxImage)
+- uid: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessageBox*
+  name: ShowMessageBox
+  href: api/Benday.Presentation.Wpf.MessageBoxMessageManager.html#Benday_Presentation_Wpf_MessageBoxMessageManager_ShowMessageBox_
+  commentId: Overload:Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessageBox
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.MessageBoxMessageManager.ShowMessageBox
+  nameWithType: MessageBoxMessageManager.ShowMessageBox
+- uid: Benday.Presentation.Wpf.ValueConverters
+  name: Benday.Presentation.Wpf.ValueConverters
+  href: api/Benday.Presentation.Wpf.ValueConverters.html
+  commentId: N:Benday.Presentation.Wpf.ValueConverters
+  fullName: Benday.Presentation.Wpf.ValueConverters
+  nameWithType: Benday.Presentation.Wpf.ValueConverters
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase
+  name: BendayValueConverterBase
+  href: api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase
+  nameWithType: BendayValueConverterBase
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)
+  name: Convert(object?, Type, object?, CultureInfo)
+  href: api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html#Benday_Presentation_Wpf_ValueConverters_BendayValueConverterBase_Convert_System_Object_System_Type_System_Object_System_Globalization_CultureInfo_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)
+  name.vb: Convert(Object, Type, Object, CultureInfo)
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.Convert(object?, System.Type, object?, System.Globalization.CultureInfo)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.Convert(Object, System.Type, Object, System.Globalization.CultureInfo)
+  nameWithType: BendayValueConverterBase.Convert(object?, Type, object?, CultureInfo)
+  nameWithType.vb: BendayValueConverterBase.Convert(Object, Type, Object, CultureInfo)
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.Convert*
+  name: Convert
+  href: api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html#Benday_Presentation_Wpf_ValueConverters_BendayValueConverterBase_Convert_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.Convert
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.Convert
+  nameWithType: BendayValueConverterBase.Convert
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)
+  name: ConvertBack(object?, Type, object?, CultureInfo)
+  href: api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html#Benday_Presentation_Wpf_ValueConverters_BendayValueConverterBase_ConvertBack_System_Object_System_Type_System_Object_System_Globalization_CultureInfo_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)
+  name.vb: ConvertBack(Object, Type, Object, CultureInfo)
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertBack(object?, System.Type, object?, System.Globalization.CultureInfo)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertBack(Object, System.Type, Object, System.Globalization.CultureInfo)
+  nameWithType: BendayValueConverterBase.ConvertBack(object?, Type, object?, CultureInfo)
+  nameWithType.vb: BendayValueConverterBase.ConvertBack(Object, Type, Object, CultureInfo)
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertBack*
+  name: ConvertBack
+  href: api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html#Benday_Presentation_Wpf_ValueConverters_BendayValueConverterBase_ConvertBack_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertBack
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertBack
+  nameWithType: BendayValueConverterBase.ConvertBack
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html#Benday_Presentation_Wpf_ValueConverters_BendayValueConverterBase_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertFrom(Object, System.Type)
+  nameWithType: BendayValueConverterBase.ConvertFrom(object?, Type)
+  nameWithType.vb: BendayValueConverterBase.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html#Benday_Presentation_Wpf_ValueConverters_BendayValueConverterBase_ConvertFrom_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertFrom
+  nameWithType: BendayValueConverterBase.ConvertFrom
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html#Benday_Presentation_Wpf_ValueConverters_BendayValueConverterBase_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertTo(Object, System.Type)
+  nameWithType: BendayValueConverterBase.ConvertTo(object?, Type)
+  nameWithType.vb: BendayValueConverterBase.ConvertTo(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html#Benday_Presentation_Wpf_ValueConverters_BendayValueConverterBase_ConvertTo_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ConvertTo
+  nameWithType: BendayValueConverterBase.ConvertTo
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ToBoolean(System.Object)
+  name: ToBoolean(object?)
+  href: api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html#Benday_Presentation_Wpf_ValueConverters_BendayValueConverterBase_ToBoolean_System_Object_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ToBoolean(System.Object)
+  name.vb: ToBoolean(Object)
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ToBoolean(object?)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ToBoolean(Object)
+  nameWithType: BendayValueConverterBase.ToBoolean(object?)
+  nameWithType.vb: BendayValueConverterBase.ToBoolean(Object)
+- uid: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ToBoolean*
+  name: ToBoolean
+  href: api/Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.html#Benday_Presentation_Wpf_ValueConverters_BendayValueConverterBase_ToBoolean_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ToBoolean
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.BendayValueConverterBase.ToBoolean
+  nameWithType: BendayValueConverterBase.ToBoolean
+- uid: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter
+  name: NotVisibilityValueConverter
+  href: api/Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.html
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter
+  nameWithType: NotVisibilityValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.html#Benday_Presentation_Wpf_ValueConverters_NotVisibilityValueConverter_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertFrom(Object, System.Type)
+  nameWithType: NotVisibilityValueConverter.ConvertFrom(object?, Type)
+  nameWithType.vb: NotVisibilityValueConverter.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.html#Benday_Presentation_Wpf_ValueConverters_NotVisibilityValueConverter_ConvertFrom_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertFrom
+  nameWithType: NotVisibilityValueConverter.ConvertFrom
+- uid: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.html#Benday_Presentation_Wpf_ValueConverters_NotVisibilityValueConverter_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertTo(Object, System.Type)
+  nameWithType: NotVisibilityValueConverter.ConvertTo(object?, Type)
+  nameWithType.vb: NotVisibilityValueConverter.ConvertTo(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.html#Benday_Presentation_Wpf_ValueConverters_NotVisibilityValueConverter_ConvertTo_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.NotVisibilityValueConverter.ConvertTo
+  nameWithType: NotVisibilityValueConverter.ConvertTo
+- uid: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter
+  name: ShortDateValueConverter
+  href: api/Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.html
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter
+  nameWithType: ShortDateValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.html#Benday_Presentation_Wpf_ValueConverters_ShortDateValueConverter_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertFrom(Object, System.Type)
+  nameWithType: ShortDateValueConverter.ConvertFrom(object?, Type)
+  nameWithType.vb: ShortDateValueConverter.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.html#Benday_Presentation_Wpf_ValueConverters_ShortDateValueConverter_ConvertFrom_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertFrom
+  nameWithType: ShortDateValueConverter.ConvertFrom
+- uid: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.html#Benday_Presentation_Wpf_ValueConverters_ShortDateValueConverter_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertTo(Object, System.Type)
+  nameWithType: ShortDateValueConverter.ConvertTo(object?, Type)
+  nameWithType.vb: ShortDateValueConverter.ConvertTo(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.html#Benday_Presentation_Wpf_ValueConverters_ShortDateValueConverter_ConvertTo_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.ShortDateValueConverter.ConvertTo
+  nameWithType: ShortDateValueConverter.ConvertTo
+- uid: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter
+  name: SmartValueConverter
+  href: api/Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.html
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.SmartValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter
+  nameWithType: SmartValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.html#Benday_Presentation_Wpf_ValueConverters_SmartValueConverter_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertFrom(Object, System.Type)
+  nameWithType: SmartValueConverter.ConvertFrom(object?, Type)
+  nameWithType.vb: SmartValueConverter.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.html#Benday_Presentation_Wpf_ValueConverters_SmartValueConverter_ConvertFrom_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertFrom
+  nameWithType: SmartValueConverter.ConvertFrom
+- uid: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.html#Benday_Presentation_Wpf_ValueConverters_SmartValueConverter_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertTo(Object, System.Type)
+  nameWithType: SmartValueConverter.ConvertTo(object?, Type)
+  nameWithType.vb: SmartValueConverter.ConvertTo(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.html#Benday_Presentation_Wpf_ValueConverters_SmartValueConverter_ConvertTo_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ConvertTo
+  nameWithType: SmartValueConverter.ConvertTo
+- uid: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ZeroIsEmptyString
+  name: ZeroIsEmptyString
+  href: api/Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.html#Benday_Presentation_Wpf_ValueConverters_SmartValueConverter_ZeroIsEmptyString
+  commentId: P:Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ZeroIsEmptyString
+  fullName: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ZeroIsEmptyString
+  nameWithType: SmartValueConverter.ZeroIsEmptyString
+- uid: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ZeroIsEmptyString*
+  name: ZeroIsEmptyString
+  href: api/Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.html#Benday_Presentation_Wpf_ValueConverters_SmartValueConverter_ZeroIsEmptyString_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ZeroIsEmptyString
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.SmartValueConverter.ZeroIsEmptyString
+  nameWithType: SmartValueConverter.ZeroIsEmptyString
+- uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter
+  name: StringFormatValueConverter
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter
+  nameWithType: StringFormatValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.#ctor
+  name: StringFormatValueConverter()
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringFormatValueConverter__ctor
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.#ctor
+  name.vb: New()
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.StringFormatValueConverter()
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.New()
+  nameWithType: StringFormatValueConverter.StringFormatValueConverter()
+  nameWithType.vb: StringFormatValueConverter.New()
+- uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.#ctor(System.String)
+  name: StringFormatValueConverter(string)
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringFormatValueConverter__ctor_System_String_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.#ctor(System.String)
+  name.vb: New(String)
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.StringFormatValueConverter(string)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.New(String)
+  nameWithType: StringFormatValueConverter.StringFormatValueConverter(string)
+  nameWithType.vb: StringFormatValueConverter.New(String)
+- uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.#ctor*
+  name: StringFormatValueConverter
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringFormatValueConverter__ctor_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.StringFormatValueConverter
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.New
+  nameWithType: StringFormatValueConverter.StringFormatValueConverter
+  nameWithType.vb: StringFormatValueConverter.New
+- uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringFormatValueConverter_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertFrom(Object, System.Type)
+  nameWithType: StringFormatValueConverter.ConvertFrom(object?, Type)
+  nameWithType.vb: StringFormatValueConverter.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringFormatValueConverter_ConvertFrom_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertFrom
+  nameWithType: StringFormatValueConverter.ConvertFrom
+- uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringFormatValueConverter_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertTo(Object, System.Type)
+  nameWithType: StringFormatValueConverter.ConvertTo(object?, Type)
+  nameWithType.vb: StringFormatValueConverter.ConvertTo(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringFormatValueConverter_ConvertTo_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.ConvertTo
+  nameWithType: StringFormatValueConverter.ConvertTo
+- uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.FormatString
+  name: FormatString
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringFormatValueConverter_FormatString
+  commentId: P:Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.FormatString
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.FormatString
+  nameWithType: StringFormatValueConverter.FormatString
+- uid: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.FormatString*
+  name: FormatString
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringFormatValueConverter_FormatString_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.FormatString
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringFormatValueConverter.FormatString
+  nameWithType: StringFormatValueConverter.FormatString
+- uid: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter
+  name: StringOrInt32ValueConverter
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.html
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter
+  nameWithType: StringOrInt32ValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringOrInt32ValueConverter_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertFrom(Object, System.Type)
+  nameWithType: StringOrInt32ValueConverter.ConvertFrom(object?, Type)
+  nameWithType.vb: StringOrInt32ValueConverter.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringOrInt32ValueConverter_ConvertFrom_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertFrom
+  nameWithType: StringOrInt32ValueConverter.ConvertFrom
+- uid: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringOrInt32ValueConverter_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertTo(Object, System.Type)
+  nameWithType: StringOrInt32ValueConverter.ConvertTo(object?, Type)
+  nameWithType.vb: StringOrInt32ValueConverter.ConvertTo(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.html#Benday_Presentation_Wpf_ValueConverters_StringOrInt32ValueConverter_ConvertTo_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.StringOrInt32ValueConverter.ConvertTo
+  nameWithType: StringOrInt32ValueConverter.ConvertTo
+- uid: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter
+  name: ToUpperCaseValueConverter
+  href: api/Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.html
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter
+  nameWithType: ToUpperCaseValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.html#Benday_Presentation_Wpf_ValueConverters_ToUpperCaseValueConverter_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertFrom(Object, System.Type)
+  nameWithType: ToUpperCaseValueConverter.ConvertFrom(object?, Type)
+  nameWithType.vb: ToUpperCaseValueConverter.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.html#Benday_Presentation_Wpf_ValueConverters_ToUpperCaseValueConverter_ConvertFrom_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertFrom
+  nameWithType: ToUpperCaseValueConverter.ConvertFrom
+- uid: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.html#Benday_Presentation_Wpf_ValueConverters_ToUpperCaseValueConverter_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertTo(Object, System.Type)
+  nameWithType: ToUpperCaseValueConverter.ConvertTo(object?, Type)
+  nameWithType.vb: ToUpperCaseValueConverter.ConvertTo(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.html#Benday_Presentation_Wpf_ValueConverters_ToUpperCaseValueConverter_ConvertTo_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.ToUpperCaseValueConverter.ConvertTo
+  nameWithType: ToUpperCaseValueConverter.ConvertTo
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter
+  name: VisibilityValueConverter
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.html
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter
+  nameWithType: VisibilityValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibilityValueConverter_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertFrom(Object, System.Type)
+  nameWithType: VisibilityValueConverter.ConvertFrom(object?, Type)
+  nameWithType.vb: VisibilityValueConverter.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibilityValueConverter_ConvertFrom_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertFrom
+  nameWithType: VisibilityValueConverter.ConvertFrom
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibilityValueConverter_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertTo(Object, System.Type)
+  nameWithType: VisibilityValueConverter.ConvertTo(object?, Type)
+  nameWithType.vb: VisibilityValueConverter.ConvertTo(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibilityValueConverter_ConvertTo_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibilityValueConverter.ConvertTo
+  nameWithType: VisibilityValueConverter.ConvertTo
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter
+  name: VisibleIfNotNullValueConverter
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.html
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter
+  nameWithType: VisibleIfNotNullValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibleIfNotNullValueConverter_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom(Object, System.Type)
+  nameWithType: VisibleIfNotNullValueConverter.ConvertFrom(object?, Type)
+  nameWithType.vb: VisibleIfNotNullValueConverter.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibleIfNotNullValueConverter_ConvertFrom_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertFrom
+  nameWithType: VisibleIfNotNullValueConverter.ConvertFrom
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibleIfNotNullValueConverter_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo(Object, System.Type)
+  nameWithType: VisibleIfNotNullValueConverter.ConvertTo(object?, Type)
+  nameWithType.vb: VisibleIfNotNullValueConverter.ConvertTo(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibleIfNotNullValueConverter_ConvertTo_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNotNullValueConverter.ConvertTo
+  nameWithType: VisibleIfNotNullValueConverter.ConvertTo
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter
+  name: VisibleIfNullValueConverter
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.html
+  commentId: T:Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter
+  nameWithType: VisibleIfNullValueConverter
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertFrom(System.Object,System.Type)
+  name: ConvertFrom(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibleIfNullValueConverter_ConvertFrom_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertFrom(System.Object,System.Type)
+  name.vb: ConvertFrom(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertFrom(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertFrom(Object, System.Type)
+  nameWithType: VisibleIfNullValueConverter.ConvertFrom(object?, Type)
+  nameWithType.vb: VisibleIfNullValueConverter.ConvertFrom(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertFrom*
+  name: ConvertFrom
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibleIfNullValueConverter_ConvertFrom_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertFrom
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertFrom
+  nameWithType: VisibleIfNullValueConverter.ConvertFrom
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertTo(System.Object,System.Type)
+  name: ConvertTo(object?, Type)
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibleIfNullValueConverter_ConvertTo_System_Object_System_Type_
+  commentId: M:Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertTo(System.Object,System.Type)
+  name.vb: ConvertTo(Object, Type)
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertTo(object?, System.Type)
+  fullName.vb: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertTo(Object, System.Type)
+  nameWithType: VisibleIfNullValueConverter.ConvertTo(object?, Type)
+  nameWithType.vb: VisibleIfNullValueConverter.ConvertTo(Object, Type)
+- uid: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertTo*
+  name: ConvertTo
+  href: api/Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.html#Benday_Presentation_Wpf_ValueConverters_VisibleIfNullValueConverter_ConvertTo_
+  commentId: Overload:Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertTo
+  isSpec: "True"
+  fullName: Benday.Presentation.Wpf.ValueConverters.VisibleIfNullValueConverter.ConvertTo
+  nameWithType: VisibleIfNullValueConverter.ConvertTo

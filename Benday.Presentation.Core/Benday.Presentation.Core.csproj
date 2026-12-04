@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Benday.Presentation</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Authors>benday</Authors>
+    <Description>The UI-framework-neutral core of the Benday.Presentation MVVM toolkit: ViewModelField for form binding, SelectableCollectionViewModel for lists with selection tracking, MessagingViewModelBase and IMessageManager for ViewModel-driven dialogs, and exception-handling relay commands. Use it directly from view model and test projects, or through Benday.Presentation (.NET MAUI) or Benday.Presentation.Wpf (WPF).</Description>
+    <Copyright>2026</Copyright>
+    <PackageProjectUrl>https://github.com/benday-inc/mvvm-presentation</PackageProjectUrl>
+    <PackageIcon>bdc_mark_128_128.png</PackageIcon>
+    <PackageReadmeFile>README-for-nuget-core.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/benday-inc/mvvm-presentation.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>MVVM;ViewModel;WPF;MAUI;dotnet;data-binding;forms</PackageTags>
+    <Title>Benday.Presentation.Core - MVVM view models without a UI framework</Title>
+    <TheVersion>3.0.0</TheVersion>
+    <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
+    <Version>$(TheVersion)</Version>
+    <PackageReleaseNotes>
+v3.0.0 - First release. The view models, interfaces and commands that used to live in Benday.Presentation (which required .NET MAUI) now live here with no UI framework dependency. Targets .NET 10 and .NET 11.
+  - SelectableCollectionViewModel unsubscribes from items that are removed, cleared or replaced, and no longer subscribes twice
+  - ViewModelField&lt;T&gt;.Value returns null instead of throwing when T is a reference type other than string and no value has been set
+  - Added ExceptionHandlingAsyncRelayCommand for async actions
+  - ExceptionHandlingRelayCommand takes an optional canExecute function and NotifyCanExecuteChanged() now raises CanExecuteChanged
+    </PackageReleaseNotes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\bdc_mark_128_128.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\README-for-nuget-core.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.*" />
+  </ItemGroup>
+
+</Project>

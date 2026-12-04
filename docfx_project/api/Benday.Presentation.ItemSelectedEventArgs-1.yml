@@ -16,14 +16,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/ItemSelectedEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/ItemSelectedEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ItemSelectedEventArgs
-    path: ../Benday.Presentation/ItemSelectedEventArgs.cs
+    path: ../Benday.Presentation.Core/ItemSelectedEventArgs.cs
     startLine: 9
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Event arguments for the item selected event. Contains the selected item.
   example: []
@@ -61,14 +61,14 @@ items:
   type: Constructor
   source:
     remote:
-      path: Benday.Presentation/ItemSelectedEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/ItemSelectedEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: .ctor
-    path: ../Benday.Presentation/ItemSelectedEventArgs.cs
+    path: ../Benday.Presentation.Core/ItemSelectedEventArgs.cs
     startLine: 15
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Initializes a new instance of the ItemSelectedEventArgs class.
   example: []
@@ -96,14 +96,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/ItemSelectedEventArgs.cs
-      branch: master
+      path: Benday.Presentation.Core/ItemSelectedEventArgs.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: SelectedItem
-    path: ../Benday.Presentation/ItemSelectedEventArgs.cs
+    path: ../Benday.Presentation.Core/ItemSelectedEventArgs.cs
     startLine: 23
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets the selected item, or null if selection was cleared.
   example: []

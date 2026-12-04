@@ -16,6 +16,9 @@ public class MainPageViewModel : MessagingViewModelBase
         SingleSelectField = new SingleSelectListViewModel(GetSampleItems("Combobox"));
         ListboxSingleSelectField = new SingleSelectListViewModel(GetSampleItems("Single Select Listbox"));
         LabelField = new ViewModelField<string>(String.Empty);
+        NotesField = new ViewModelField<string>(
+            "This is a multi-line field." + Environment.NewLine +
+            "It wraps, scrolls and takes the Enter key.");
         MiscellaneousItems = new SelectableCollectionViewModel<MiscellaneousItem>();
 
         var items = GetSampleItemsThatAreISelectable("Miscellaneous");
@@ -28,6 +31,7 @@ public class MainPageViewModel : MessagingViewModelBase
 
     public ViewModelField<string> StringField { get; private set; }
     public ViewModelField<string> LabelField { get; private set; }
+    public ViewModelField<string> NotesField { get; private set; }
     public ViewModelField<int> IntField { get; private set; }
     public SingleSelectListViewModel SingleSelectField { get; private set; }
     public SingleSelectListViewModel ListboxSingleSelectField { get; private set; }
@@ -86,6 +90,40 @@ public class MainPageViewModel : MessagingViewModelBase
 
             return _ShowMessageCommand;
         }
+    }
+
+    private ICommand? _SlowOperationCommand;
+    /// <summary>
+    /// An async command. While the work is running the command reports that it
+    /// cannot execute, so a button bound to it disables itself until it finishes.
+    /// </summary>
+    public ICommand SlowOperationCommand
+    {
+        get
+        {
+            if (_SlowOperationCommand == null)
+            {
+                _SlowOperationCommand =
+                    new ExceptionHandlingAsyncRelayCommand(
+                        Messages, RunSlowOperationAsync);
+            }
+
+            return _SlowOperationCommand;
+        }
+    }
+
+    /// <summary>
+    /// How long the slow operation pretends to work. Tests set this to zero.
+    /// </summary>
+    public TimeSpan SlowOperationDuration { get; set; } = TimeSpan.FromSeconds(2);
+
+    private async Task RunSlowOperationAsync()
+    {
+        await Task.Delay(SlowOperationDuration);
+
+        await Messages.ShowMessage(
+            $"The slow operation finished at {DateTime.Now}.",
+            "Async Command");
     }
 
     private ICommand? _ShowErrorMessageCommand;
@@ -251,6 +289,9 @@ public class MainPageViewModel : MessagingViewModelBase
 
         LabelField.IsValid = !_IsValidationErrorsVisible;
         LabelField.ValidationMessage = message;
+
+        NotesField.IsValid = !_IsValidationErrorsVisible;
+        NotesField.ValidationMessage = message;
     }
 
     private static void ChangeFieldSelection(SingleSelectListViewModel field)
@@ -334,6 +375,7 @@ public void ToggleVisibility()
 {
     StringField.IsVisible = !StringField.IsVisible;
     LabelField.IsVisible = !LabelField.IsVisible;
+    NotesField.IsVisible = !NotesField.IsVisible;
     IntField.IsVisible = !IntField.IsVisible;
     SingleSelectField.IsVisible = !SingleSelectField.IsVisible;
     ListboxSingleSelectField.IsVisible = !ListboxSingleSelectField.IsVisible;
@@ -343,6 +385,7 @@ public void ToggleEnabled()
 {
     StringField.IsEnabled = !StringField.IsEnabled;
     LabelField.IsEnabled = !LabelField.IsEnabled;
+    NotesField.IsEnabled = !NotesField.IsEnabled;
     IntField.IsEnabled = !IntField.IsEnabled;
     SingleSelectField.IsEnabled = !SingleSelectField.IsEnabled;
     ListboxSingleSelectField.IsEnabled = !ListboxSingleSelectField.IsEnabled;

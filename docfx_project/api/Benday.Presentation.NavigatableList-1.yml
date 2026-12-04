@@ -22,14 +22,14 @@ items:
   type: Class
   source:
     remote:
-      path: Benday.Presentation/NavigatableList.cs
-      branch: master
+      path: Benday.Presentation.Core/NavigatableList.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: NavigatableList
-    path: ../Benday.Presentation/NavigatableList.cs
+    path: ../Benday.Presentation.Core/NavigatableList.cs
     startLine: 9
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Collection class that allows for navigation forwards or backwards through the collection elements
   example: []
@@ -126,14 +126,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/NavigatableList.cs
-      branch: master
+      path: Benday.Presentation.Core/NavigatableList.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsAtFirst
-    path: ../Benday.Presentation/NavigatableList.cs
+    path: ../Benday.Presentation.Core/NavigatableList.cs
     startLine: 14
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Returns true if the current index is at the first element in the collection.
   example: []
@@ -159,14 +159,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/NavigatableList.cs
-      branch: master
+      path: Benday.Presentation.Core/NavigatableList.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: IsAtLast
-    path: ../Benday.Presentation/NavigatableList.cs
+    path: ../Benday.Presentation.Core/NavigatableList.cs
     startLine: 32
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Returns true if the current index is at the last element in the collection.
   example: []
@@ -192,14 +192,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/NavigatableList.cs
-      branch: master
+      path: Benday.Presentation.Core/NavigatableList.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: CurrentIndex
-    path: ../Benday.Presentation/NavigatableList.cs
+    path: ../Benday.Presentation.Core/NavigatableList.cs
     startLine: 51
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets or sets the current index.
   example: []
@@ -225,14 +225,14 @@ items:
   type: Property
   source:
     remote:
-      path: Benday.Presentation/NavigatableList.cs
-      branch: master
+      path: Benday.Presentation.Core/NavigatableList.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Value
-    path: ../Benday.Presentation/NavigatableList.cs
+    path: ../Benday.Presentation.Core/NavigatableList.cs
     startLine: 79
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Gets the current value.  Returns default(T) if the current index is -1 or out of bounds for the collection.
   example: []
@@ -258,14 +258,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/NavigatableList.cs
-      branch: master
+      path: Benday.Presentation.Core/NavigatableList.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Next
-    path: ../Benday.Presentation/NavigatableList.cs
+    path: ../Benday.Presentation.Core/NavigatableList.cs
     startLine: 97
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Move to the next element in the collection.
   example: []
@@ -288,14 +288,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/NavigatableList.cs
-      branch: master
+      path: Benday.Presentation.Core/NavigatableList.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: Previous
-    path: ../Benday.Presentation/NavigatableList.cs
+    path: ../Benday.Presentation.Core/NavigatableList.cs
     startLine: 105
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Move to the previous element in the collection.
   example: []
@@ -318,14 +318,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/NavigatableList.cs
-      branch: master
+      path: Benday.Presentation.Core/NavigatableList.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: MoveToFirst
-    path: ../Benday.Presentation/NavigatableList.cs
+    path: ../Benday.Presentation.Core/NavigatableList.cs
     startLine: 116
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Move to the first element in the collection.
   example: []
@@ -348,14 +348,14 @@ items:
   type: Method
   source:
     remote:
-      path: Benday.Presentation/NavigatableList.cs
-      branch: master
+      path: Benday.Presentation.Core/NavigatableList.cs
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: MoveToLast
-    path: ../Benday.Presentation/NavigatableList.cs
+    path: ../Benday.Presentation.Core/NavigatableList.cs
     startLine: 124
   assemblies:
-  - Benday.Presentation
+  - Benday.Presentation.Core
   namespace: Benday.Presentation
   summary: Move to the last element in the collection.
   example: []

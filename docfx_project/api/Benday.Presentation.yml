@@ -4,6 +4,7 @@ items:
   commentId: N:Benday.Presentation
   id: Benday.Presentation
   children:
+  - Benday.Presentation.ExceptionHandlingAsyncRelayCommand
   - Benday.Presentation.ExceptionHandlingRelayCommand
   - Benday.Presentation.FilterableListViewModel`1
   - Benday.Presentation.ILabeledField
@@ -41,6 +42,18 @@ items:
   assemblies:
   - Benday.Presentation
 references:
+- uid: Benday.Presentation.MessageBoxMessageManager
+  commentId: T:Benday.Presentation.MessageBoxMessageManager
+  href: Benday.Presentation.MessageBoxMessageManager.html
+  name: MessageBoxMessageManager
+  nameWithType: MessageBoxMessageManager
+  fullName: Benday.Presentation.MessageBoxMessageManager
+- uid: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  commentId: T:Benday.Presentation.ExceptionHandlingAsyncRelayCommand
+  href: Benday.Presentation.ExceptionHandlingAsyncRelayCommand.html
+  name: ExceptionHandlingAsyncRelayCommand
+  nameWithType: ExceptionHandlingAsyncRelayCommand
+  fullName: Benday.Presentation.ExceptionHandlingAsyncRelayCommand
 - uid: Benday.Presentation.ExceptionHandlingRelayCommand
   commentId: T:Benday.Presentation.ExceptionHandlingRelayCommand
   href: Benday.Presentation.ExceptionHandlingRelayCommand.html
@@ -184,12 +197,6 @@ references:
   name: MessageBoxEventHandler
   nameWithType: MessageBoxEventHandler
   fullName: Benday.Presentation.MessageBoxEventHandler
-- uid: Benday.Presentation.MessageBoxMessageManager
-  commentId: T:Benday.Presentation.MessageBoxMessageManager
-  href: Benday.Presentation.MessageBoxMessageManager.html
-  name: MessageBoxMessageManager
-  nameWithType: MessageBoxMessageManager
-  fullName: Benday.Presentation.MessageBoxMessageManager
 - uid: Benday.Presentation.MessageBoxRequestedEventArgs
   commentId: T:Benday.Presentation.MessageBoxRequestedEventArgs
   href: Benday.Presentation.MessageBoxRequestedEventArgs.html

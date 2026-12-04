@@ -17,7 +17,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/ValueConverters/NotVisibilityValueConverter.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: NotVisibilityValueConverter
     path: ../Benday.Presentation/ValueConverters/NotVisibilityValueConverter.cs
@@ -62,7 +62,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/ValueConverters/NotVisibilityValueConverter.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ConvertTo
     path: ../Benday.Presentation/ValueConverters/NotVisibilityValueConverter.cs
@@ -100,7 +100,7 @@ items:
   source:
     remote:
       path: Benday.Presentation/ValueConverters/NotVisibilityValueConverter.cs
-      branch: master
+      branch: split-core-add-wpf
       repo: https://github.com/benday-inc/mvvm-presentation.git
     id: ConvertFrom
     path: ../Benday.Presentation/ValueConverters/NotVisibilityValueConverter.cs
