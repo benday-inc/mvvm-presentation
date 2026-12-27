@@ -57,6 +57,30 @@ package forwards the moved types, so existing MAUI code keeps working.
 Both UI packages also have value converters (including `VisibleIfNullValueConverter` and
 `VisibleIfNotNullValueConverter`) and an `IMessageManager` that shows a native message box.
 
+### Known issue: ComboboxField on .NET MAUI
+
+The MAUI `ComboboxField` (Benday.Presentation.Controls) wraps the stock MAUI `Picker`. If the field is
+re-bound to a different view model (a master/detail page, a recycled list row), the `Picker`
+writes a selection into the wrong view model, and a view model ends up with the wrong item
+selected or with no selection. This is
+[dotnet/maui#41308](https://github.com/dotnet/maui/issues/41308). It reproduces on
+Microsoft.Maui.Controls 10.x (tested on 10.0.20 and 10.0.130) and on 11.0.0 through 11.0.20. A fix
+is merged upstream on the `net11` branch
+([dotnet/maui#42431](https://github.com/dotnet/maui/pull/42431)) but is not in a released package
+yet. A `ComboboxField` whose `BindingContext` is set once is not affected.
+
+Until a fixed MAUI ships, a view model can refuse the stray writes. The `Picker` hands it items
+that belong to another view model's list, so reject anything that is not in its own `Items`:
+
+```csharp
+Country.BeforeSetSelectedItem = (sender, value) => value == null || Country.Items.Contains(value);
+```
+
+With that on each list view model, selections survived re-binding on all of the versions above.
+[MauiPickerBug](https://github.com/benday-inc/MauiPickerBug) has a stand-alone repro of the
+`Picker` bug and a `CustomPicker` control that avoids it.
+The WPF `ComboboxField` uses WPF's `ComboBox` and is not involved.
+
 ## Suggestions, Problems, or Bugs?
 
 *Got ideas for features you'd like to see? Found a bug? Let us know by submitting an issue https://github.com/benday-inc/mvvm-presentation/issues*. *Want to contribute? Submit a pull request.*
