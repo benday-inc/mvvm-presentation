@@ -56,9 +56,8 @@
         TwoWay SelectedItem binding into the wrong view model, which leaves a view model
         with the wrong selection or none. Reproduced with this control on
         Microsoft.Maui.Controls 10.0.20, 10.0.130 and 11.0.0 to 11.0.20. Fixed upstream
-        on the net11 branch (dotnet/maui#42431), not yet released. See "Known issue" in
-        README.md for a view model workaround. Stand-alone repro and a replacement
-        control: https://github.com/benday-inc/MauiPickerBug
+        on the net11 branch (dotnet/maui#42431), not yet released. Stand-alone repro and
+        a replacement control: https://github.com/benday-inc/MauiPickerBug
         -->
         <Picker
             Grid.Row="2"

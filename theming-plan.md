@@ -1,15 +1,16 @@
 # Plan: themed controls for Benday.Presentation 4.0
 
-Written 2026-12-27. This is a plan for Ben to approve. No code has been written.
+Written 2026-12-27, updated 2026-12-28 (custom picker added). This is a plan for Ben to approve. No code has been written.
 
 ## What you get
 
 - A set of design tokens (colors, type sizes, spacing, field height, corner radius) as resource dictionaries, with a light and a dark theme that can be swapped while the app runs.
 - Field controls that draw their own border and change it for focused, invalid and disabled states, instead of showing each platform's default underline or box.
+- A picker of our own inside `ComboboxField`, so the open list is themed too and the MAUI `Picker` bug (dotnet/maui#41308) no longer applies.
 - A message box that matches the theme, as a second `IMessageManager`.
 - One line in `MauiProgram.cs` that sets all of it up. An app that does nothing new keeps building.
 
-Not included: fully drawn controls. The open picker list, the keyboard, permission prompts and share sheets stay native.
+Not included: other fully drawn controls or an anchored dropdown. The keyboard, permission prompts and share sheets stay native.
 
 ## Decisions I need from you
 
@@ -19,7 +20,8 @@ Not included: fully drawn controls. The open picker list, the keyboard, permissi
 4. **Light and dark.** I recommend the default follows the system setting, with an explicit override. Agree?
 5. **Font.** The library's styles name the font `OpenSansRegular`, which only exists if the app registers it (the MAUI template does). I recommend the tokens name no font by default, so text uses the platform font, and a theme can set one. Agree, or do you want a specific typeface shipped?
 6. **ListboxField.** It uses `ListView`, which MAUI has deprecated, and its selection highlight is hard to theme. I recommend moving it to `CollectionView` in 4.0. Agree?
-7. **Palette source.** The handoff's hex values were sampled from rendered slides. Can you confirm them from the SlideSpeaker renderer, or point me at it?
+7. **Picker on WPF.** The MAUI `ComboboxField` moves to our own picker (see "Picker" below). WPF's `ComboBox` has no bug and can be fully restyled, so I recommend the WPF `ComboboxField` keeps it. That is a deliberate exception to "keep the two UI layers in step". Agree?
+8. **Palette source.** The handoff's hex values were sampled from rendered slides. Can you confirm them from the SlideSpeaker renderer, or point me at it?
 
 ## Token names
 
@@ -114,13 +116,13 @@ Each MAUI control gets the same structure:
 
 A new MAUI `FieldControlBase : ContentView` (the counterpart of the WPF one) owns the state logic. It listens to the inner control's focus events and to `IsValid` and `IsEnabled` on the bound view model, and moves `_FieldBorder` between four visual states. When more than one applies, the order is Disabled, then Invalid, then Focused, then Normal. `FieldBorderStyle` defines what each state looks like, so an app can restyle the states without touching the controls.
 
-The inner controls are private subclasses (`BorderlessEntry`, `BorderlessEditor`, `BorderlessPicker`), and the handler changes apply only to those types. An `Entry` the app uses elsewhere keeps its native look.
+The inner controls are private subclasses (`BorderlessEntry`, `BorderlessEditor`), and the handler changes apply only to those types. An `Entry` the app uses elsewhere keeps its native look.
 
 | Platform | Change to remove the native border | Check |
 | --- | --- | --- |
 | Android | Clear the `EditText` background and its tint | The underline also carries the focus color; confirm nothing is left after clearing |
 | iOS and Mac Catalyst | `UITextField.BorderStyle = None`; `UITextView` has no border | The Mac Catalyst focus ring |
-| Windows | `BorderThickness = 0` and a transparent background on the `TextBox` and `ComboBox` | WinUI draws an accent line under a focused `TextBox` from theme resources; it may need resource overrides |
+| Windows | `BorderThickness = 0` and a transparent background on the `TextBox` | WinUI draws an accent line under a focused `TextBox` from theme resources; it may need resource overrides |
 
 These are from general MAUI knowledge. Each row gets checked on the real platform before it is called done. I can build Android and Windows targets but can only run Android headless at best; iOS, Mac Catalyst and Windows need your machines or screenshots from you.
 
@@ -141,7 +143,7 @@ Add `ThemedMessageManager : IMessageManager` next to it. It pushes a modal page 
 | Message boxes | `ThemedMessageManager`, above |
 | Template purple in the demo | Replace `Primary` (`#512BD4`) in the demo's `Colors.xaml` and the three values in `Platforms/Android/Resources/values/colors.xml` |
 | Platform tint (cursor, selection handles, switch and checkbox accents) | Document the one-time setting per platform in the README and do it in the demo. The library cannot set Android's `colors.xml` for an app |
-| Picker's open list | Stays native. The closed field is themed. See "Picker" below |
+| Picker's open list | Ours, and themed, through `ModalPicker`. See "Picker" below |
 | ListboxField selection highlight | Themed through `CollectionView` visual states, if decision 6 is yes |
 | Shell chrome | A `BendayShellStyle` the app can opt into; shown in the demo |
 | Native dialogs in the wrong theme | Following the system theme by default avoids it. The README says so for apps that force a theme |
@@ -149,10 +151,25 @@ Add `ThemedMessageManager : IMessageManager` next to it. It pushes a modal page 
 
 ## Picker
 
-`ComboboxField` wraps the stock `Picker`, which corrupts selections when the field is re-bound (dotnet/maui#41308; measured on 10.0.20 through 11.0.20). Two things from that work belong in this plan:
+`ComboboxField` wraps the stock MAUI `Picker` today. That has two problems: the `Picker` corrupts selections when the field is re-bound to another view model (dotnet/maui#41308, measured on 10.0.20 through 11.0.20, fix merged upstream but unreleased), and its open list is native, so the theme stops at the edge of the field.
 
-- A view model guard fixes it on every version tested: refuse a `SelectedItem` that is not in the list's own `Items`. Building that into `SelectableCollectionViewModel` is a small Core change and fits 4.0. It is your task 4 decision; I recommend it.
-- With the guard in place, there is no need for a non-native picker in 4.0. If you still want one for other reasons, the agreed shape is a modal list or bottom sheet, and `ThemedMessageManager`'s modal page is the piece it would reuse.
+4.0 replaces it inside `ComboboxField` with a control of our own. 3.x stays as it is, with the documented known issue and no workaround.
+
+**The control.** `Benday.Presentation.Controls.ModalPicker`, public so it can also be used on its own:
+
+- `ItemsSource` and a two-way `SelectedItem`, as plain bindable properties with no reset logic. That is the design of `CustomPicker` in MauiPickerBug, which kept every selection when I ran it against `SingleSelectListViewModel`.
+- `ItemDisplayBinding`, so an item shows the property you choose. `ComboboxField` will show what it shows today; how the current control displays an item (`ToString()` or `Text`) gets checked first so nothing changes by accident.
+- Closed, it is a field like `TextboxField`: the same border, the same four states, the selected text and a chevron.
+- Opened, it presents a modal list styled from the tokens: a title (the field's label), the items with the current one marked, and a way to cancel. It reuses the modal page from `ThemedMessageManager`. No anchored dropdown.
+- Follows `IsEnabled`. Keyboard: Enter or Space opens, arrows move, Enter chooses, Escape cancels. Screen readers get the label, the current value and the role. `AutomationId`s on the parts, for UI tests.
+
+**In `ComboboxField`.** The `Picker` element is replaced by `ModalPicker`. The control's public surface (`LabelText` and the bound view model) does not change, so no app XAML or view model changes.
+
+**What changes for users.** The open list is no longer the platform's: no wheel on iOS, no system dialog on Android, no flyout on Windows. Anything that reached into `ComboboxField` to find the `Picker` breaks.
+
+**Going back to `Picker` later.** You want the release notes to say that `ComboboxField` will likely return to the stock `Picker` once the MAUI fix has shipped. So the swap is kept to that one element, and `ModalPicker` stays in the package as its own control either way. One thing to weigh when that time comes: going back also brings back the native open list, which the theme cannot reach. The fix is on MAUI's `net11` branch only, so net10 would still need `ModalPicker`.
+
+**Tests.** A `ComboboxFieldFixture` runs the re-binding sequence from MauiPickerBug (apple, banana, none, apple, banana) against the real control and checks every selection, plus a user pick that has to survive further re-binding.
 
 ## WPF
 
@@ -178,13 +195,16 @@ Each phase ends in a pull request you can review on its own. `<TheVersion>` stay
 1. **Tokens and themes (MAUI).** Dictionaries, `UseBendayPresentation()`, `StaticResource` to `DynamicResource`, theme switching, contrast test, demo palette cleanup. No handler work.
 2. **Field border and states (MAUI).** `FieldControlBase`, `Border` wrappers, visual states, handler changes, the Controls test project. `ListView` to `CollectionView` if agreed.
 3. **Themed message box (MAUI).**
-4. **WPF**, if decision 2 is "in 4.0".
-5. **Release.** READMEs, docfx, release notes, bump all four packages.
+4. **`ModalPicker` and the new `ComboboxField` (MAUI).** After the message box, because it reuses the modal page.
+5. **WPF**, if decision 2 is "in 4.0".
+6. **Release.** READMEs (the known-issue note becomes "fixed in 4.0"), docfx, release notes, bump all four packages.
 
-Phases 1 and 3 do not depend on device checks. Phase 2 does.
+Phases 1 and 3 do not depend on device checks. Phases 2 and 4 do.
 
 ## Version
 
-4.0.0 for all four packages. It is a major version because the default look changes, the MAUI controls' visual tree changes (anything that reaches into a control by structure breaks), and field height goes from 32 to 44.
+4.0.0 for all four packages. It is a major version because the default look changes, the MAUI controls' visual tree changes (anything that reaches into a control by structure breaks), `ComboboxField` no longer opens the native picker, and field height goes from 32 to 44.
+
+The Controls release notes will include, in substance: "ComboboxField now uses ModalPicker in place of the MAUI Picker, because of dotnet/maui#41308. It will likely go back to Picker once a MAUI release contains the fix." 
 
 If you want to try it in your own apps before 4.0.0, a prerelease such as `4.0.0-preview.1` needs a small csproj change first: `AssemblyVersion` is built as `$(TheVersion).0`, which is not valid with a suffix. Note that the deploy job pushes whatever version is on `master`, prerelease or not.

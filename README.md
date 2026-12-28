@@ -69,14 +69,6 @@ is merged upstream on the `net11` branch
 ([dotnet/maui#42431](https://github.com/dotnet/maui/pull/42431)) but is not in a released package
 yet. A `ComboboxField` whose `BindingContext` is set once is not affected.
 
-Until a fixed MAUI ships, a view model can refuse the stray writes. The `Picker` hands it items
-that belong to another view model's list, so reject anything that is not in its own `Items`:
-
-```csharp
-Country.BeforeSetSelectedItem = (sender, value) => value == null || Country.Items.Contains(value);
-```
-
-With that on each list view model, selections survived re-binding on all of the versions above.
 [MauiPickerBug](https://github.com/benday-inc/MauiPickerBug) has a stand-alone repro of the
 `Picker` bug and a `CustomPicker` control that avoids it.
 The WPF `ComboboxField` uses WPF's `ComboBox` and is not involved.
