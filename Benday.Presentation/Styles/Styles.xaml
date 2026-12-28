@@ -1,106 +1,81 @@
-﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <?xaml-comp compile="true" ?>
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Benday.Presentation.Themes.FieldStyles">
 
-    <x:Double
-        x:Key="LabelFontSize">14</x:Double>
-    <x:Double
-        x:Key="DefaultFieldControlHeight">32</x:Double>
-    <Thickness
-        x:Key="DefaultFieldMargin">4</Thickness>
+    <!--
+    The styles the field controls use. Colors and sizes come from the theme through
+    DynamicResource, so they follow BendayTheme.Apply(...) while the app is running.
 
-    <Style
-        x:Key="FieldLabelStyle"
-        TargetType="Label">
-        <Setter
-            Property="TextColor"
-            Value="DarkSlateGray" />
-        <Setter
-            Property="FontFamily"
-            Value="OpenSansRegular" />
-        <Setter
-            Property="FontSize"
-            Value="14" />
-        <!--<Setter Property="FontWeight" Value="Medium" />-->
-        <Setter
-            Property="Margin"
-            Value="4" />
-        <!--<Setter Property="VerticalAlignment" Value="Center" />-->
-        <!--<Setter Property="HorizontalAlignment" Value="Left" />-->
-        <!--<Setter Property="TextWrapping" Value="Wrap" />-->
+    UseBendayPresentation() in MauiProgram.cs loads this dictionary; an app does not need
+    to merge it. To restyle the field controls, define a style or a value with one of
+    these keys in the application's resources: the application's wins.
+    -->
+
+    <x:Double x:Key="LabelFontSize">14</x:Double>
+    <x:Double x:Key="DefaultFieldControlHeight">44</x:Double>
+    <Thickness x:Key="DefaultFieldMargin">4</Thickness>
+
+    <Style x:Key="FieldLabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{DynamicResource BendayMutedTextColor}" />
+        <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
+        <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
     </Style>
 
-    <Style
-        x:Key="FieldErrorStyle"
-        TargetType="Label">
-        <Setter
-            Property="TextColor"
-            Value="Red" />
-        <Setter
-            Property="FontFamily"
-            Value="OpenSansRegular" />
-        <Setter
-            Property="FontAttributes"
-            Value="Bold" />
-        <Setter
-            Property="FontSize"
-            Value="14" />
-        <Setter
-            Property="Margin"
-            Value="4" />
-        <!--<Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="HorizontalAlignment" Value="Left" />-->
+    <Style x:Key="FieldErrorStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{DynamicResource BendayErrorTextColor}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
+        <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
     </Style>
 
-    <Style
-        x:Key="FieldTextboxStyle"
-        TargetType="Entry">
-        <Setter
-            Property="FontFamily"
-            Value="OpenSansRegular" />
-        <Setter
-            Property="FontSize"
-            Value="{StaticResource LabelFontSize}" />
-        <Setter
-            Property="Height"
-            Value="{StaticResource Key=DefaultFieldControlHeight}" />
-        <Setter
-            Property="Margin"
-            Value="{StaticResource Key=DefaultFieldMargin}" />
-        <!--
-        <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-        <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
-        <Setter Property="AcceptsReturn" Value="False" />
-        <Style.Triggers>
-            <Trigger Property="IsEnabled" Value="True">
-                <Setter Property="Background" Value="Transparent" />
-            </Trigger>
-            <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Background" Value="LightGray" />
-            </Trigger>
-        </Style.Triggers>-->
+    <Style x:Key="FieldValueLabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{DynamicResource BendayTextColor}" />
+        <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
+        <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
     </Style>
 
-    <Style
-    x:Key="FieldTextEditorStyle"
-    TargetType="Editor">
-        <Setter
-        Property="FontFamily"
-        Value="OpenSansRegular" />
-        <Setter
-        Property="FontSize"
-        Value="{StaticResource LabelFontSize}" />
-        <Setter
-        Property="Height"
-        Value="{StaticResource Key=DefaultFieldControlHeight}" />
-        <Setter
-        Property="Margin"
-        Value="{StaticResource Key=DefaultFieldMargin}" />
-
+    <Style x:Key="FieldTextboxStyle" TargetType="Entry">
+        <Setter Property="TextColor" Value="{DynamicResource BendayTextColor}" />
+        <Setter Property="PlaceholderColor" Value="{DynamicResource BendayMutedTextColor}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource BendayFieldBackgroundColor}" />
+        <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
+        <Setter Property="MinimumHeightRequest" Value="{DynamicResource DefaultFieldControlHeight}" />
+        <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
     </Style>
+
+    <Style x:Key="FieldTextEditorStyle" TargetType="Editor">
+        <Setter Property="TextColor" Value="{DynamicResource BendayTextColor}" />
+        <Setter Property="PlaceholderColor" Value="{DynamicResource BendayMutedTextColor}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource BendayFieldBackgroundColor}" />
+        <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
+        <Setter Property="MinimumHeightRequest" Value="{DynamicResource BendayTextEditorMinHeight}" />
+        <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
+    </Style>
+
+    <Style x:Key="FieldPickerStyle" TargetType="Picker">
+        <Setter Property="TextColor" Value="{DynamicResource BendayTextColor}" />
+        <Setter Property="TitleColor" Value="{DynamicResource BendayMutedTextColor}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource BendayFieldBackgroundColor}" />
+        <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
+        <Setter Property="MinimumHeightRequest" Value="{DynamicResource DefaultFieldControlHeight}" />
+        <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
+    </Style>
+
+    <!-- Not used by the field controls. For the app's own pages and buttons. -->
+
+    <Style x:Key="BendayPageStyle" TargetType="ContentPage" ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor" Value="{DynamicResource BendayPageBackgroundColor}" />
+    </Style>
+
+    <Style x:Key="BendayPrimaryButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{DynamicResource BendayPrimaryButtonBackgroundColor}" />
+        <Setter Property="TextColor" Value="{DynamicResource BendayPrimaryButtonTextColor}" />
+        <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="MinimumHeightRequest" Value="{DynamicResource DefaultFieldControlHeight}" />
+    </Style>
+
 </ResourceDictionary>

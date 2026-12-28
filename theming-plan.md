@@ -2,6 +2,16 @@
 
 Written 2026-12-27, updated 2026-12-28 (custom picker added). This is a plan for Ben to approve. No code has been written.
 
+## Status
+
+- **Phase 1 is implemented** (2026-12-28) using the recommended answers to the decisions below. Not released: `<TheVersion>` is still 3.0.0.
+- Differences from the plan as first written:
+  - Setup is `UseBendayPresentation()` only. `UseBendayControls()` comes with the handler work in phase 2.
+  - The field controls load the theme themselves if the app has not, so an app that calls nothing still works.
+  - The plain `net10.0` and `net11.0` targets on the Controls project and the MAUI test project moved up from phase 2, so phase 1 could be tested.
+  - `FieldListStyle` waits for the `CollectionView` change in phase 2.
+- Verified by 51 tests on .NET 10 and .NET 11, headless on Linux. Not verified: the look on any device, and the demo app, which cannot be built on Linux.
+
 ## What you get
 
 - A set of design tokens (colors, type sizes, spacing, field height, corner radius) as resource dictionaries, with a light and a dark theme that can be swapped while the app runs.

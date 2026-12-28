@@ -66,11 +66,18 @@ jobs:
 
   # Benday.Presentation and Benday.Presentation.Controls, the .NET MAUI
   # packages. Windows, so the Windows target frameworks are in the packages
-  # along with Android, iOS and Mac Catalyst. The MAUI demo app is not built.
+  # along with Android, iOS and Mac Catalyst. Runs the MAUI test project. The
+  # MAUI demo app is not built.
   maui:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+
+      # the MAUI tests run on .NET 10 as well as .NET 11
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
 
       - name: Setup .NET 11
         uses: actions/setup-dotnet@v6
@@ -85,6 +92,11 @@ jobs:
 
       - name: Build Benday.Presentation.Controls (Release)
         run: dotnet build Benday.Presentation.Controls/Benday.Presentation.Controls.csproj --configuration Release --no-restore
+
+      # The tests create the real controls and resource dictionaries on plain
+      # .NET, with no device.
+      - name: Run the MAUI tests (Release)
+        run: dotnet test --project Benday.Presentation.Maui.UnitTests/Benday.Presentation.Maui.UnitTests.csproj --configuration Release
 
       - name: Pack Benday.Presentation
         run: dotnet pack Benday.Presentation/Benday.Presentation.csproj --no-build --configuration Release --output ./artifacts

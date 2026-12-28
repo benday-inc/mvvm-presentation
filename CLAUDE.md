@@ -48,6 +48,9 @@ dotnet build Benday.Presentation-Maui.sln
 dotnet test --solution Benday.Presentation-Wpf.sln
 dotnet test --project Benday.Presentation.UnitTests/Benday.Presentation.UnitTests.csproj
 
+# The MAUI tests (needs the MAUI workload; they run without a device)
+dotnet test --project Benday.Presentation.Maui.UnitTests/Benday.Presentation.Maui.UnitTests.csproj
+
 # One test class or method (xunit v3 filters, after the --)
 dotnet test --project Benday.Presentation.UnitTests/Benday.Presentation.UnitTests.csproj -- --filter-class "*SelectableCollectionViewModelFixture"
 dotnet test --project Benday.Presentation.UnitTests/Benday.Presentation.UnitTests.csproj -- --filter-method "*SelectedItemPropertyShouldBePopulated*"
@@ -76,7 +79,7 @@ resolves once the matching versions are on a feed.
 | --- | --- | --- |
 | Benday.Presentation.Core | net10.0; net11.0 | |
 | Benday.Presentation | net10.0 and net11.0, each plain, -ios, -maccatalyst, and -windows10.0.19041.0 on Windows | MAUI |
-| Benday.Presentation.Controls | net10.0 and net11.0: -android, -ios, -maccatalyst, -windows10.0.19041.0 | MAUI; Android min 24 (.NET 11 requires it) |
+| Benday.Presentation.Controls | net10.0 and net11.0, each plain, -android, -ios, -maccatalyst, -windows10.0.19041.0 | MAUI; Android min 24 (.NET 11 requires it). The plain targets exist so the controls can be unit tested |
 | Benday.Presentation.Wpf | net10.0-windows; net11.0-windows | |
 | Benday.Presentation.DemoApp | net11.0 platforms | MAUI demo |
 | Benday.Presentation.Wpf.DemoApp | net10.0-windows | WPF demo |
@@ -84,6 +87,7 @@ resolves once the matching versions are on a feed.
 | Benday.Presentation.UnitTests | net10.0; net11.0 | tests for Core |
 | Benday.Presentation.DemoApp.UnitTests | net10.0 | tests for the demo view model |
 | Benday.Presentation.Wpf.UnitTests | net10.0-windows; net11.0-windows | converters, controls, message manager |
+| Benday.Presentation.Maui.UnitTests | net10.0; net11.0 | MAUI theme, setup and field controls; in the MAUI solution only |
 
 The MAUI projects take their MAUI version from the SDK:
 `<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />`.
@@ -142,8 +146,25 @@ the `Field*Style` keys in the app's resources. Each control's parts are named
 (`_Label`, `_ValidationMessage`, `_Textbox`, `_Combobox`, `_Listbox`,
 `_Value`); the tests find them by name.
 
-A MAUI app has to merge `Styles/Styles.xaml` from Benday.Presentation in
-App.xaml (see the demo app).
+A MAUI app calls `UseBendayPresentation()` after `UseMauiApp<App>()` in
+MauiProgram.cs (see the demo app). That loads four dictionaries in front of the
+application's own merged dictionaries, so anything the application defines
+under the same key wins: `Themes/Tokens.xaml` (sizes), the theme's colors
+(`Themes/BendayLight.xaml` or `BendayDark.xaml`), `Styles/Styles.xaml` (the
+`Field*Style` keys) and the value converters. The field controls call
+`BendayTheme.EnsureInitialized()` in their constructors, so they also work in
+an app that never called `UseBendayPresentation()`, and an App.xaml written
+for 3.x that merges `Styles/Styles.xaml` itself keeps working.
+
+### Themes (MAUI)
+
+`BendayTheme.Apply(BendayTheme.Dark)` swaps the color dictionary while the app
+runs; `BendayTheme.System` (the default) follows the device. For that to work,
+styles and controls read theme values through `DynamicResource`, never
+`StaticResource`. A new color role goes in both theme files under the same key
+(`BendayThemeFixture` checks that) and, if it is used for text or a border,
+in `ThemeContrastFixture`. `theming-plan.md` has the whole plan; WPF does not
+have themes yet.
 
 ### Keeping the two UI layers in step
 
@@ -164,6 +185,11 @@ and shown in both demo apps through `MainPageViewModel`.
   a `SystemUnderTest` property.
 - `NotifyPropertyChangedTester` checks property change notifications;
   `FakeMessageManager` records what a view model tried to show.
+- MAUI tests start with `MauiTestApplication.Create()`, which makes a new
+  `Application` the current one and resets the theme. They share static state
+  (`Application.Current`, `BendayTheme`), so that project does not run tests in
+  parallel. Put a control in a page whose `Parent` is the application before
+  checking a themed value.
 - WPF tests that create controls must run on an STA thread:
   `StaThread.Run(() => { ... })`, with `StaThread.DoEvents()` to let bindings
   settle. `MessageBoxMessageManager.ShowMessageBox` is `protected virtual` so a
@@ -191,7 +217,8 @@ trigger it):
   runs every test project, packs Core and Wpf.
 - `maui` (Windows): installs the MAUI workload, builds
   `Benday.Presentation.Controls` (and with it `Benday.Presentation` and
-  Core), packs the two MAUI packages. The MAUI demo app is not built.
+  Core), runs `Benday.Presentation.Maui.UnitTests`, packs the two MAUI
+  packages. The MAUI demo app is not built.
 - `deploy` (push to `master` only): pushes all four packages to nuget.org
   with `--skip-duplicate`, so a push that doesn't change the version
   publishes nothing. It needs the `nuget-deploy` environment and its

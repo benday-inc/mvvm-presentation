@@ -1,0 +1,170 @@
+using Benday.Presentation.Controls;
+
+namespace Benday.Presentation.Maui.UnitTests;
+
+/// <summary>
+/// The field controls in an application that set nothing up: no merged dictionaries, no
+/// converters in App.xaml.
+/// </summary>
+public class FieldControlsThemeFixture
+{
+    private static readonly Color LightMuted = Color.FromArgb("#6B665E");
+    private static readonly Color DarkMuted = Color.FromArgb("#9DAABC");
+    private static readonly Color LightText = Color.FromArgb("#16233A");
+    private static readonly Color DarkText = Color.FromArgb("#FFFFFF");
+    private static readonly Color LightField = Color.FromArgb("#FFFFFF");
+    private static readonly Color DarkField = Color.FromArgb("#1D2B44");
+
+    private static T Show<T>(T control) where T : ContentView
+    {
+        // a control picks up the application's resources once it is in a page
+        var page = new ContentPage { Content = control };
+
+        page.Parent = Application.Current;
+
+        return control;
+    }
+
+    [Fact]
+    public void EveryControl_CanBeCreatedWithNoSetup()
+    {
+        MauiTestApplication.Create();
+
+        Show(new TextboxField { LabelText = "Text" }).BindingContext = new ViewModelField<string>("value");
+        Show(new TextEditorField { LabelText = "Editor" }).BindingContext = new ViewModelField<string>("value");
+        Show(new LabelField { LabelText = "Label" }).BindingContext = new ViewModelField<string>("value");
+        Show(new ComboboxField { LabelText = "Combobox" }).BindingContext =
+            new SingleSelectListViewModel(new[] { new SelectableItem(true, "One") });
+        Show(new ListboxField { LabelText = "Listbox" }).BindingContext =
+            new SingleSelectListViewModel(new[] { new SelectableItem(true, "One") });
+
+        AssertThat.IsTrue(Application.Current!.Resources.TryGetValue("FieldLabelStyle", out _),
+            "Creating a control should have loaded the field styles.");
+    }
+
+    [Fact]
+    public void TextboxField_FollowsTheTheme()
+    {
+        MauiTestApplication.Create();
+
+        var control = Show(new TextboxField { LabelText = "Text" });
+        var label = control.FindByName<Label>("_Label");
+        var textbox = control.FindByName<Entry>("_Textbox");
+
+        AssertThat.AreEqual(LightMuted, label.TextColor, "Wrong label color in the light theme.");
+        AssertThat.AreEqual(LightText, textbox.TextColor, "Wrong text color in the light theme.");
+        AssertThat.AreEqual(LightField, textbox.BackgroundColor, "Wrong field color in the light theme.");
+        AssertThat.AreEqual(44d, textbox.MinimumHeightRequest, "Wrong field height.");
+
+        BendayTheme.Apply(BendayTheme.Dark);
+
+        AssertThat.AreEqual(DarkMuted, label.TextColor, "Wrong label color in the dark theme.");
+        AssertThat.AreEqual(DarkText, textbox.TextColor, "Wrong text color in the dark theme.");
+        AssertThat.AreEqual(DarkField, textbox.BackgroundColor, "Wrong field color in the dark theme.");
+    }
+
+    [Fact]
+    public void TextEditorField_FollowsTheTheme()
+    {
+        MauiTestApplication.Create();
+
+        var textbox = Show(new TextEditorField()).FindByName<Editor>("_Textbox");
+
+        AssertThat.AreEqual(LightText, textbox.TextColor, "Wrong text color in the light theme.");
+        AssertThat.AreEqual(100d, textbox.MinimumHeightRequest, "Wrong minimum height.");
+
+        BendayTheme.Apply(BendayTheme.Dark);
+
+        AssertThat.AreEqual(DarkText, textbox.TextColor, "Wrong text color in the dark theme.");
+    }
+
+    [Fact]
+    public void ComboboxField_FollowsTheTheme()
+    {
+        MauiTestApplication.Create();
+
+        var combobox = Show(new ComboboxField()).FindByName<Picker>("_Combobox");
+
+        AssertThat.AreEqual(LightText, combobox.TextColor, "Wrong text color in the light theme.");
+
+        BendayTheme.Apply(BendayTheme.Dark);
+
+        AssertThat.AreEqual(DarkText, combobox.TextColor, "Wrong text color in the dark theme.");
+        AssertThat.AreEqual(DarkField, combobox.BackgroundColor, "Wrong field color in the dark theme.");
+    }
+
+    [Fact]
+    public void LabelField_FollowsTheTheme()
+    {
+        MauiTestApplication.Create();
+
+        var value = Show(new LabelField()).FindByName<Label>("_Value");
+
+        AssertThat.AreEqual(LightText, value.TextColor, "Wrong text color in the light theme.");
+
+        BendayTheme.Apply(BendayTheme.Dark);
+
+        AssertThat.AreEqual(DarkText, value.TextColor, "Wrong text color in the dark theme.");
+    }
+
+    [Fact]
+    public void ValidationMessage_ShowsOnlyWhenTheFieldIsInvalid()
+    {
+        MauiTestApplication.Create();
+
+        var field = new ViewModelField<string>("value");
+        var control = Show(new TextboxField());
+        control.BindingContext = field;
+
+        var message = ((Grid)control.Content).Children.OfType<Label>().Single(x => x != control.FindByName<Label>("_Label"));
+
+        AssertThat.IsFalse(message.IsVisible, "A valid field should not show a validation message.");
+
+        field.ValidationMessage = "Required";
+        field.IsValid = false;
+
+        AssertThat.IsTrue(message.IsVisible, "An invalid field should show its validation message.");
+        AssertThat.AreEqual("Required", message.Text, "Wrong validation message.");
+        AssertThat.AreEqual(Color.FromArgb("#B3261E"), message.TextColor, "Wrong color for the message.");
+    }
+
+    [Fact]
+    public void ApplicationStyle_ReplacesTheBuiltInOne()
+    {
+        var application = MauiTestApplication.Create();
+        var own = new Style(typeof(Label));
+        own.Setters.Add(new Setter { Property = Label.TextColorProperty, Value = Colors.Purple });
+        application.Resources["FieldLabelStyle"] = own;
+
+        var label = Show(new TextboxField()).FindByName<Label>("_Label");
+
+        AssertThat.AreEqual(Colors.Purple, label.TextColor, "The application's style should be used.");
+    }
+
+    [Fact]
+    public void AppXamlFromVersion3_StillWorks()
+    {
+        // LegacyApp.xaml merges Styles/Styles.xaml and declares the converters itself,
+        // which is what an app had to do before 4.0
+        DispatcherProviderForLegacyApp();
+        var application = new LegacyApp();
+        Application.Current = application;
+        application.UserAppTheme = AppTheme.Light;
+        BendayTheme.Apply(BendayTheme.System);
+
+        var control = Show(new TextboxField());
+        var label = control.FindByName<Label>("_Label");
+
+        AssertThat.AreEqual(LightMuted, label.TextColor, "The control should be themed.");
+
+        BendayTheme.Apply(BendayTheme.Dark);
+
+        AssertThat.AreEqual(DarkMuted, label.TextColor, "The control should follow the theme.");
+    }
+
+    private static void DispatcherProviderForLegacyApp()
+    {
+        Microsoft.Maui.Dispatching.DispatcherProvider.SetCurrent(
+            new MauiTestApplication.ImmediateDispatcherProvider());
+    }
+}

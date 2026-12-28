@@ -20,6 +20,9 @@ public partial class ListboxField : ContentView, ILabeledField
 {
     public ListboxField()
     {
+        // the styles and converters this control's XAML looks up
+        BendayTheme.EnsureInitialized();
+
         InitializeComponent();
     }
 

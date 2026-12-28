@@ -22,6 +22,9 @@ public partial class ComboboxField : ContentView, ILabeledField
 {
     public ComboboxField()
     {
+        // the styles and converters this control's XAML looks up
+        BendayTheme.EnsureInitialized();
+
         InitializeComponent();
     }
 

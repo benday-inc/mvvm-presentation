@@ -27,12 +27,12 @@
             x:Name="_Label"
             Text="LABEL TEXT"
             IsEnabled="{Binding IsEnabled}"
-            Style="{StaticResource FieldLabelStyle}" />
+            Style="{DynamicResource FieldLabelStyle}" />
 
         <Label
             Grid.Row="1"
             Text="{Binding ValidationMessage}"
-            Style="{StaticResource FieldErrorStyle}"
+            Style="{DynamicResource FieldErrorStyle}"
             IsVisible="{Binding IsValid, Converter={StaticResource NotVisibilityValueConverterInstance}}"
             Margin="4" />
 
@@ -60,16 +60,16 @@
         a replacement control: https://github.com/benday-inc/MauiPickerBug
         -->
         <Picker
+            x:Name="_Combobox"
             Grid.Row="2"
             IsEnabled="{Binding IsEnabled}"
             ItemsSource="{Binding Items}"
-            SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+            Style="{DynamicResource FieldPickerStyle}">
 
         </Picker>
 
         <!-- 
-        
-	Style="{StaticResource FieldPickerStyle}"
         
         <ComboBox
         ItemsSource="{Binding Items}"

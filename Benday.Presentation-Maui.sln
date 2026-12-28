@@ -30,6 +30,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Benday.Presentation.DemoApp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Benday.Presentation.Core", "Benday.Presentation.Core\Benday.Presentation.Core.csproj", "{69979974-9F5D-4CF6-B2B4-8C815BF0340D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Benday.Presentation.Maui.UnitTests", "Benday.Presentation.Maui.UnitTests\Benday.Presentation.Maui.UnitTests.csproj", "{843D1EB0-5FC5-4F25-98EA-28806FF75D20}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -218,6 +220,30 @@ Global
 		{69979974-9F5D-4CF6-B2B4-8C815BF0340D}.Release|x64.Build.0 = Release|Any CPU
 		{69979974-9F5D-4CF6-B2B4-8C815BF0340D}.Release|x86.ActiveCfg = Release|Any CPU
 		{69979974-9F5D-4CF6-B2B4-8C815BF0340D}.Release|x86.Build.0 = Release|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug|x64.Build.0 = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug|x86.Build.0 = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug-nuget-pkgs|Any CPU.ActiveCfg = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug-nuget-pkgs|Any CPU.Build.0 = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug-nuget-pkgs|x64.ActiveCfg = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug-nuget-pkgs|x64.Build.0 = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug-nuget-pkgs|x86.ActiveCfg = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Debug-nuget-pkgs|x86.Build.0 = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.debug-only-nuget|Any CPU.ActiveCfg = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.debug-only-nuget|Any CPU.Build.0 = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.debug-only-nuget|x64.ActiveCfg = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.debug-only-nuget|x64.Build.0 = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.debug-only-nuget|x86.ActiveCfg = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.debug-only-nuget|x86.Build.0 = Debug|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Release|Any CPU.Build.0 = Release|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Release|x64.ActiveCfg = Release|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Release|x64.Build.0 = Release|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Release|x86.ActiveCfg = Release|Any CPU
+		{843D1EB0-5FC5-4F25-98EA-28806FF75D20}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
