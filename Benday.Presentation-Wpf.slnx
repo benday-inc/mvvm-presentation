@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Benday.Presentation.Core/Benday.Presentation.Core.csproj" />
+  <Project Path="Benday.Presentation.DemoApp.Api/Benday.Presentation.DemoApp.Api.csproj" />
+  <Project Path="Benday.Presentation.DemoApp.UnitTests/Benday.Presentation.DemoApp.UnitTests.csproj" />
+  <Project Path="Benday.Presentation.UnitTests/Benday.Presentation.UnitTests.csproj" />
+  <Project Path="Benday.Presentation.Wpf.DemoApp/Benday.Presentation.Wpf.DemoApp.csproj" />
+  <Project Path="Benday.Presentation.Wpf.UnitTests/Benday.Presentation.Wpf.UnitTests.csproj" />
+  <Project Path="Benday.Presentation.Wpf/Benday.Presentation.Wpf.csproj" />
+</Solution>
