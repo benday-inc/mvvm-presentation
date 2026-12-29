@@ -70,23 +70,30 @@ Do not set `SelectionMode="None"` and handle taps by hand: that loses keyboard s
 
 ## Results
 
-Fill this in.
+Run 2026-12-29 on Windows 11 ARM64 at 200% scaling, at `3cee4e9`. The demo was the `net11.0-windows10.0.19041.0` build. Rows were clicked, hovered and driven from the keyboard with real input; the action buttons were pressed through UI Automation.
 
 | # | Result | Notes |
 | --- | --- | --- |
-| Build | | |
-| Tests | | |
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
-| 6 | | |
-| 7 | | |
-| 8 | | |
-| 9 | | |
-| 10 | | |
+| Build | Pass | 0 errors, 0 warnings, with `--no-incremental`. Both Windows targets of `Benday.Presentation` and `Benday.Presentation.Controls` built, and the demo's `net11.0-windows10.0.19041.0`. |
+| Tests | Pass | 56 passed on net10.0 and 56 on net11.0. |
+| 1 | Pass, with one small thing | A clicked row is highlighted once: no accent bar, no border, no second background. But the first row selected in each list is about 4% darker than any row selected after it; see below. |
+| 2 | Pass | No hover color and no pressed color in either theme. |
+| 3 | Pass | The highlight moves to the next item. |
+| 4 | Pass | Rows, text, dividers and the highlight all change. After the selection moves, the row that was selected has the new theme's normal row color. |
+| 5 | Pass | Both lists are dimmed and a click does not change the selection; clicking works again after toggling back. In the dark theme the disabled row text is almost unreadable, which is the known "disabled text in dark is very faint" item, not new. |
+| 6 | Pass | Both lists hide, and come back at full height. Both show the validation message. |
+| 7 | Pass | Each list is seven rows tall, with no scrollbar inside it and no empty area under it. The page scrolls. |
+| 8 | Pass | Rows are 44 high (88 pixels at 200%) with a one-unit line between them. |
+| 9 | Works, with an extra tab stop | The arrow keys move the selection. Tab stops twice per list: first on the list as a whole (a focus rectangle around all seven rows, where the arrow keys do nothing), then on the selected row. Not changed. |
+| 10 | Pass, truncation not seen | At 400 wide and at full width the rows fill the card. The demo's item text is shorter than a row at every width the page lays out, so the ellipsis never came up; below about 300 wide the page itself is clipped at the right edge instead of shrinking. |
+
+The darker first row: the row that is selected when a list first appears (and, in a list that starts with nothing selected, the first row the user selects) measures about 206, 205, 200 in the light theme. Any row selected after that measures about 214, 214, 206, which is `BendayDividerColor` (`#D8D5D0`). Those are read from JPEG screenshots, so they are a few units off. The difference matches WinUI's `ListViewItemBackgroundSelected` (`#09000000`) laid over the row. It goes away for good as soon as the selection changes. It is hard to see without the two side by side.
 
 Changes made, with commit ids:
 
+None to the controls. One fix was tried for the darker first row and taken out again: setting `ListViewItemBackgroundSelected`, `...SelectedPointerOver` and `...SelectedPressed` to a transparent brush in the platform list's `Resources`, from the CollectionView's `HandlerChanged` (step 2 under "If WinUI draws its own selection"). The first row measured the same with it in.
+
 Questions for Ben:
+
+1. Is the darker first row worth more time? It is a 4% difference on one row until the selection first changes. The next things to try would be step 1 above (a `Transparent` background in the `Selected` state, then check 4 again) and finding out which WinUI layer the tint really is.
+2. Should the list take one tab stop and not two? On Windows that most likely means `IsTabStop = false` on the platform list, in Windows-only code.
