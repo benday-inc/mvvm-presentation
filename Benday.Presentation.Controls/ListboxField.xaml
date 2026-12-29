@@ -48,6 +48,18 @@
             selection, from the item's IsSelected, because the platform's row colors do
             not follow BendayTheme.Apply(...) while the app is running.
             -->
+            <!-- a disabled list keeps its colors, so it is dimmed to show that it is disabled -->
+            <ListView.Triggers>
+                <DataTrigger
+                    TargetType="ListView"
+                    Binding="{Binding IsEnabled}"
+                    Value="False">
+                    <Setter
+                        Property="Opacity"
+                        Value="0.5" />
+                </DataTrigger>
+            </ListView.Triggers>
+
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <ViewCell>
@@ -61,7 +73,8 @@
                                 Margin="12,0"
                                 Text="{Binding .}"
                                 TextColor="{DynamicResource BendayTextColor}"
-                                FontSize="{DynamicResource BendayFontSizeBody}"
+                                FontSize="{DynamicResource LabelFontSize}"
+                                LineBreakMode="TailTruncation"
                                 VerticalOptions="Center" />
                         </Grid>
                     </ViewCell>

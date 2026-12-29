@@ -15,7 +15,7 @@ namespace Benday.Presentation.Controls;
 /// <summary>
 /// Control for displaying only a label.
 /// </summary>
-public partial class LabelField : ContentView
+public partial class LabelField : ContentView, ILabeledField
 {
     public LabelField()
     {

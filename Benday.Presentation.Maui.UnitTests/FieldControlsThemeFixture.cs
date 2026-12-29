@@ -138,6 +138,28 @@ public class FieldControlsThemeFixture
     }
 
     [Fact]
+    public void ListboxField_IsDimmedWhenDisabled()
+    {
+        MauiTestApplication.Create();
+
+        var field = new SingleSelectListViewModel(new[] { new SelectableItem(true, "One") });
+        var control = Show(new ListboxField());
+        control.BindingContext = field;
+        var listbox = control.FindByName<ListView>("_Listbox");
+
+        AssertThat.AreEqual(1d, listbox.Opacity, "An enabled list should not be dimmed.");
+
+        field.IsEnabled = false;
+
+        AssertThat.IsFalse(listbox.IsEnabled, "The list should be disabled.");
+        AssertThat.AreEqual(0.5d, listbox.Opacity, "A disabled list should be dimmed.");
+
+        field.IsEnabled = true;
+
+        AssertThat.AreEqual(1d, listbox.Opacity, "The list should not stay dimmed.");
+    }
+
+    [Fact]
     public void ListboxField_RowThatWasSelectedStillFollowsTheTheme()
     {
         MauiTestApplication.Create();
@@ -173,6 +195,30 @@ public class FieldControlsThemeFixture
         BendayTheme.Apply(BendayTheme.Dark);
 
         AssertThat.AreEqual(DarkText, value.TextColor, "Wrong text color in the dark theme.");
+    }
+
+    [Fact]
+    public void LabelText_SetAsItIsFromXaml_ShowsOnEveryControl()
+    {
+        MauiTestApplication.Create();
+
+        // XAML sets the bindable property and does not go through the LabelText setter
+        var controls = new (ContentView Control, BindableProperty Property)[]
+        {
+            (new TextboxField(), TextboxField.LabelTextProperty),
+            (new TextEditorField(), TextEditorField.LabelTextProperty),
+            (new ComboboxField(), ComboboxField.LabelTextProperty),
+            (new ListboxField(), ListboxField.LabelTextProperty),
+            (new LabelField(), LabelField.LabelTextProperty)
+        };
+
+        foreach (var (control, property) in controls)
+        {
+            control.SetValue(property, "First Name");
+
+            AssertThat.AreEqual("First Name", control.FindByName<Label>("_Label").Text,
+                $"{control.GetType().Name} should show its label text.");
+        }
     }
 
     [Fact]

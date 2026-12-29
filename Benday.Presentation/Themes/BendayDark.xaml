@@ -21,8 +21,8 @@
     <Color x:Key="BendayMutedTextColor">#9DAABC</Color>
     <Color x:Key="BendayErrorTextColor">#FF8A80</Color>
     <Color x:Key="BendayDividerColor">#2C3F62</Color>
-    <Color x:Key="BendayPrimaryButtonBackgroundColor">#EFAD00</Color>
-    <Color x:Key="BendayPrimaryButtonTextColor">#16233A</Color>
+    <Color x:Key="BendayPrimaryButtonBackgroundColor">#0072BB</Color>
+    <Color x:Key="BendayPrimaryButtonTextColor">#FFFFFF</Color>
     <Color x:Key="BendayAccentColor">#EFAD00</Color>
     <Color x:Key="BendayOverlayColor">#80000000</Color>
 

@@ -125,46 +125,4 @@ public class SingleSelectListViewModel : SelectableCollectionViewModel<ISelectab
     {
         SelectedItem = GetByValue(Items, value.ToString());
     }
-
-    private const string IsVisiblePropertyName = "IsVisible";
-
-    private bool _IsVisible;
-    /// <summary>
-    /// Gets or sets the IsVisible property. This observable property.
-    /// </summary>
-    public bool IsVisible
-    {
-        get
-        {
-            return _IsVisible;
-        }
-        set
-        {
-            _IsVisible = value;
-            RaisePropertyChanged(IsVisiblePropertyName);
-        }
-    }
-
-    private const string ValidationMessagePropertyName = "ValidationMessage";
-
-    private string _ValidationMessage = string.Empty;
-    /// <summary>
-    /// Gets or sets the ValidationMessage property. This observable property.
-    /// NOTE: this class does not do any validation logic on its own.  It is up to the consumer to set this value.
-    /// </summary>
-    public string ValidationMessage
-    {
-        get
-        {
-            return _ValidationMessage;
-        }
-        set
-        {
-            _ValidationMessage = value;
-            RaisePropertyChanged(ValidationMessagePropertyName);
-        }
-    }
-
 }
-
-

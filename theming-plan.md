@@ -49,8 +49,8 @@ All keys start with `Benday` so they cannot collide with an app's own keys. Colo
 | `BendayMutedTextColor` | `#6B665E` warm gray | `#9DAABC` |
 | `BendayErrorTextColor` | `#B3261E` | `#FF8A80` |
 | `BendayDividerColor` | `#D8D5D0` light border | `#2C3F62` slate |
-| `BendayPrimaryButtonBackgroundColor` | `#16233A` navy | `#EFAD00` amber |
-| `BendayPrimaryButtonTextColor` | `#FFFFFF` | `#16233A` navy |
+| `BendayPrimaryButtonBackgroundColor` | `#0072BB` blue | `#0072BB` blue |
+| `BendayPrimaryButtonTextColor` | `#FFFFFF` | `#FFFFFF` |
 | `BendayAccentColor` (decoration only) | `#EFAD00` amber | `#EFAD00` amber |
 | `BendayOverlayColor` (behind the message box) | navy at 40% | black at 50% |
 
@@ -76,7 +76,7 @@ Contrast, computed from the hex values:
 | Error text on field, light / dark | 6.5 / 6.2 |
 | Focus border on field, light / dark | 5.1 / 7.9 |
 | Muted text on disabled field, light / dark | 4.6 / 7.4 |
-| Primary button text, light / dark | 15.7 / 8.0 |
+| Primary button text, light / dark | 5.1 / 5.1 |
 | Amber on paper | 1.75, decoration only |
 
 A unit test will compute these from the theme dictionaries, so a later palette change that breaks contrast fails the build.
@@ -210,6 +210,11 @@ Each phase ends in a pull request you can review on its own. `<TheVersion>` stay
 6. **Release.** READMEs (the known-issue note becomes "fixed in 4.0"), docfx, release notes, bump all four packages.
 
 Phases 1 and 3 do not depend on device checks. Phases 2 and 4 do.
+
+Held for later (Ben, 2026-12-29), not in any phase yet:
+
+- **A status pill** like the ones in the MAUI demo's status row. Try it in phase 2 as a second look for `LabelField` before adding a sixth control; it needs that phase's `Border` wrapper and visual states.
+- **A `BendayShellStyle`** next to `BendayPageStyle`, for the navy title bar and themed tab bar the demo sets on its own Shell style. Not a title bar control: on MAUI the bar belongs to Shell or `NavigationPage`.
 
 ## Version
 
