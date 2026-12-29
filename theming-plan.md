@@ -189,7 +189,8 @@ If decision 2 is "in 4.0":
 - `FieldTextboxStyle` and the others get control templates with the same four states, using triggers on focus, `IsEnabled` and the view model's `IsValid`. The controls already use `DynamicResource`, so no control changes are needed for switching.
 - `FieldControlBase` keeps loading the defaults when the app has not defined `FieldLabelStyle`.
 - A `ThemedMessageManager` as a styled window. `MessageBoxMessageManager` stays.
-- The WPF demo gets a theme switch.
+- The WPF demo gets a theme switch, as a dropdown and not the MAUI demo's toggle button (Ben, 2026-12-29). The choices are Light and Dark, since WPF cannot follow the system; a System choice joins them if the WPF `BendayTheme` ever supports it. The demo also gets a Theme status pill like the MAUI one.
+- The WPF demo already has the MAUI demo's layout (cards, wrapping action buttons, status pills). Its page, card and pill colors are hardcoded in `MainWindow.xaml`, copied from the MAUI light theme; they become theme resources in this phase, and the demo's buttons take `BendayPrimaryButtonStyle`.
 
 ## Tests
 
