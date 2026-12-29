@@ -84,16 +84,17 @@ Run 2026-12-29 on Windows 11 ARM64 at 200% scaling, at `3cee4e9`. The demo was t
 | 6 | Pass | Both lists hide, and come back at full height. Both show the validation message. |
 | 7 | Pass | Each list is seven rows tall, with no scrollbar inside it and no empty area under it. The page scrolls. |
 | 8 | Pass | Rows are 44 high (88 pixels at 200%) with a one-unit line between them. |
-| 9 | Works, with an extra tab stop | The arrow keys move the selection. Tab stops twice per list: first on the list as a whole (a focus rectangle around all seven rows, where the arrow keys do nothing), then on the selected row. Not changed. |
+| 9 | Pass, after a fix | The arrow keys move the selection. Tab forward went straight to a row, but Shift+Tab from a row stopped on the list as a whole (a focus rectangle around all seven rows, where the arrow keys do nothing) before leaving it. Fixed; see below. Tab lands on the first row of a list, not its selected row; not changed. |
 | 10 | Pass, truncation not seen | At 400 wide and at full width the rows fill the card. The demo's item text is shorter than a row at every width the page lays out, so the ellipsis never came up; below about 300 wide the page itself is clipped at the right edge instead of shrinking. |
 
 The darker first row: the row that is selected when a list first appears (and, in a list that starts with nothing selected, the first row the user selects) measures about 206, 205, 200 in the light theme. Any row selected after that measures about 214, 214, 206, which is `BendayDividerColor` (`#D8D5D0`). Those are read from JPEG screenshots, so they are a few units off. The difference matches WinUI's `ListViewItemBackgroundSelected` (`#09000000`) laid over the row. It goes away for good as soon as the selection changes. It is hard to see without the two side by side.
 
 Changes made, with commit ids:
 
-None to the controls. One fix was tried for the darker first row and taken out again: setting `ListViewItemBackgroundSelected`, `...SelectedPointerOver` and `...SelectedPressed` to a transparent brush in the platform list's `Resources`, from the CollectionView's `HandlerChanged` (step 2 under "If WinUI draws its own selection"). The first row measured the same with it in.
+The extra tab stop (Ben asked for this one). On Windows the CollectionView's platform view is `MauiItemsView`, a WinUI `ItemsView`, which is a tab stop itself and hands focus on to a row when Tab reaches it going forward, but keeps it going backward. `ListboxField.xaml.cs` now has Windows-only code (`#if WINDOWS`) that listens to the platform list's `GettingFocus`: when focus arrives on the list, going backward, from one of its own rows, it moves focus on to the previous control. Checked in the demo with real keys: Tab, Tab, Tab from the Notes field reaches the combobox, the first list and the second list; Shift+Tab goes back through the first list to the combobox, one stop each; the arrow keys work at every stop. Setting `IsTabStop = false` on the platform list does not work: the list turns it back on after it loads, and holding it at false with a property-changed callback crashes the app on the first Tab.
+
+Nothing else in the controls changed. One fix was tried for the darker first row and taken out again: setting `ListViewItemBackgroundSelected`, `...SelectedPointerOver` and `...SelectedPressed` to a transparent brush in the platform list's `Resources`, from the CollectionView's `HandlerChanged` (step 2 under "If WinUI draws its own selection"). The first row measured the same with it in.
 
 Questions for Ben:
 
 1. Is the darker first row worth more time? It is a 4% difference on one row until the selection first changes. The next things to try would be step 1 above (a `Transparent` background in the `Selected` state, then check 4 again) and finding out which WinUI layer the tint really is.
-2. Should the list take one tab stop and not two? On Windows that most likely means `IsTabStop = false` on the platform list, in Windows-only code.
