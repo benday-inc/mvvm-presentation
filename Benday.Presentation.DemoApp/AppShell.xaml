@@ -17,7 +17,7 @@
             Title="Controls Demo"
             Icon="controls.png">
             <ShellContent
-                Title="Maui Controls &amp; ViewModel Sample"
+                Title="Benday.Presentation Controls"
                 ContentTemplate="{DataTemplate local:MainPage}"
                 Route="MainPage" />
         </Tab>
