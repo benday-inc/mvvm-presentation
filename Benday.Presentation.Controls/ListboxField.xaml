@@ -38,7 +38,35 @@
             Grid.Row="2"
             IsEnabled="{Binding IsEnabled}"
             ItemsSource="{Binding Items}"
-            SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+            BackgroundColor="{DynamicResource BendayFieldBackgroundColor}"
+            SeparatorColor="{DynamicResource BendayDividerColor}">
+
+            <!--
+            The colors are set here and not in a FieldListStyle: that key waits for the
+            move to CollectionView. Each row draws its own background and its own
+            selection, from the item's IsSelected, because the platform's row colors do
+            not follow BendayTheme.Apply(...) while the app is running.
+            -->
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid
+                            BackgroundColor="{DynamicResource BendayFieldBackgroundColor}">
+                            <!-- not a trigger: a trigger's setter stops following the theme once it is undone -->
+                            <BoxView
+                                Color="{DynamicResource BendayDividerColor}"
+                                IsVisible="{Binding IsSelected}" />
+                            <Label
+                                Margin="12,0"
+                                Text="{Binding .}"
+                                TextColor="{DynamicResource BendayTextColor}"
+                                FontSize="{DynamicResource BendayFontSizeBody}"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
 
         </ListView>
 

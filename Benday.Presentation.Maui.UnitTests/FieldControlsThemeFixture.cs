@@ -94,6 +94,74 @@ public class FieldControlsThemeFixture
     }
 
     [Fact]
+    public void ListboxField_FollowsTheTheme()
+    {
+        MauiTestApplication.Create();
+
+        var control = Show(new ListboxField());
+        control.BindingContext = new SingleSelectListViewModel(new[] { new SelectableItem(true, "One") });
+        var row = ListboxRow(control, 0);
+        var text = row.Children.OfType<Label>().Single();
+        var selection = row.Children.OfType<BoxView>().Single();
+
+        AssertThat.AreEqual("One", text.Text, "The row should show the item's text.");
+        AssertThat.AreEqual(LightText, text.TextColor, "Wrong row text color in the light theme.");
+        AssertThat.AreEqual(LightField, row.BackgroundColor, "Wrong row color in the light theme.");
+        AssertThat.AreEqual(Color.FromArgb("#D8D5D0"), selection.Color, "Wrong selection color in the light theme.");
+
+        BendayTheme.Apply(BendayTheme.Dark);
+
+        AssertThat.AreEqual(DarkText, text.TextColor, "Wrong row text color in the dark theme.");
+        AssertThat.AreEqual(DarkField, row.BackgroundColor, "Wrong row color in the dark theme.");
+        AssertThat.AreEqual(Color.FromArgb("#2C3F62"), selection.Color, "Wrong selection color in the dark theme.");
+    }
+
+    [Fact]
+    public void ListboxField_RowFollowsTheSelection()
+    {
+        MauiTestApplication.Create();
+
+        var first = new SelectableItem(true, "One");
+        var second = new SelectableItem(false, "Two");
+        var control = Show(new ListboxField());
+        control.BindingContext = new SingleSelectListViewModel(new[] { first, second });
+        var firstSelection = ListboxRow(control, 0).Children.OfType<BoxView>().Single();
+        var secondSelection = ListboxRow(control, 1).Children.OfType<BoxView>().Single();
+
+        AssertThat.IsTrue(firstSelection.IsVisible, "The first row should look selected.");
+        AssertThat.IsFalse(secondSelection.IsVisible, "The second row should not look selected.");
+
+        second.IsSelected = true;
+
+        AssertThat.IsFalse(firstSelection.IsVisible, "The first row should no longer look selected.");
+        AssertThat.IsTrue(secondSelection.IsVisible, "The second row should look selected.");
+    }
+
+    [Fact]
+    public void ListboxField_RowThatWasSelectedStillFollowsTheTheme()
+    {
+        MauiTestApplication.Create();
+
+        var first = new SelectableItem(true, "One");
+        var second = new SelectableItem(false, "Two");
+        var control = Show(new ListboxField());
+        control.BindingContext = new SingleSelectListViewModel(new[] { first, second });
+        var row = ListboxRow(control, 0);
+
+        BendayTheme.Apply(BendayTheme.Dark);
+        second.IsSelected = true;
+
+        AssertThat.AreEqual(DarkField, row.BackgroundColor, "A row that is no longer selected should have the dark row color.");
+    }
+
+    private static Grid ListboxRow(ListboxField control, int index)
+    {
+        var listbox = control.FindByName<ListView>("_Listbox");
+
+        return (Grid)((ViewCell)listbox.TemplatedItems[index]).View;
+    }
+
+    [Fact]
     public void LabelField_FollowsTheTheme()
     {
         MauiTestApplication.Create();
