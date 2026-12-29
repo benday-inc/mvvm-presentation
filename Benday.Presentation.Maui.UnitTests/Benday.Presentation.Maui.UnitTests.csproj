@@ -4,7 +4,7 @@
   Tests for the .NET MAUI packages. They create the real controls and resource
   dictionaries on plain .NET, with no device and no platform handlers.
   Building this project needs the MAUI workload, so it is in
-  Benday.Presentation-Maui.sln and not in Benday.Presentation-Wpf.sln.
+  Benday.Presentation-Maui.slnx and not in Benday.Presentation-Wpf.slnx.
   -->
 
   <PropertyGroup>

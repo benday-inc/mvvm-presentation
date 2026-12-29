@@ -44,13 +44,13 @@ jobs:
           dotnet-version: 11.0.x
 
       - name: Restore
-        run: dotnet restore Benday.Presentation-Wpf.sln
+        run: dotnet restore Benday.Presentation-Wpf.slnx
 
       - name: Build (Release)
-        run: dotnet build Benday.Presentation-Wpf.sln --configuration Release --no-restore
+        run: dotnet build Benday.Presentation-Wpf.slnx --configuration Release --no-restore
 
       - name: Run Tests (Release)
-        run: dotnet test --solution Benday.Presentation-Wpf.sln --configuration Release --no-build
+        run: dotnet test --solution Benday.Presentation-Wpf.slnx --configuration Release --no-build
 
       - name: Pack Benday.Presentation.Core
         run: dotnet pack Benday.Presentation.Core/Benday.Presentation.Core.csproj --no-build --configuration Release --output ./artifacts

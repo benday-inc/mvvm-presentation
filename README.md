@@ -198,9 +198,9 @@ Two demo apps show every control over the same `MainPageViewModel` (in **Benday.
 ## Building
 
 ```bash
-dotnet build Benday.Presentation-Wpf.sln     # Core, WPF, WPF demo, all tests (no MAUI workload needed)
-dotnet build Benday.Presentation-Maui.sln    # Core, MAUI packages, MAUI demo (needs the MAUI workload)
-dotnet test --solution Benday.Presentation-Wpf.sln
+dotnet build Benday.Presentation-Wpf.slnx     # Core, WPF, WPF demo, all tests (no MAUI workload needed)
+dotnet build Benday.Presentation-Maui.slnx    # Core, MAUI packages, MAUI demo (needs the MAUI workload)
+dotnet test --solution Benday.Presentation-Wpf.slnx
 ```
 
 Pull requests and pushes to `master` are built and tested by GitHub Actions

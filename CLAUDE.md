@@ -38,14 +38,14 @@ There are two solutions because MAUI needs a workload and WPF needs Windows.
 
 ```bash
 # Core, WPF, the WPF demo and every test project. No MAUI workload needed.
-dotnet build Benday.Presentation-Wpf.sln
+dotnet build Benday.Presentation-Wpf.slnx
 
 # Core, the MAUI packages and the MAUI demo. Needs the MAUI workload.
-dotnet build Benday.Presentation-Maui.sln
+dotnet build Benday.Presentation-Maui.slnx
 
 # Tests run on Microsoft.Testing.Platform (see global.json), so it is
 # --project / --solution, not a bare path
-dotnet test --solution Benday.Presentation-Wpf.sln
+dotnet test --solution Benday.Presentation-Wpf.slnx
 dotnet test --project Benday.Presentation.UnitTests/Benday.Presentation.UnitTests.csproj
 
 # The MAUI tests (needs the MAUI workload; they run without a device)
@@ -213,7 +213,7 @@ package csproj sets it once, as `<TheVersion>` (`Version` and
 pushes to `master` (changes only under `docs/` or `docfx_project/` don't
 trigger it):
 
-- `core-and-wpf` (Windows): builds `Benday.Presentation-Wpf.sln` in Release,
+- `core-and-wpf` (Windows): builds `Benday.Presentation-Wpf.slnx` in Release,
   runs every test project, packs Core and Wpf.
 - `maui` (Windows): installs the MAUI workload, builds
   `Benday.Presentation.Controls` (and with it `Benday.Presentation` and

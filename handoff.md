@@ -47,14 +47,14 @@ Run these in order and fix what they turn up.
 1. **Build and test the WPF solution.** This also covers the Core change.
 
    ```bash
-   dotnet build Benday.Presentation-Wpf.sln
-   dotnet test --solution Benday.Presentation-Wpf.sln
+   dotnet build Benday.Presentation-Wpf.slnx
+   dotnet test --solution Benday.Presentation-Wpf.slnx
    ```
 
 2. **Build the MAUI solution.** The Windows targets (`net10.0-windows10.0.19041.0`, `net11.0-windows10.0.19041.0`) only exist on Windows, so this is their first build. It also builds the iOS, Mac Catalyst and Android targets, which need the `maui` workload; if a workload is missing, `dotnet workload restore` installs it.
 
    ```bash
-   dotnet build Benday.Presentation-Maui.sln
+   dotnet build Benday.Presentation-Maui.slnx
    ```
 
 3. **Run the MAUI tests.**
