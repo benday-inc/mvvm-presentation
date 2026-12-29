@@ -1,5 +1,6 @@
 {
     "dotnetMaui.android.sdkDirectory": "/Users/benday/Library/Android/sdk",
     "dotnetMaui.android.javaHome": "/Users/benday/jdks/jdk-17.0.13+11/Contents/Home",
-    "java.jdt.ls.java.home": "/Users/benday/jdks/jdk-17.0.13+11/Contents/Home"
+    "java.jdt.ls.java.home": "/Users/benday/jdks/jdk-17.0.13+11/Contents/Home",
+    "dotnet.defaultSolution": "Benday.Presentation-Maui.slnx"
 }
