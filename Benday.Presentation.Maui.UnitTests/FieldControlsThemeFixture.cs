@@ -102,7 +102,7 @@ public class FieldControlsThemeFixture
         control.BindingContext = new SingleSelectListViewModel(new[] { new SelectableItem(true, "One") });
         var row = ListboxRow(control, 0);
         var text = row.Children.OfType<Label>().Single();
-        var selection = row.Children.OfType<BoxView>().Single();
+        var selection = SelectionOf(row);
 
         AssertThat.AreEqual("One", text.Text, "The row should show the item's text.");
         AssertThat.AreEqual(LightText, text.TextColor, "Wrong row text color in the light theme.");
@@ -125,8 +125,8 @@ public class FieldControlsThemeFixture
         var second = new SelectableItem(false, "Two");
         var control = Show(new ListboxField());
         control.BindingContext = new SingleSelectListViewModel(new[] { first, second });
-        var firstSelection = ListboxRow(control, 0).Children.OfType<BoxView>().Single();
-        var secondSelection = ListboxRow(control, 1).Children.OfType<BoxView>().Single();
+        var firstSelection = SelectionOf(ListboxRow(control, 0));
+        var secondSelection = SelectionOf(ListboxRow(control, 1));
 
         AssertThat.IsTrue(firstSelection.IsVisible, "The first row should look selected.");
         AssertThat.IsFalse(secondSelection.IsVisible, "The second row should not look selected.");
@@ -145,7 +145,7 @@ public class FieldControlsThemeFixture
         var field = new SingleSelectListViewModel(new[] { new SelectableItem(true, "One") });
         var control = Show(new ListboxField());
         control.BindingContext = field;
-        var listbox = control.FindByName<ListView>("_Listbox");
+        var listbox = control.FindByName<CollectionView>("_Listbox");
 
         AssertThat.AreEqual(1d, listbox.Opacity, "An enabled list should not be dimmed.");
 
@@ -176,11 +176,22 @@ public class FieldControlsThemeFixture
         AssertThat.AreEqual(DarkField, row.BackgroundColor, "A row that is no longer selected should have the dark row color.");
     }
 
+    private static BoxView SelectionOf(Grid row)
+    {
+        // the first BoxView is the selection, the second is the line under the row
+        return row.Children.OfType<BoxView>().First();
+    }
+
     private static Grid ListboxRow(ListboxField control, int index)
     {
-        var listbox = control.FindByName<ListView>("_Listbox");
+        var listbox = control.FindByName<CollectionView>("_Listbox");
 
-        return (Grid)((ViewCell)listbox.TemplatedItems[index]).View;
+        // there is no platform here to make the rows, so make one the way the platform would
+        var row = (Grid)listbox.ItemTemplate.CreateContent();
+        row.BindingContext = listbox.ItemsSource.Cast<object>().ElementAt(index);
+        row.Parent = listbox;
+
+        return row;
     }
 
     [Fact]

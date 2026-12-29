@@ -9,7 +9,7 @@ Written 2026-12-27, updated 2026-12-28 (custom picker added). This is a plan for
   - Setup is `UseBendayPresentation()` only. `UseBendayControls()` comes with the handler work in phase 2.
   - The field controls load the theme themselves if the app has not, so an app that calls nothing still works.
   - The plain `net10.0` and `net11.0` targets on the Controls project and the MAUI test project moved up from phase 2, so phase 1 could be tested.
-  - `FieldListStyle` waits for the `CollectionView` change in phase 2.
+  - `FieldListStyle` waits for phase 2. `ListboxField` is already on `CollectionView` (2026-12-29).
 - Verified by 51 tests on .NET 10 and .NET 11, headless on Linux. Not verified: the look on any device, and the demo app, which cannot be built on Linux.
 
 ## What you get
@@ -29,7 +29,7 @@ Not included: other fully drawn controls or an anchored dropdown. The keyboard, 
 3. **Default look for existing apps.** I recommend the new look is the default in 4.0, since it is a major version and the point is to look good with no work. The old look would not be kept as a theme. Agree?
 4. **Light and dark.** I recommend the default follows the system setting, with an explicit override. Agree?
 5. **Font.** The library's styles name the font `OpenSansRegular`, which only exists if the app registers it (the MAUI template does). I recommend the tokens name no font by default, so text uses the platform font, and a theme can set one. Agree, or do you want a specific typeface shipped?
-6. **ListboxField.** It uses `ListView`, which MAUI has deprecated, and its selection highlight is hard to theme. I recommend moving it to `CollectionView` in 4.0. Agree?
+6. **ListboxField.** It uses `ListView`, which MAUI has deprecated, and its selection highlight is hard to theme. I recommend moving it to `CollectionView` in 4.0. **Done 2026-12-29:** Ben asked for it to clear the build's deprecation warnings. It is single-select, as the `ListView` was.
 7. **Picker on WPF.** The MAUI `ComboboxField` moves to our own picker (see "Picker" below). WPF's `ComboBox` has no bug and can be fully restyled, so I recommend the WPF `ComboboxField` keeps it. That is a deliberate exception to "keep the two UI layers in step". Agree?
 8. **Palette source.** The handoff's hex values were sampled from rendered slides. Can you confirm them from the SlideSpeaker renderer, or point me at it?
 
@@ -204,7 +204,7 @@ If decision 2 is "in 4.0":
 Each phase ends in a pull request you can review on its own. `<TheVersion>` stays at 3.0.0 until the last one, so merging the earlier ones to `master` publishes nothing.
 
 1. **Tokens and themes (MAUI).** Dictionaries, `UseBendayPresentation()`, `StaticResource` to `DynamicResource`, theme switching, contrast test, demo palette cleanup. No handler work.
-2. **Field border and states (MAUI).** `FieldControlBase`, `Border` wrappers, visual states, handler changes, the Controls test project. `ListView` to `CollectionView` if agreed.
+2. **Field border and states (MAUI).** `FieldControlBase`, `Border` wrappers, visual states, handler changes, the Controls test project. (`ListView` to `CollectionView` is already done.)
 3. **Themed message box (MAUI).**
 4. **`ModalPicker` and the new `ComboboxField` (MAUI).** After the message box, because it reuses the modal page.
 5. **WPF**, if decision 2 is "in 4.0".

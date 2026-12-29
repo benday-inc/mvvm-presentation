@@ -33,55 +33,72 @@
             Margin="4" />
 
 
-        <ListView
+        <CollectionView
             x:Name="_Listbox"
             Grid.Row="2"
             IsEnabled="{Binding IsEnabled}"
             ItemsSource="{Binding Items}"
+            SelectionMode="Single"
             SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
-            BackgroundColor="{DynamicResource BendayFieldBackgroundColor}"
-            SeparatorColor="{DynamicResource BendayDividerColor}">
+            BackgroundColor="{DynamicResource BendayFieldBackgroundColor}">
 
             <!--
-            The colors are set here and not in a FieldListStyle: that key waits for the
-            move to CollectionView. Each row draws its own background and its own
-            selection, from the item's IsSelected, because the platform's row colors do
-            not follow BendayTheme.Apply(...) while the app is running.
+            The colors are set here and not in a FieldListStyle yet. Each row draws its
+            own background and its own selection, from the item's IsSelected, because the
+            platform's row colors do not follow BendayTheme.Apply(...) while the app is
+            running.
             -->
             <!-- a disabled list keeps its colors, so it is dimmed to show that it is disabled -->
-            <ListView.Triggers>
+            <CollectionView.Triggers>
                 <DataTrigger
-                    TargetType="ListView"
+                    TargetType="CollectionView"
                     Binding="{Binding IsEnabled}"
                     Value="False">
                     <Setter
                         Property="Opacity"
                         Value="0.5" />
                 </DataTrigger>
-            </ListView.Triggers>
+            </CollectionView.Triggers>
 
-            <ListView.ItemTemplate>
+            <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <ViewCell>
-                        <Grid
-                            BackgroundColor="{DynamicResource BendayFieldBackgroundColor}">
-                            <!-- not a trigger: a trigger's setter stops following the theme once it is undone -->
-                            <BoxView
-                                Color="{DynamicResource BendayDividerColor}"
-                                IsVisible="{Binding IsSelected}" />
-                            <Label
-                                Margin="12,0"
-                                Text="{Binding .}"
-                                TextColor="{DynamicResource BendayTextColor}"
-                                FontSize="{DynamicResource LabelFontSize}"
-                                LineBreakMode="TailTruncation"
-                                VerticalOptions="Center" />
-                        </Grid>
-                    </ViewCell>
+                    <Grid
+                        MinimumHeightRequest="44"
+                        BackgroundColor="{DynamicResource BendayFieldBackgroundColor}">
+                        <!--
+                        The row covers the platform's own selection color. Both states
+                        are empty so that MAUI does not add its default one.
+                        -->
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup
+                                x:Name="CommonStates">
+                                <VisualState
+                                    x:Name="Normal" />
+                                <VisualState
+                                    x:Name="Selected" />
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <!-- not a trigger: a trigger's setter stops following the theme once it is undone -->
+                        <BoxView
+                            Color="{DynamicResource BendayDividerColor}"
+                            IsVisible="{Binding IsSelected}" />
+                        <Label
+                            Margin="12,0"
+                            Text="{Binding .}"
+                            TextColor="{DynamicResource BendayTextColor}"
+                            FontSize="{DynamicResource LabelFontSize}"
+                            LineBreakMode="TailTruncation"
+                            VerticalOptions="Center" />
+                        <!-- the line between rows -->
+                        <BoxView
+                            Color="{DynamicResource BendayDividerColor}"
+                            HeightRequest="1"
+                            VerticalOptions="End" />
+                    </Grid>
                 </DataTemplate>
-            </ListView.ItemTemplate>
+            </CollectionView.ItemTemplate>
 
-        </ListView>
+        </CollectionView>
 
 
 

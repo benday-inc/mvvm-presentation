@@ -17,7 +17,7 @@ CI has never run on this branch, because it only runs on pull requests. Ben has 
 
 Theming phase 1 (themes, `BendayTheme`, `UseBendayPresentation()`, the MAUI test project) was done in a Linux container. On 2026-12-29 it was checked on Ben's Mac and these went on top:
 
-1. **`ListboxField` rows are themed.** The `ListView` has an item template: each row draws its own background and text from the theme, and its own selection from the item's `IsSelected` (a `BoxView` shown when selected, colored `BendayDividerColor`). The template covers the platform's selection highlight, so the control's is the only one. A disabled list is dimmed to half opacity. Rows use `LabelFontSize` and truncate.
+1. **`ListboxField` is a `CollectionView` with themed rows.** It was a `ListView`, which MAUI has deprecated; the MAUI solution now builds with no warnings on the Mac. The list sizes to its rows, so give the field a `HeightRequest` for a long list. The item template: each row draws its own background and text from the theme, and its own selection from the item's `IsSelected` (a `BoxView` shown when selected, colored `BendayDividerColor`). The template covers the platform's selection highlight, so the control's is the only one. A disabled list is dimmed to half opacity. Rows use `LabelFontSize` and truncate.
 2. **`LabelField` shows its `LabelText`.** It did not implement `ILabeledField`, so a label set from XAML never arrived and it always showed "LABEL TEXT". This bug predates 4.0.
 3. **`TextboxField` and `TextEditorField` no longer hardcode a bold label.** The other three controls never did.
 4. **The primary button is blue.** `BendayPrimaryButtonBackgroundColor` is `#0072BB` with white text in both themes, in place of navy in light and amber in dark.
@@ -69,7 +69,7 @@ Run these in order and fix what they turn up.
    dotnet build Benday.Presentation.DemoApp -t:Run -f net11.0-windows10.0.19041.0
    ```
 
-   - The list rows: text and background in light and dark, and that the selected row is highlighted once, not twice. On iOS the row template hides the platform highlight; WinUI may draw its own as well.
+   - The list rows: text and background in light and dark, and that the selected row is highlighted once, not twice. On iOS and Mac Catalyst the row template hides the platform highlight; WinUI may draw its own as well (the list is a `CollectionView`, not yet run on Windows). Also check that clicking a row selects it and that a disabled list ignores clicks.
    - "Change Listbox Selection" moves the highlight, and a row that was selected goes back to the normal row color after the theme changes.
    - "Toggle Enabled" dims both lists and disables every field. "Toggle Visibility" hides every control, including the second listbox.
    - "Toggle Validation Errors" shows a message on every control, including the second listbox.
@@ -121,7 +121,7 @@ Run these in order and fix what they turn up.
 
 1. Go through the decisions in `theming-plan.md` with Ben.
 2. Ask Ben whether to open a pull request. It would be the first CI run.
-3. Phase 2: native borders, the `Border` wrapper, visual states, a MAUI `FieldControlBase`, `ListView` to `CollectionView`.
+3. Phase 2: native borders, the `Border` wrapper, visual states, a MAUI `FieldControlBase`.
 4. Phase 3: `ThemedMessageManager`. Phase 4: `ModalPicker`. Phase 5: WPF. Phase 6: release.
 
 ## Out of scope unless Ben asks
