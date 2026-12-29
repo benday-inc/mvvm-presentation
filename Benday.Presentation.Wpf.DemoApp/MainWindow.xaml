@@ -4,60 +4,155 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:PresentationControls="clr-namespace:Benday.Presentation.Wpf.Controls;assembly=Benday.Presentation.Wpf"
     Title="Benday.Presentation.Wpf Controls &amp; ViewModel Sample"
-    Width="900"
+    Width="1100"
     Height="820"
-    MinWidth="640"
+    MinWidth="480"
     MinHeight="480"
+    Background="#F3F1EC"
     WindowStartupLocation="CenterScreen">
     <!--
     The same demo as Benday.Presentation.DemoApp (.NET MAUI), over the same
-    MainPageViewModel. Each field control gets a whole field view model as its
-    DataContext and binds to Value / Items, IsVisible, IsEnabled, IsValid and
-    ValidationMessage on its own.
+    MainPageViewModel and with the same layout. Each field control gets a whole
+    field view model as its DataContext and binds to Value / Items, IsVisible,
+    IsEnabled, IsValid and ValidationMessage on its own.
+
+    The WPF package has no themes yet, so the colors here are the demo's own,
+    copied from the MAUI package's light theme.
     -->
-    <Grid Margin="12">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+    <Window.Resources>
+        <SolidColorBrush x:Key="DividerBrush" Color="#D8D5D0" />
+        <SolidColorBrush x:Key="TextBrush" Color="#16233A" />
+        <SolidColorBrush x:Key="MutedTextBrush" Color="#6B665E" />
 
-        <StackPanel Grid.Column="0" Margin="0,4,16,0">
-            <Button Content="View Model Summary" Command="{Binding ShowSummaryCommand}" />
-            <Button Content="Message Box" Command="{Binding ShowMessageCommand}" />
-            <Button Content="Async Command (2 seconds)" Command="{Binding SlowOperationCommand}" />
-            <Button Content="Error Message Box" Command="{Binding ShowErrorMessageCommand}" />
-            <Button Content="Change Combobox Selection" Command="{Binding ChangeComboboxSelectionCommand}" />
-            <Button Content="Change Listbox Selection" Command="{Binding ChangeListboxSelectionCommand}" />
-            <Button Content="Update Label Field" Command="{Binding UpdateLabelFieldCommand}" />
-            <Button Content="Toggle Validation Errors" Command="{Binding ToggleIsValidCommand}" />
-            <Button Content="Toggle Visibility" Command="{Binding ToggleVisibilityCommand}" />
-            <Button Content="Toggle Enabled" Command="{Binding ToggleEnabledCommand}" />
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+
+        <Style x:Key="CardTitleStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="4,0,4,4" />
+        </Style>
+
+        <Style x:Key="StatusStyle" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="Margin" Value="0,4,8,4" />
+        </Style>
+
+        <Style x:Key="StatusTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+    </Window.Resources>
+
+    <!--
+    One scrolling column when the window is narrow. MainWindow.xaml.cs puts the
+    two groups of cards side by side when it is wide enough.
+    -->
+    <ScrollViewer
+        x:Name="_Scroller"
+        VerticalScrollBarVisibility="Auto"
+        SizeChanged="Scroller_SizeChanged">
+        <StackPanel Margin="16" MaxWidth="1200">
+
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Actions" Style="{StaticResource CardTitleStyle}" />
+                    <WrapPanel Margin="4,4,0,0">
+                        <Button Content="View Model Summary" Command="{Binding ShowSummaryCommand}" />
+                        <Button Content="Message Box" Command="{Binding ShowMessageCommand}" />
+                        <Button Content="Async Command (2 seconds)" Command="{Binding SlowOperationCommand}" />
+                        <Button Content="Error Message Box" Command="{Binding ShowErrorMessageCommand}" />
+                        <Button Content="Change Combobox Selection" Command="{Binding ChangeComboboxSelectionCommand}" />
+                        <Button Content="Change Listbox Selection" Command="{Binding ChangeListboxSelectionCommand}" />
+                        <Button Content="Update Label Field" Command="{Binding UpdateLabelFieldCommand}" />
+                        <Button Content="Toggle Validation Errors" Command="{Binding ToggleIsValidCommand}" />
+                        <Button Content="Toggle Visibility" Command="{Binding ToggleVisibilityCommand}" />
+                        <Button Content="Toggle Enabled" Command="{Binding ToggleEnabledCommand}" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- what the toggle buttons have done -->
+            <WrapPanel Margin="0,8,0,8">
+                <Border Style="{StaticResource StatusStyle}">
+                    <TextBlock Style="{StaticResource StatusTextStyle}">
+                        <Run Text="Visibility: " Foreground="{StaticResource MutedTextBrush}" /><Run Text="{Binding VisibilityStatus, Mode=OneWay}" FontWeight="Bold" />
+                    </TextBlock>
+                </Border>
+                <Border Style="{StaticResource StatusStyle}">
+                    <TextBlock Style="{StaticResource StatusTextStyle}">
+                        <Run Text="Enabled: " Foreground="{StaticResource MutedTextBrush}" /><Run Text="{Binding EnabledStatus, Mode=OneWay}" FontWeight="Bold" />
+                    </TextBlock>
+                </Border>
+                <Border Style="{StaticResource StatusStyle}">
+                    <TextBlock Style="{StaticResource StatusTextStyle}">
+                        <Run Text="Validation: " Foreground="{StaticResource MutedTextBrush}" /><Run Text="{Binding ValidationStatus, Mode=OneWay}" FontWeight="Bold" />
+                    </TextBlock>
+                </Border>
+            </WrapPanel>
+
+            <Grid x:Name="_Cards">
+
+                <StackPanel x:Name="_FirstCards">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Text" Style="{StaticResource CardTitleStyle}" />
+
+                            <PresentationControls:TextboxField
+                                LabelText="String Field"
+                                DataContext="{Binding StringField}" />
+
+                            <PresentationControls:TextboxField
+                                LabelText="Int Field"
+                                DataContext="{Binding IntField}" />
+
+                            <PresentationControls:TextEditorField
+                                LabelText="Notes Field"
+                                DataContext="{Binding NotesField}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Label" Style="{StaticResource CardTitleStyle}" />
+
+                            <PresentationControls:LabelField
+                                LabelText="Label Field"
+                                DataContext="{Binding LabelField}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel x:Name="_SecondCards">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Pickers and lists" Style="{StaticResource CardTitleStyle}" />
+
+                            <PresentationControls:ComboboxField
+                                LabelText="Combo Field"
+                                DataContext="{Binding SingleSelectField}" />
+
+                            <PresentationControls:ListboxField
+                                LabelText="Listbox Field"
+                                DataContext="{Binding ListboxSingleSelectField}" />
+
+                            <PresentationControls:ListboxField
+                                LabelText="Listbox Field of ISelectable Objects"
+                                DataContext="{Binding MiscellaneousItems}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
         </StackPanel>
-
-        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
-            <StackPanel>
-                <PresentationControls:TextboxField
-                    LabelText="String Field"
-                    DataContext="{Binding StringField}" />
-                <PresentationControls:TextboxField
-                    LabelText="Int Field"
-                    DataContext="{Binding IntField}" />
-                <PresentationControls:TextEditorField
-                    LabelText="Notes Field"
-                    DataContext="{Binding NotesField}" />
-                <PresentationControls:ComboboxField
-                    LabelText="Combo Field"
-                    DataContext="{Binding SingleSelectField}" />
-                <PresentationControls:ListboxField
-                    LabelText="Listbox Field"
-                    DataContext="{Binding ListboxSingleSelectField}" />
-                <PresentationControls:LabelField
-                    LabelText="Label Field"
-                    DataContext="{Binding LabelField}" />
-                <PresentationControls:ListboxField
-                    LabelText="Listbox Field of ISelectable Objects"
-                    DataContext="{Binding MiscellaneousItems}" />
-            </StackPanel>
-        </ScrollViewer>
-    </Grid>
+    </ScrollViewer>
 </Window>

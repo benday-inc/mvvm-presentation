@@ -10,9 +10,8 @@
         FieldTextboxStyle and friends here (see Styles/Styles.xaml in the library).
         -->
         <Style TargetType="Button">
-            <Setter Property="Margin" Value="0,0,0,8" />
-            <Setter Property="Padding" Value="12,6" />
-            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+            <Setter Property="Padding" Value="14,8" />
         </Style>
     </Application.Resources>
 </Application>
