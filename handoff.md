@@ -35,10 +35,15 @@ Theming phase 1 (themes, `BendayTheme`, `UseBendayPresentation()`, the MAUI test
 | Library builds | Plain and Mac Catalyst targets build on .NET 10 and 11; iOS on .NET 11 only. The .NET 10 iOS and all Android targets were not built |
 | Demo on Mac Catalyst | Runs; looked at in light and dark, valid and invalid, enabled and disabled |
 | Demo on iPhone 17 Pro simulator (iOS 26.5) | Runs; looked at in portrait and landscape, light and dark |
+| Demo on Windows (MAUI and WPF) | Ben ran both on 2026-12-29, before the `CollectionView` change: looks good |
+| Demo on Android | Ben ran it on 2026-12-29: looks good. Run again on the Mac's Android 16 emulator after the `CollectionView` change: the lists select, follow the theme and size to their rows |
 
 ## What has not been verified
 
-Nothing here has been built or run on Windows or Android. That is the reason for this session.
+- **The `CollectionView` version of `ListboxField` on Windows.** Ben ran the branch on Windows on 2026-12-29 and said it looks good, but that was before commit `af59f94`. `windows-testing.md` is the job for a Windows session.
+- The .NET 10 iOS targets were not built on the Mac.
+
+The checklist below is the first Windows pass. It is kept for reference; Ben has done it.
 
 ## Windows checklist
 
@@ -93,6 +98,7 @@ Run these in order and fix what they turn up.
 ## Known open items
 
 - **Disabled text in the dark theme is very faint.** Labels and field text are close to unreadable when disabled.
+- **Android, small things.** The system navigation bar at the bottom stays light in the dark theme. Two action buttons lose the end of their text on a phone ("Change Listbox Selection" shows as "Change Listbox", "Update Label Field" as "Update Label").
 - **Empty cards.** With everything hidden, the demo's "Text" and "Label" cards stay on screen as empty boxes.
 - **The WPF demo has no status display** and none of the new layout. `CLAUDE.md` asks for the two demos to stay in step; the new status properties on `MainPageViewModel` are there for it to bind to.
 - **The Notes editor has square corners** while the other fields are rounded. Phase 2 (native borders) covers it.
