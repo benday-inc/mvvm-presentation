@@ -23,10 +23,12 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>MVVM;ViewModel;WPF;MAUI;dotnet;data-binding;forms</PackageTags>
     <Title>Benday.Presentation.Core - MVVM view models without a UI framework</Title>
-    <TheVersion>3.0.0</TheVersion>
+    <TheVersion>4.0.0</TheVersion>
     <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
     <Version>$(TheVersion)</Version>
     <PackageReleaseNotes>
+v4.0.0 - Released together with the 4.0 UI packages.
+  - SelectableCollectionViewModel&lt;T&gt; has IsVisible and ValidationMessage and implements IVisibleField, so every list view model can be hidden and can show a validation message. They moved down from SingleSelectListViewModel; source code is unaffected
 v3.0.0 - First release. The view models, interfaces and commands that used to live in Benday.Presentation (which required .NET MAUI) now live here with no UI framework dependency. Targets .NET 10 and .NET 11.
   - SelectableCollectionViewModel unsubscribes from items that are removed, cleared or replaced, and no longer subscribes twice
   - ViewModelField&lt;T&gt;.Value returns null instead of throwing when T is a reference type other than string and no value has been set

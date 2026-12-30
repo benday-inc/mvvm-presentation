@@ -23,6 +23,33 @@ YouTube: https://www.youtube.com/@_benday
 
 > 📖 **New book:** [*Azure Cosmos DB for .NET Developers: From Document Thinking to Production Patterns*](https://a.co/d/0dYOd6D8) — It's the book on Cosmos DB for .NET developers! Document modeling with aggregate roots, hierarchical partition keys, request unit economics, Change Feed patterns, and a complete production case study — all in C# and ASP.NET Core.
 
+## Setup
+
+Call `UseBendayPresentation()` after `UseMauiApp<App>()` in `MauiProgram.cs`. It loads the theme,
+the field styles and the value converters; nothing is needed in App.xaml.
+
+```csharp
+builder
+    .UseMauiApp<App>()
+    .UseBendayPresentation();
+```
+
+## Themes
+
+New in 4.0: a light and a dark theme. By default the controls follow the device's setting.
+
+| Light | Dark |
+|-------|------|
+| <img src="https://raw.githubusercontent.com/benday-inc/mvvm-presentation/master/assets/images/demo-maui-macos-light.png" alt="The field controls in the light theme" width="340" /> | <img src="https://raw.githubusercontent.com/benday-inc/mvvm-presentation/master/assets/images/demo-maui-macos-dark.png" alt="The field controls in the dark theme" width="340" /> |
+
+```csharp
+BendayTheme.Apply(BendayTheme.Dark);    // or BendayTheme.Light
+BendayTheme.Apply(BendayTheme.System);  // follow the device again
+```
+
+To change the look, define a resource with the same key (a color such as `BendayTextColor`, or a
+style such as `FieldTextboxStyle`) in your application's resources; the application's value wins.
+
 ## Key Features
 
 - **ViewModelField<T>** - Wrap form fields with built-in support for labels, validation messages, visibility, and enabled state

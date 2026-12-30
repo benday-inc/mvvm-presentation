@@ -42,6 +42,20 @@ yet. A `ComboboxField` whose `BindingContext` is set once is not affected.
 
 *Got ideas for features you'd like to see? Found a bug? Let us know by submitting an issue https://github.com/benday-inc/mvvm-presentation/issues*. *Want to contribute? Submit a pull request.*
 
+## New in 4.0
+
+| Light | Dark |
+|-------|------|
+| <img src="https://raw.githubusercontent.com/benday-inc/mvvm-presentation/master/assets/images/demo-maui-macos-light.png" alt="The field controls in the light theme" width="340" /> | <img src="https://raw.githubusercontent.com/benday-inc/mvvm-presentation/master/assets/images/demo-maui-macos-dark.png" alt="The field controls in the dark theme" width="340" /> |
+
+- The controls have a light and a dark theme and follow the device's setting; see
+  [Benday.Presentation](https://www.nuget.org/packages/Benday.Presentation/) for `BendayTheme`.
+- `ListboxField` uses `CollectionView` in place of the deprecated `ListView`. It sizes to its
+  rows, so give the field a `HeightRequest` for a long list.
+- The controls derive from `FieldControlBase`, which owns `LabelText`. XAML is unchanged; an
+  assembly compiled against 3.x that used a control's `LabelTextProperty` needs recompiling.
+- The default field height is 44 (was 32), and a disabled field is dimmed and keeps its colors.
+
 ## Installing
 
 ```bash
@@ -49,6 +63,13 @@ dotnet add package Benday.Presentation.Controls
 ```
 
 ## Quick Start
+
+```csharp
+// In MauiProgram.cs
+builder
+    .UseMauiApp<App>()
+    .UseBendayPresentation();
+```
 
 ```xml
 <!-- In your XAML -->

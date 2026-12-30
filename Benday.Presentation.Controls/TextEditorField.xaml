@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentView
+<controls:FieldControlBase
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    IsVisible="{Binding IsVisible}"
+    xmlns:controls="clr-namespace:Benday.Presentation.Controls"
     xmlns:ValueConverters="clr-namespace:Benday.Presentation.ValueConverters;assembly=Benday.Presentation"
     x:Class="Benday.Presentation.Controls.TextEditorField">
-    <ContentView.Resources>
+    <controls:FieldControlBase.Resources>
         <ValueConverters:SmartValueConverter
             x:Key="SmartValueConverter" />
-    </ContentView.Resources>
+    </controls:FieldControlBase.Resources>
     <!--<VerticalStackLayout>
         <Label 
             Text="Welcome to .NET MAUI!"
@@ -37,6 +37,7 @@
 
         <Label
             Grid.Row="1"
+            x:Name="_ValidationMessage"
             Text="{Binding ValidationMessage}"
             Style="{DynamicResource FieldErrorStyle}"
             IsVisible="{Binding IsValid, Converter={StaticResource NotVisibilityValueConverterInstance}}"
@@ -49,16 +50,13 @@
             IsEnabled="{Binding IsEnabled}"
             Style="{DynamicResource FieldTextEditorStyle}"
             MinimumHeightRequest="100"
-            AutoSize="TextChanges"
-            Completed="Entry_Completed" 
-            
-            IsSpellCheckEnabled="True" IsTextPredictionEnabled="True">
+            AutoSize="TextChanges" IsSpellCheckEnabled="True" IsTextPredictionEnabled="True">
 
             </Editor>
         </ScrollView>
 
     </Grid>
-</ContentView>
+</controls:FieldControlBase>
 
     
     

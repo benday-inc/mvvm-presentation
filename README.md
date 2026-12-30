@@ -17,6 +17,12 @@ YouTube: https://www.youtube.com/@_benday
 
 > 📖 **New book:** [*Azure Cosmos DB for .NET Developers: From Document Thinking to Production Patterns*](https://a.co/d/0dYOd6D8) — It's the book on Cosmos DB for .NET developers! Document modeling with aggregate roots, hierarchical partition keys, request unit economics, Change Feed patterns, and a complete production case study — all in C# and ASP.NET Core.
 
+| Light | Dark |
+|-------|------|
+| <img src="./assets/images/demo-maui-macos-light.png" alt="The field controls in the light theme, in the .NET MAUI demo app on macOS" width="420" /> | <img src="./assets/images/demo-maui-macos-dark.png" alt="The field controls in the dark theme, in the .NET MAUI demo app on macOS" width="420" /> |
+
+The .NET MAUI demo app on macOS: every control is bound to one view model object.
+
 ## Why this exists
 
 Two goals drive the design.
@@ -103,6 +109,19 @@ Benday.Presentation.Core          (net10.0, net11.0)
 Up to version 2.1 the view models lived in Benday.Presentation, which required MAUI. In 3.0 they
 moved to Benday.Presentation.Core. The namespace is still `Benday.Presentation` and the MAUI
 package forwards the moved types, so existing MAUI code keeps working.
+
+## What's new in 4.0
+
+- **Light and dark themes for .NET MAUI.** The field controls have a designed look out of the
+  box, follow the device's light or dark setting, and can be switched while the app runs.
+- **One line of setup for .NET MAUI**: `UseBendayPresentation()` in `MauiProgram.cs`. Nothing
+  is needed in App.xaml any more.
+- **`ListboxField` on .NET MAUI uses `CollectionView`** in place of the deprecated `ListView`.
+- **A `FieldControlBase` for the MAUI controls**, like the WPF one.
+- **`SelectableCollectionViewModel<T>` has `IsVisible` and `ValidationMessage`**, so every
+  list view model can be hidden and can show a validation message.
+
+See [Upgrading from 3.x](#upgrading-from-3x) for what changes in an existing app.
 
 ## Key Features
 
@@ -230,10 +249,56 @@ The controls need no styles or converters in App.xaml.
 ```
 
 Set the page's `BindingContext` to `new PersonViewModel(new Benday.Presentation.MessageBoxMessageManager())`.
-In MAUI, App.xaml has to merge `Styles/Styles.xaml` from Benday.Presentation and declare
-`NotVisibilityValueConverterInstance`; see `Benday.Presentation.DemoApp/App.xaml`.
+
+In `MauiProgram.cs`, call `UseBendayPresentation()` after `UseMauiApp<App>()`. It loads the theme,
+the field styles and the value converters; nothing is needed in App.xaml.
+
+```csharp
+builder
+    .UseMauiApp<App>()
+    .UseBendayPresentation();
+```
 
 The controls automatically handle labels, validation messages, visibility, and enabled state.
+
+## Themes (.NET MAUI)
+
+The MAUI packages come with a light and a dark theme. By default the controls follow the
+device's setting. To choose one, or to switch while the app is running:
+
+```csharp
+BendayTheme.Apply(BendayTheme.Dark);    // or BendayTheme.Light
+BendayTheme.Apply(BendayTheme.System);  // follow the device again
+```
+
+To change the look, define a resource with the same key in your application's resources; the
+application's value wins. The colors are roles such as `BendayTextColor`,
+`BendayFieldBackgroundColor` and `BendayPrimaryButtonBackgroundColor`, the sizes are tokens such
+as `DefaultFieldControlHeight`, and the styles are `FieldLabelStyle`, `FieldErrorStyle`,
+`FieldTextboxStyle`, `FieldTextEditorStyle`, `FieldPickerStyle` and `FieldValueLabelStyle`.
+`BendayPageStyle` and `BendayPrimaryButtonStyle` are there for your own pages and buttons.
+
+The WPF package does not have themes yet. Its look is restyled through the `Field*Style` keys.
+
+## Upgrading from 3.x
+
+Version 4.0 changes how the .NET MAUI controls look and how they are built. The view models
+and the WPF package have no breaking changes.
+
+- **The default look is new.** Colors, spacing and the field height (44, was 32) come from the
+  theme. An app that defined its own `Field*Style` keys keeps them.
+- **App.xaml no longer needs to merge `Styles/Styles.xaml`** or declare
+  `NotVisibilityValueConverterInstance`. An App.xaml that still does keeps working. Add
+  `UseBendayPresentation()` to `MauiProgram.cs`.
+- **`ListboxField` is a `CollectionView`.** It sizes to its rows and no longer scrolls inside a
+  fixed box, so give the field a `HeightRequest` for a long list. Code that reached into the
+  control for its `ListView` needs changing.
+- **The MAUI controls derive from `FieldControlBase`.** `LabelTextProperty` is declared there, so
+  an assembly compiled against 3.x that used a control's `LabelTextProperty` field needs
+  recompiling. XAML and the `LabelText` property are unchanged.
+- **A disabled field is dimmed** and keeps its colors, in place of the platform's disabled gray.
+- **`SingleSelectListViewModel.IsVisible` and `ValidationMessage` moved to its base class**,
+  `SelectableCollectionViewModel<T>`. Source code is unaffected.
 
 ## Documentation
 
@@ -244,11 +309,12 @@ Full documentation: https://benday-inc.github.io/mvvm-presentation/
 Two demo apps show every control over the same `MainPageViewModel` (in **Benday.Presentation.DemoApp.Api**, a plain .NET project):
 
 - **Benday.Presentation.Wpf.DemoApp** - WPF. `dotnet run --project Benday.Presentation.Wpf.DemoApp`
-- **Benday.Presentation.DemoApp** - .NET MAUI 11, across platforms:
+- **Benday.Presentation.DemoApp** - .NET MAUI 11, on iOS, Android, Mac Catalyst and Windows.
+  The screenshots on this page are this app.
 
-| iOS | macOS | Windows |
-|-----|-------|---------|
-| <img src="./assets/images/demo-app-ios.png" alt="iOS" width="200" /> | <img src="./assets/images/demo-app-macos.png" alt="macOS" width="300" /> | <img src="./assets/images/demo-app-windows.png" alt="Windows" width="300" /> |
+| iOS, light | iOS, dark | Android |
+|------------|-----------|---------|
+| <img src="./assets/images/demo-maui-ios-light.png" alt="The MAUI demo app on iOS in the light theme" width="240" /> | <img src="./assets/images/demo-maui-ios-dark.png" alt="The MAUI demo app on iOS in the dark theme" width="240" /> | <img src="./assets/images/demo-maui-android-light.png" alt="The MAUI demo app on Android in the light theme" width="240" /> |
 
 ## Core Classes
 
