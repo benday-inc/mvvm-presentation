@@ -114,7 +114,6 @@ Run these in order and fix what they turn up.
 - **Android, small things.** The system navigation bar at the bottom stays light in the dark theme. Two action buttons lose the end of their text on a phone ("Change Listbox Selection" shows as "Change Listbox", "Update Label Field" as "Update Label").
 - **Empty cards.** With everything hidden, the demo's "Text" and "Label" cards stay on screen as empty boxes.
 - **The WPF demo has no theme switch** and its colors are hardcoded. It has the layout and the status pills now; the dropdown and the theme resources are WPF-phase work in `theming-plan.md`.
-- **The MAUI demo page clips below about 300 wide on Windows** instead of shrinking.
 - **`ListboxField` leans on WinUI internals on Windows.** The three fixes depend on the platform list being a WinUI `ItemsView` with `ItemContainer` rows and on its `ItemContainerSelected*Background` resource keys. A MAUI or Windows App SDK update that changes those would bring the old behavior back without a build error; rerun checks 1 and 9 in `windows-testing.md` after one.
 - **The Notes editor has square corners** while the other fields are rounded. Phase 2 (native borders) covers it.
 - **The selected row reuses `BendayDividerColor`.** A dedicated color role is Ben's call.
