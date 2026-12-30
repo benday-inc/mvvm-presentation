@@ -79,6 +79,11 @@ public partial class ListboxField : ContentView, ILabeledField
         Microsoft.UI.Xaml.UIElement sender,
         Microsoft.UI.Xaml.Input.GettingFocusEventArgs args)
     {
+        if (TrySendFocusToSelectedRow(sender, args) == true)
+        {
+            return;
+        }
+
         if (ReferenceEquals(args.NewFocusedElement, sender) == false ||
             args.Direction != Microsoft.UI.Xaml.Input.FocusNavigationDirection.Previous ||
             IsInside(args.OldFocusedElement, sender) == false)
@@ -96,6 +101,79 @@ public partial class ListboxField : ContentView, ILabeledField
                     new Microsoft.UI.Xaml.Input.FindNextElementOptions { SearchRoot = root });
             }
         });
+    }
+
+    /// <summary>
+    /// Tab and Shift+Tab into the list land on whichever row the platform list
+    /// last had as its current one, which is the first row until the user has been
+    /// in the list. When the keyboard brings focus in from outside, send it to the
+    /// selected row instead, as a listbox does.
+    /// </summary>
+    private static bool TrySendFocusToSelectedRow(
+        Microsoft.UI.Xaml.UIElement list,
+        Microsoft.UI.Xaml.Input.GettingFocusEventArgs args)
+    {
+        // a click arrives as pointer focus, and is left alone
+        if (args.FocusState != Microsoft.UI.Xaml.FocusState.Keyboard ||
+            args.NewFocusedElement is not Microsoft.UI.Xaml.Controls.ItemContainer ||
+            IsInside(args.NewFocusedElement, list) == false ||
+            ReferenceEquals(args.OldFocusedElement, list) == true ||
+            IsInside(args.OldFocusedElement, list) == true)
+        {
+            return false;
+        }
+
+        var selectedRow = FindSelectedRow(list);
+
+        if (selectedRow is null || ReferenceEquals(selectedRow, args.NewFocusedElement) == true)
+        {
+            return false;
+        }
+
+        // Redirecting this focus change would leave the platform list believing its
+        // current row is still the first one, and the next arrow key would start
+        // from there. Moving focus from one row to another, once this change is
+        // done, is something the list keeps track of.
+        list.DispatcherQueue.TryEnqueue(() =>
+        {
+            if (selectedRow.IsSelected == true && selectedRow.XamlRoot is not null)
+            {
+                selectedRow.Focus(Microsoft.UI.Xaml.FocusState.Keyboard);
+            }
+        });
+
+        return true;
+    }
+
+    private static Microsoft.UI.Xaml.Controls.ItemContainer? FindSelectedRow(
+        Microsoft.UI.Xaml.DependencyObject parent)
+    {
+        var count = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(parent);
+
+        for (var index = 0; index < count; index++)
+        {
+            var child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(parent, index);
+
+            if (child is Microsoft.UI.Xaml.Controls.ItemContainer row)
+            {
+                if (row.IsSelected == true)
+                {
+                    return row;
+                }
+
+                // a row's own content is not searched
+                continue;
+            }
+
+            var found = FindSelectedRow(child);
+
+            if (found is not null)
+            {
+                return found;
+            }
+        }
+
+        return null;
     }
 
     private static bool IsInside(
