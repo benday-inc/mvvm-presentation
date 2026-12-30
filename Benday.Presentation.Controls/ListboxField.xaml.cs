@@ -54,10 +54,10 @@ public partial class ListboxField : ContentView, ILabeledField
 
     /// <summary>
     /// Each platform row has an overlay that WinUI fills with a faint tint when the
-    /// row is selected, hovered or pressed. It sits on top of the row this control
-    /// draws, so the first row selected in a list came out a shade darker than the
-    /// theme's color. The rows draw their own selection, so the tints are cleared
-    /// for this list only.
+    /// row is selected, including while a selected row is hovered or pressed. It
+    /// sits on top of the row this control draws, so the first row selected in a
+    /// list came out a shade darker than the theme's color. The rows draw their own
+    /// selection, so the three selected-row tints are cleared for this list only.
     /// </summary>
     private static void ClearPlatformRowTints(Microsoft.UI.Xaml.FrameworkElement list)
     {
