@@ -88,7 +88,21 @@
                             TextColor="{DynamicResource BendayTextColor}"
                             FontSize="{DynamicResource LabelFontSize}"
                             LineBreakMode="TailTruncation"
-                            VerticalOptions="Center" />
+                            VerticalOptions="Center">
+                            <!--
+                            Empty, so that the row text does not take the disabled color
+                            of the application's Label style. The list is dimmed instead.
+                            -->
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup
+                                    x:Name="CommonStates">
+                                    <VisualState
+                                        x:Name="Normal" />
+                                    <VisualState
+                                        x:Name="Disabled" />
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Label>
                         <!-- the line between rows -->
                         <BoxView
                             Color="{DynamicResource BendayDividerColor}"

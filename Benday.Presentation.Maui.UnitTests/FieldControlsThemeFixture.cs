@@ -160,6 +160,103 @@ public class FieldControlsThemeFixture
     }
 
     [Fact]
+    public void DisabledField_KeepsItsColorsAndIsDimmed()
+    {
+        MauiTestApplication.Create();
+
+        var field = new ViewModelField<string>("value") { IsEnabled = false };
+        var control = Show(new TextboxField());
+        control.BindingContext = field;
+        var label = control.FindByName<Label>("_Label");
+        var textbox = control.FindByName<Entry>("_Textbox");
+
+        AssertThat.AreEqual(1d, label.Opacity, "A disabled field's label should not be dimmed.");
+        AssertThat.AreEqual(0.5d, textbox.Opacity, "A disabled field should be dimmed.");
+        AssertThat.AreEqual(LightText, textbox.TextColor, "A disabled field should keep its text color in the light theme.");
+        AssertThat.AreEqual(LightField, textbox.BackgroundColor, "A disabled field should keep its field color in the light theme.");
+
+        BendayTheme.Apply(BendayTheme.Dark);
+
+        AssertThat.AreEqual(DarkMuted, label.TextColor, "A disabled field's label should follow the theme.");
+        AssertThat.AreEqual(DarkText, textbox.TextColor, "A disabled field should follow the theme's text color.");
+        AssertThat.AreEqual(DarkField, textbox.BackgroundColor, "A disabled field should follow the theme's field color.");
+    }
+
+    [Fact]
+    public void FieldThatWasDisabled_StillFollowsTheTheme()
+    {
+        MauiTestApplication.Create();
+
+        var field = new ViewModelField<string>("value") { IsEnabled = false };
+        var control = Show(new TextboxField());
+        control.BindingContext = field;
+        var textbox = control.FindByName<Entry>("_Textbox");
+
+        field.IsEnabled = true;
+
+        AssertThat.AreEqual(1d, textbox.Opacity, "The field should not stay dimmed.");
+
+        BendayTheme.Apply(BendayTheme.Dark);
+
+        AssertThat.AreEqual(DarkText, textbox.TextColor, "A field that was disabled should follow the theme's text color.");
+        AssertThat.AreEqual(DarkField, textbox.BackgroundColor, "A field that was disabled should follow the theme's field color.");
+    }
+
+    [Fact]
+    public void DisabledField_IgnoresTheDisabledColorsOfTheApplicationsOwnStyles()
+    {
+        // the MAUI project template's implicit styles gray out disabled text
+        var application = MauiTestApplication.Create();
+        application.Resources.Add(ImplicitStyleWithDisabledTextColor<Label>(Label.TextColorProperty));
+        application.Resources.Add(ImplicitStyleWithDisabledTextColor<Entry>(Entry.TextColorProperty));
+        application.Resources.Add(ImplicitStyleWithDisabledTextColor<Editor>(Editor.TextColorProperty));
+        application.Resources.Add(ImplicitStyleWithDisabledTextColor<Picker>(Picker.TextColorProperty));
+        BendayTheme.Apply(BendayTheme.Dark);
+
+        var disabled = new ViewModelField<string>("value") { IsEnabled = false };
+        var textbox = Show(new TextboxField());
+        textbox.BindingContext = disabled;
+        var editor = Show(new TextEditorField());
+        editor.BindingContext = disabled;
+        var labelField = Show(new LabelField());
+        labelField.BindingContext = disabled;
+        var combobox = Show(new ComboboxField());
+        combobox.BindingContext =
+            new SingleSelectListViewModel(new[] { new SelectableItem(true, "One") }) { IsEnabled = false };
+        var listbox = Show(new ListboxField());
+        listbox.BindingContext =
+            new SingleSelectListViewModel(new[] { new SelectableItem(true, "One") }) { IsEnabled = false };
+        var rowText = ListboxRow(listbox, 0).Children.OfType<Label>().Single();
+
+        AssertThat.AreEqual(DarkMuted, textbox.FindByName<Label>("_Label").TextColor, "Wrong label color on a disabled field.");
+        AssertThat.AreEqual(DarkText, textbox.FindByName<Entry>("_Textbox").TextColor, "Wrong text color in a disabled textbox.");
+        AssertThat.AreEqual(DarkText, editor.FindByName<Editor>("_Textbox").TextColor, "Wrong text color in a disabled editor.");
+        AssertThat.AreEqual(DarkText, labelField.FindByName<Label>("_Value").TextColor, "Wrong text color in a disabled label field.");
+        AssertThat.AreEqual(DarkText, combobox.FindByName<Picker>("_Combobox").TextColor, "Wrong text color in a disabled combobox.");
+        AssertThat.IsFalse(rowText.IsEnabled, "The row of a disabled list should be disabled.");
+        AssertThat.AreEqual(DarkText, rowText.TextColor, "A disabled list is dimmed; its row text keeps its color.");
+    }
+
+    private static Style ImplicitStyleWithDisabledTextColor<T>(BindableProperty textColor)
+    {
+        var disabled = new VisualState { Name = "Disabled" };
+        disabled.Setters.Add(new Setter { Property = textColor, Value = Colors.DimGray });
+
+        var states = new VisualStateGroup { Name = "CommonStates" };
+        states.States.Add(new VisualState { Name = "Normal" });
+        states.States.Add(disabled);
+
+        var style = new Style(typeof(T));
+        style.Setters.Add(new Setter
+        {
+            Property = VisualStateManager.VisualStateGroupsProperty,
+            Value = new VisualStateGroupList { states }
+        });
+
+        return style;
+    }
+
+    [Fact]
     public void ListboxField_RowThatWasSelectedStillFollowsTheTheme()
     {
         MauiTestApplication.Create();

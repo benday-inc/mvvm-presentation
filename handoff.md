@@ -34,6 +34,7 @@ On 2026-12-29 and 2026-12-30 it was checked on Ben's Windows machine and these w
     - **One tab stop per list** (`8c32cc6`). Shift+Tab from a row used to stop on the list as a whole before leaving it.
     - **The first selected row has the theme's color** (`e679134`). WinUI's own selected-row tint is cleared for the list.
     - **Tab and Shift+Tab land on the selected row** (`14375c9`), not on the first row.
+12. **A disabled field keeps its colors and is dimmed** (2026-12-30). Disabled text used to be close to unreadable in the dark theme. The cause was not the theme: the implicit styles in the MAUI project template (the demo's `Resources/Styles/Styles.xaml`, and any app made from the template) turn disabled text dark gray, and a control with a `Field*Style` still took those states. Every `Field*Style` now has its own `Normal` and `Disabled` states: the textbox, editor, combobox and label field value go to half opacity, as the list already did, and the labels do not change. The list's row text has empty states for the same reason. This is cross-platform XAML; it was looked at on Windows only, in both themes.
 
 ## What has been verified, and where
 
@@ -45,14 +46,14 @@ On 2026-12-29 and 2026-12-30 it was checked on Ben's Windows machine and these w
 | Library builds | Plain and Mac Catalyst targets build on .NET 10 and 11; iOS on .NET 11 only. The .NET 10 iOS and all Android targets were not built |
 | Demo on Mac Catalyst | Runs; looked at in light and dark, valid and invalid, enabled and disabled |
 | Demo on iPhone 17 Pro simulator (iOS 26.5) | Runs; looked at in portrait and landscape, light and dark |
-| MAUI solution on Windows | Builds with 0 warnings and 0 errors, including both Windows targets (`net10.0-windows10.0.19041.0`, `net11.0-windows10.0.19041.0`). MAUI tests pass (56 per target), last run at `14375c9` |
+| MAUI solution on Windows | Builds with 0 warnings and 0 errors, including both Windows targets (`net10.0-windows10.0.19041.0`, `net11.0-windows10.0.19041.0`). MAUI tests pass (59 per target), last run 2026-12-30 with the disabled-field change |
 | Demo on Windows (MAUI and WPF) | Ben ran both on 2026-12-29, before the `CollectionView` change: looks good. The checklist below was then worked through in the Windows session |
 | `CollectionView` `ListboxField` on Windows | The ten checks in `windows-testing.md` pass, three of them after the fixes in item 11. Checked in the MAUI demo with real mouse and keyboard input on Windows 11 ARM64 at 200% scaling |
 | Demo on Android | Ben ran it on 2026-12-29: looks good. Run again on the Mac's Android 16 emulator after the `CollectionView` change: the lists select, follow the theme and size to their rows |
 
 ## What has not been verified
 
-- **The Windows-only `ListboxField` code on the other platforms.** It is compiled out there, but nothing has been built or run on the Mac, iOS or Android since it went in.
+- **The Windows-only `ListboxField` code and the disabled-field states on the other platforms.** The first is compiled out there; the second is not. Nothing has been built or run on the Mac, iOS or Android since they went in.
 - **Row text truncation on Windows.** The demo's item text is shorter than a row at every width the page lays out, so the ellipsis never came up.
 - The .NET 10 iOS targets were not built on the Mac.
 
@@ -110,7 +111,6 @@ Run these in order and fix what they turn up.
 
 ## Known open items
 
-- **Disabled text in the dark theme is very faint.** Labels and field text are close to unreadable when disabled.
 - **Android, small things.** The system navigation bar at the bottom stays light in the dark theme. Two action buttons lose the end of their text on a phone ("Change Listbox Selection" shows as "Change Listbox", "Update Label Field" as "Update Label").
 - **Empty cards.** With everything hidden, the demo's "Text" and "Label" cards stay on screen as empty boxes.
 - **The WPF demo has no theme switch** and its colors are hardcoded. It has the layout and the status pills now; the dropdown and the theme resources are WPF-phase work in `theming-plan.md`.
@@ -133,7 +133,7 @@ Run these in order and fix what they turn up.
 ## Things worth knowing
 
 - **Dictionary order is the override mechanism.** `BendayTheme` inserts its dictionaries at the front of the application's merged dictionaries; anything the app defines under the same key wins.
-- **Do not use a trigger to change a themed property.** When a trigger's setter is undone, the property stops following `DynamicResource`. The list rows use a `BoxView` overlay for selection for that reason; `ListboxField_RowThatWasSelectedStillFollowsTheTheme` covers it.
+- **Do not use a trigger to change a themed property.** When a trigger's setter is undone, the property stops following `DynamicResource`. The list rows use a `BoxView` overlay for selection for that reason; `ListboxField_RowThatWasSelectedStillFollowsTheTheme` covers it. **A visual state has the same problem** (tried 2026-12-30): a `Disabled` state that set `TextColor` and `BackgroundColor` from `DynamicResource` left the field on the old theme's colors once it was enabled again. So the disabled states only set `Opacity`, and phase 2's disabled look (`BendayFieldDisabledBackgroundColor`) will need another mechanism; `FieldThatWasDisabled_StillFollowsTheTheme` covers it.
 - **`Benday.Presentation.DemoApp/Platforms/` is matched by a `platforms/` rule in `.gitignore`** on case-insensitive file systems. A new file there needs `git add -f`.
 - **`dotnet test` prints nothing for a project that has not been built** since its csproj changed. Build it once, then test.
 - **On Windows, `dotnet build <demo> -t:Run` does not recompile.** Run a plain `dotnet build Benday.Presentation.DemoApp -f net11.0-windows10.0.19041.0` first, then the `-t:Run` line.

@@ -12,6 +12,13 @@
     UseBendayPresentation() in MauiProgram.cs loads this dictionary; an app does not need
     to merge it. To restyle the field controls, define a style or a value with one of
     these keys in the application's resources: the application's wins.
+
+    Every style has its own Normal and Disabled visual states. Without them a control
+    takes the states of the application's implicit style for its type, and the ones in
+    the MAUI project template turn disabled text a gray that cannot be read on the dark
+    theme. A disabled field keeps its colors and is dimmed, as the list is; the labels
+    do not change. The states do not set a themed color: a property a state has set and
+    released stops following DynamicResource.
     -->
 
     <x:Double x:Key="LabelFontSize">14</x:Double>
@@ -22,6 +29,14 @@
         <Setter Property="TextColor" Value="{DynamicResource BendayMutedTextColor}" />
         <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
         <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled" />
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
     </Style>
 
     <Style x:Key="FieldErrorStyle" TargetType="Label">
@@ -29,12 +44,32 @@
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
         <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled" />
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
     </Style>
 
     <Style x:Key="FieldValueLabelStyle" TargetType="Label">
         <Setter Property="TextColor" Value="{DynamicResource BendayTextColor}" />
         <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
         <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.5" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
     </Style>
 
     <Style x:Key="FieldTextboxStyle" TargetType="Entry">
@@ -44,6 +79,18 @@
         <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
         <Setter Property="MinimumHeightRequest" Value="{DynamicResource DefaultFieldControlHeight}" />
         <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.5" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
     </Style>
 
     <Style x:Key="FieldTextEditorStyle" TargetType="Editor">
@@ -53,6 +100,18 @@
         <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
         <Setter Property="MinimumHeightRequest" Value="{DynamicResource BendayTextEditorMinHeight}" />
         <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.5" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
     </Style>
 
     <Style x:Key="FieldPickerStyle" TargetType="Picker">
@@ -62,6 +121,18 @@
         <Setter Property="FontSize" Value="{DynamicResource LabelFontSize}" />
         <Setter Property="MinimumHeightRequest" Value="{DynamicResource DefaultFieldControlHeight}" />
         <Setter Property="Margin" Value="{DynamicResource DefaultFieldMargin}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.5" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
     </Style>
 
     <!-- Not used by the field controls. For the app's own pages and buttons. -->
