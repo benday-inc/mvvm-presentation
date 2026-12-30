@@ -32,6 +32,26 @@ Benday.Presentation.Core          net10.0, net11.0           the view models; no
 
 All four packages share one version number (3.0.0); bump them together.
 
+## Goals
+
+Two goals drive the design (Ben, 2026-12-30). Judge a change against them, and say them
+in the docs.
+
+1. **Unit testable WPF and .NET MAUI applications.** A screen's behavior lives in a view
+   model on plain .NET, so a test can drive it with no window, device or UI thread.
+   That is why Core references no UI framework and why message boxes and command
+   exceptions go through `IMessageManager`.
+2. **A fix for primitive obsession in view models.** The usual MVVM sample has one
+   `string`, `int` or `bool` property per control, and leaves out the other concerns of
+   a field: visibility, enabled state, validation status and the validation message.
+   Here a field is one object (`ViewModelField<T>`) that carries all of them, and a
+   combobox or listbox is one object (`SelectableCollectionViewModel<T>` and the
+   Single/MultiSelect list view models) that carries the available options and the
+   selection, single or multiple. A control binds to the whole object.
+
+So: a new concern of a field or a list belongs on its view model object, not as a loose
+property beside it or as state held only in a control, and it gets a unit test.
+
 ## Build Commands
 
 There are two solutions because MAUI needs a workload and WPF needs Windows.

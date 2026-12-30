@@ -5,6 +5,10 @@ styles and a MessageBox-based `IMessageManager`. Built on
 [Benday.Presentation.Core](https://www.nuget.org/packages/Benday.Presentation.Core/), the
 same view models the .NET MAUI packages use.
 
+The field view model carries the value, visibility, enabled state, validity and validation
+message together, and the list view models carry the options and the selection, so a screen's
+behavior can be unit tested on plain .NET with no window.
+
 [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.Wpf.svg)](https://www.nuget.org/packages/Benday.Presentation.Wpf/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 

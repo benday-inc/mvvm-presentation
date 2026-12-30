@@ -1,6 +1,6 @@
 # Benday.Presentation.Controls - MAUI MVVM Controls
 
-Ready-to-use .NET MAUI controls for MVVM apps. Bind entire ViewModelField objects for automatic label, validation, and visibility support.
+Ready-to-use .NET MAUI controls for MVVM apps. Bind a control to a whole field or list view model with one binding; it shows the label, the value and the validation message, and follows visibility and enabled state. The view models stay on plain .NET, so the screen's behavior can be unit tested.
 
 [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.Controls.svg)](https://www.nuget.org/packages/Benday.Presentation.Controls/)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.Presentation.Controls.svg)](https://www.nuget.org/packages/Benday.Presentation.Controls/)

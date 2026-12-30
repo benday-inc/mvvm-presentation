@@ -1,6 +1,7 @@
 # Benday.Presentation
 
-MVVM view models and controls for WPF and .NET MAUI that reduce boilerplate and simplify data binding.
+MVVM view models and controls for unit testable WPF and .NET MAUI applications.
+Each form field and each list is one view model object, not a handful of loose `string`, `int` and `bool` properties.
 Write the view models once, on plain .NET, and put either UI on top.
 
 [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/)
@@ -15,6 +16,73 @@ info@benday.com
 YouTube: https://www.youtube.com/@_benday  
 
 > 📖 **New book:** [*Azure Cosmos DB for .NET Developers: From Document Thinking to Production Patterns*](https://a.co/d/0dYOd6D8) — It's the book on Cosmos DB for .NET developers! Document modeling with aggregate roots, hierarchical partition keys, request unit economics, Change Feed patterns, and a complete production case study — all in C# and ASP.NET Core.
+
+## Why this exists
+
+Two goals drive the design.
+
+### 1. Unit testable WPF and .NET MAUI applications
+
+The view models are plain .NET classes with no reference to either UI framework. What a screen
+does goes through its view model, including the parts that usually leak into code-behind:
+showing a message box (`IMessageManager`) and handling an exception thrown by a command
+(`ExceptionHandlingRelayCommand`). A unit test can drive a screen's whole behavior with no
+window, no device and no UI thread.
+
+### 2. A fix for primitive obsession in view models
+
+Primitive obsession is the anti-pattern where every property ends up as a `string`, `int` or
+`bool`. Most MVVM samples work this way: one primitive property per control, holding the value
+and nothing else.
+
+A real form has more concerns than the value. For every field, the screen needs to know whether
+it is visible, whether it is enabled, whether it is valid, and what the validation message is.
+With primitives, each of those is one more loose property, tied to the others only by its name,
+and one more binding in the XAML:
+
+```csharp
+public string FirstName { get; set; }
+public bool IsFirstNameVisible { get; set; }
+public bool IsFirstNameEnabled { get; set; }
+public bool IsFirstNameValid { get; set; }
+public string FirstNameValidationMessage { get; set; }
+```
+
+Lists are worse. A combobox or listbox needs the available options and the selection, single or
+multiple, and with primitives those live in separate properties that nothing keeps consistent.
+
+Here each of those is one object:
+
+```csharp
+// the value, visibility, enabled state, validity and validation message of one field
+public ViewModelField<string> FirstName { get; } = new(string.Empty);
+
+// the available options and the selection, kept in step
+public SingleSelectListViewModel Country { get; } = new(new[]
+{
+    new SelectableItem(true, "United States"),
+    new SelectableItem(false, "Canada"),
+});
+```
+
+- **`ViewModelField<T>`** packages a field's `Value` with `IsVisible`, `IsEnabled`, `IsValid` and
+  `ValidationMessage`.
+- **`SelectableCollectionViewModel<T>`**, `SingleSelectListViewModel` and
+  `MultiSelectListViewModel` package the list of options with the selection, single or multiple.
+- **The controls bind to the whole object with one binding** and show the label, the value, the
+  validation message, and follow visibility and enabled state.
+
+The two goals support each other: because a field's concerns live in one object on the view
+model, a test can assert on all of them.
+
+```csharp
+viewModel.FirstName.Value = string.Empty;
+
+viewModel.SaveCommand.Execute(null);
+
+AssertThat.IsFalse(viewModel.FirstName.IsValid, "An empty first name should be invalid.");
+AssertThat.AreEqual("First name is required.", viewModel.FirstName.ValidationMessage, "Wrong validation message.");
+```
 
 ## Packages
 
