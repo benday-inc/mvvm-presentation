@@ -85,6 +85,15 @@
         <Setter Property="MinHeight" Value="28" />
         <Setter Property="Margin" Value="{StaticResource DefaultFieldMargin}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Style.Triggers>
+            <!--
+            The stock ComboBox template greys the box and the arrow when it is
+            disabled, but leaves the selected item's text at full strength.
+            -->
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="FieldListBoxStyle" TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">

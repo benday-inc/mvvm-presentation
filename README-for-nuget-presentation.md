@@ -1,6 +1,8 @@
 # Benday.Presentation - MAUI MVVM Toolkit
 
-MVVM toolkit for .NET MAUI that reduces boilerplate and simplifies data binding.
+MVVM toolkit for unit testable .NET MAUI applications. Each form field and each list is one view
+model object, with its visibility, enabled state and validation, in place of loose `string`, `int`
+and `bool` properties.
 
 Since version 3.0 the view models themselves live in
 [Benday.Presentation.Core](https://www.nuget.org/packages/Benday.Presentation.Core/), which has no

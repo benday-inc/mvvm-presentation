@@ -81,6 +81,49 @@ public class MainPageViewModelTests
     }
 
     [Fact]
+    public void ToggleVisibilityCommand_ShouldUpdateTheStatus()
+    {
+        var viewModel = new MainPageViewModel(_MessageManager);
+
+        AssertThat.AreEqual("Visible", viewModel.VisibilityStatus, "The fields should start visible.");
+
+        viewModel.ToggleVisibilityCommand.Execute(null);
+
+        AssertThat.IsFalse(viewModel.AreFieldsVisible, "The fields should be hidden.");
+        AssertThat.IsFalse(viewModel.MiscellaneousItems.IsVisible, "The miscellaneous items should be hidden.");
+        AssertThat.AreEqual("Hidden", viewModel.VisibilityStatus, "Wrong visibility status.");
+    }
+
+    [Fact]
+    public void ToggleEnabledCommand_ShouldDisableEveryFieldAndUpdateTheStatus()
+    {
+        var viewModel = new MainPageViewModel(_MessageManager);
+
+        AssertThat.AreEqual("Enabled", viewModel.EnabledStatus, "The fields should start enabled.");
+
+        viewModel.ToggleEnabledCommand.Execute(null);
+
+        AssertThat.IsFalse(viewModel.AreFieldsEnabled, "The fields should be disabled.");
+        AssertThat.AreEqual("Disabled", viewModel.EnabledStatus, "Wrong enabled status.");
+        AssertThat.IsFalse(viewModel.StringField.IsEnabled, "The string field should be disabled.");
+        AssertThat.IsFalse(viewModel.ListboxSingleSelectField.IsEnabled, "The listbox should be disabled.");
+        AssertThat.IsFalse(viewModel.MiscellaneousItems.IsEnabled, "The miscellaneous items should be disabled.");
+    }
+
+    [Fact]
+    public void ToggleIsValidCommand_ShouldUpdateTheStatus()
+    {
+        var viewModel = new MainPageViewModel(_MessageManager);
+
+        AssertThat.AreEqual("No errors", viewModel.ValidationStatus, "The fields should start valid.");
+
+        viewModel.ToggleIsValidCommand.Execute(null);
+
+        AssertThat.IsTrue(viewModel.AreValidationErrorsVisible, "The validation errors should be showing.");
+        AssertThat.AreEqual("Errors showing", viewModel.ValidationStatus, "Wrong validation status.");
+    }
+
+    [Fact]
     public void MiscellaneousItems_Select_IsSelected_Assignment()
     {
         // Arrange

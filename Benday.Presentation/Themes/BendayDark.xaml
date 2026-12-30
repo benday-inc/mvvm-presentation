@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Benday.Presentation.Themes.BendayDark">
+
+    <!--
+    The dark theme: white text on a navy background.
+    A theme is a resource dictionary that defines every color role below.
+    BendayAccentColor is for decoration only: it does not have the contrast for text or borders.
+    -->
+
+    <Color x:Key="BendayPageBackgroundColor">#16233A</Color>
+    <Color x:Key="BendayFieldBackgroundColor">#1D2B44</Color>
+    <Color x:Key="BendayFieldDisabledBackgroundColor">#101A2C</Color>
+    <Color x:Key="BendayFieldBorderColor">#6C83A8</Color>
+    <Color x:Key="BendayFieldBorderFocusedColor">#8CC8F5</Color>
+    <Color x:Key="BendayFieldBorderInvalidColor">#FF8A80</Color>
+    <Color x:Key="BendayTextColor">#FFFFFF</Color>
+    <Color x:Key="BendayMutedTextColor">#9DAABC</Color>
+    <Color x:Key="BendayErrorTextColor">#FF8A80</Color>
+    <Color x:Key="BendayDividerColor">#2C3F62</Color>
+    <Color x:Key="BendayPrimaryButtonBackgroundColor">#0072BB</Color>
+    <Color x:Key="BendayPrimaryButtonTextColor">#FFFFFF</Color>
+    <Color x:Key="BendayAccentColor">#EFAD00</Color>
+    <Color x:Key="BendayOverlayColor">#80000000</Color>
+
+</ResourceDictionary>

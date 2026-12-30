@@ -12,7 +12,7 @@ namespace Benday.Presentation;
 /// manage the IsSelected property of the items in the collection.  If you want to allow multiple selections, set AllowMultipleSelections to true.
 /// </summary>
 /// <typeparam name="T"></typeparam>
-public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, ISelectable
+public class SelectableCollectionViewModel<T> : ViewModelBase, IVisibleField where T : class, ISelectable
 {
     protected ObservableCollection<T> _Items;
 
@@ -461,6 +461,47 @@ public class SelectableCollectionViewModel<T> : ViewModelBase where T : class, I
         {
             _IsValid = value;
             RaisePropertyChanged(IsValidPropertyName);
+        }
+    }
+
+    private const string IsVisiblePropertyName = "IsVisible";
+
+    private bool _IsVisible = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether a control bound to this view model is visible.
+    /// </summary>
+    public bool IsVisible
+    {
+        get
+        {
+            return _IsVisible;
+        }
+        set
+        {
+            _IsVisible = value;
+            RaisePropertyChanged(IsVisiblePropertyName);
+        }
+    }
+
+    private const string ValidationMessagePropertyName = "ValidationMessage";
+
+    private string _ValidationMessage = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the message a control shows when IsValid is false.
+    /// NOTE: this class does not do any validation logic on its own.  It is up to the consumer to set this value.
+    /// </summary>
+    public string ValidationMessage
+    {
+        get
+        {
+            return _ValidationMessage;
+        }
+        set
+        {
+            _ValidationMessage = value;
+            RaisePropertyChanged(ValidationMessagePropertyName);
         }
     }
 

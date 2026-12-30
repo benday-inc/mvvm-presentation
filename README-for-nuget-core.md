@@ -16,6 +16,15 @@ YouTube: https://www.youtube.com/@_benday
 
 > 📖 **New book:** [*Azure Cosmos DB for .NET Developers: From Document Thinking to Production Patterns*](https://a.co/d/0dYOd6D8) — It's the book on Cosmos DB for .NET developers! Document modeling with aggregate roots, hierarchical partition keys, request unit economics, Change Feed patterns, and a complete production case study — all in C# and ASP.NET Core.
 
+## Why
+
+- **Unit testable WPF and .NET MAUI applications.** These view models reference no UI framework,
+  so a test can drive a screen's behavior with no window, device or UI thread.
+- **A fix for primitive obsession.** In place of loose `string`, `int` and `bool` properties, a
+  field is one object that carries its value, visibility, enabled state, validity and validation
+  message, and a combobox or listbox is one object that carries the available options and the
+  selection, single or multiple.
+
 ## Key Features
 
 - **ViewModelField<T>** - One object per form field: `Value`, `IsVisible`, `IsEnabled`, `IsValid` and `ValidationMessage`

@@ -23,23 +23,96 @@
             x:Name="_Label"
             Text="LABEL TEXT"
             IsEnabled="{Binding IsEnabled}"
-            Style="{StaticResource FieldLabelStyle}" />
+            Style="{DynamicResource FieldLabelStyle}" />
 
         <Label
             Grid.Row="1"
             Text="{Binding ValidationMessage}"
-            Style="{StaticResource FieldErrorStyle}"
+            Style="{DynamicResource FieldErrorStyle}"
             IsVisible="{Binding IsValid, Converter={StaticResource NotVisibilityValueConverterInstance}}"
             Margin="4" />
 
 
-        <ListView
+        <CollectionView
+            x:Name="_Listbox"
             Grid.Row="2"
             IsEnabled="{Binding IsEnabled}"
             ItemsSource="{Binding Items}"
-            SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+            SelectionMode="Single"
+            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+            BackgroundColor="{DynamicResource BendayFieldBackgroundColor}">
 
-        </ListView>
+            <!--
+            The colors are set here and not in a FieldListStyle yet. Each row draws its
+            own background and its own selection, from the item's IsSelected, because the
+            platform's row colors do not follow BendayTheme.Apply(...) while the app is
+            running.
+            -->
+            <!-- a disabled list keeps its colors, so it is dimmed to show that it is disabled -->
+            <CollectionView.Triggers>
+                <DataTrigger
+                    TargetType="CollectionView"
+                    Binding="{Binding IsEnabled}"
+                    Value="False">
+                    <Setter
+                        Property="Opacity"
+                        Value="0.5" />
+                </DataTrigger>
+            </CollectionView.Triggers>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid
+                        MinimumHeightRequest="44"
+                        BackgroundColor="{DynamicResource BendayFieldBackgroundColor}">
+                        <!--
+                        The row covers the platform's own selection color. Both states
+                        are empty so that MAUI does not add its default one.
+                        -->
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup
+                                x:Name="CommonStates">
+                                <VisualState
+                                    x:Name="Normal" />
+                                <VisualState
+                                    x:Name="Selected" />
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <!-- not a trigger: a trigger's setter stops following the theme once it is undone -->
+                        <BoxView
+                            Color="{DynamicResource BendayDividerColor}"
+                            IsVisible="{Binding IsSelected}" />
+                        <Label
+                            Margin="12,0"
+                            Text="{Binding .}"
+                            TextColor="{DynamicResource BendayTextColor}"
+                            FontSize="{DynamicResource LabelFontSize}"
+                            LineBreakMode="TailTruncation"
+                            VerticalOptions="Center">
+                            <!--
+                            Empty, so that the row text does not take the disabled color
+                            of the application's Label style. The list is dimmed instead.
+                            -->
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup
+                                    x:Name="CommonStates">
+                                    <VisualState
+                                        x:Name="Normal" />
+                                    <VisualState
+                                        x:Name="Disabled" />
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Label>
+                        <!-- the line between rows -->
+                        <BoxView
+                            Color="{DynamicResource BendayDividerColor}"
+                            HeightRequest="1"
+                            VerticalOptions="End" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
 
 
 

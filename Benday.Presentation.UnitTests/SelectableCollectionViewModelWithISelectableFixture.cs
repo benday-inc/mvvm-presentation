@@ -28,6 +28,37 @@ public class SelectableCollectionViewModelWithISelectableFixture
     }
         
 
+    [Fact]
+    public void IsVisible_IsTrueByDefault()
+    {
+        AssertThat.IsTrue(SystemUnderTest.IsVisible, "A new view model should be visible.");
+        AssertThat.IsTrue(SystemUnderTest is IVisibleField, "The view model should be an IVisibleField.");
+    }
+
+    [Fact]
+    public void IsVisible_WhenSet_RaisesPropertyChanged()
+    {
+        var tester = new NotifyPropertyChangedTester(SystemUnderTest);
+
+        SystemUnderTest.IsVisible = false;
+
+        tester.AssertChange(nameof(SystemUnderTest.IsVisible));
+        AssertThat.IsFalse(SystemUnderTest.IsVisible, "IsVisible should be false.");
+    }
+
+    [Fact]
+    public void ValidationMessage_WhenSet_RaisesPropertyChanged()
+    {
+        var tester = new NotifyPropertyChangedTester(SystemUnderTest);
+
+        AssertThat.AreEqual(string.Empty, SystemUnderTest.ValidationMessage, "The message should start empty.");
+
+        SystemUnderTest.ValidationMessage = "Pick one";
+
+        tester.AssertChange(nameof(SystemUnderTest.ValidationMessage));
+        AssertThat.AreEqual("Pick one", SystemUnderTest.ValidationMessage, "Wrong validation message.");
+    }
+
     private List<ClassThatImplementsISelectable> CreateValues()
     {
         var values = new List<ClassThatImplementsISelectable>();

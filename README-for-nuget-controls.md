@@ -1,6 +1,6 @@
 # Benday.Presentation.Controls - MAUI MVVM Controls
 
-Ready-to-use .NET MAUI controls for MVVM apps. Bind entire ViewModelField objects for automatic label, validation, and visibility support.
+Ready-to-use .NET MAUI controls for MVVM apps. Bind a control to a whole field or list view model with one binding; it shows the label, the value and the validation message, and follows visibility and enabled state. The view models stay on plain .NET, so the screen's behavior can be unit tested.
 
 [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.Controls.svg)](https://www.nuget.org/packages/Benday.Presentation.Controls/)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.Presentation.Controls.svg)](https://www.nuget.org/packages/Benday.Presentation.Controls/)
@@ -22,6 +22,21 @@ YouTube: https://www.youtube.com/@_benday
 - **ComboboxField** - Dropdown selection bound to SelectableCollectionViewModel
 - **ListboxField** - List selection bound to SelectableCollectionViewModel
 - **LabelField** - Display-only field with consistent styling
+
+## Known Issue: ComboboxField and the MAUI Picker
+
+`ComboboxField` wraps the stock MAUI `Picker`. If the field is
+re-bound to a different view model (a master/detail page, a recycled list row), the `Picker`
+writes a selection into the wrong view model, and a view model ends up with the wrong item
+selected or with no selection. This is
+[dotnet/maui#41308](https://github.com/dotnet/maui/issues/41308). It reproduces on
+Microsoft.Maui.Controls 10.x (tested on 10.0.20 and 10.0.130) and on 11.0.0 through 11.0.20. A fix
+is merged upstream on the `net11` branch
+([dotnet/maui#42431](https://github.com/dotnet/maui/pull/42431)) but is not in a released package
+yet. A `ComboboxField` whose `BindingContext` is set once is not affected.
+
+[MauiPickerBug](https://github.com/benday-inc/MauiPickerBug) has a stand-alone repro of the
+`Picker` bug and a `CustomPicker` control that avoids it.
 
 ## Suggestions, Problems, or Bugs?
 

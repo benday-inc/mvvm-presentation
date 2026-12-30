@@ -33,13 +33,12 @@
             x:Name="_Label"
             Text="LABEL TEXT"
             IsEnabled="{Binding IsEnabled}"
-            FontAttributes="Bold"
-            Style="{StaticResource FieldLabelStyle}" />
+            Style="{DynamicResource FieldLabelStyle}" />
 
         <Label
             Grid.Row="1"
             Text="{Binding ValidationMessage}"
-            Style="{StaticResource FieldErrorStyle}"
+            Style="{DynamicResource FieldErrorStyle}"
             IsVisible="{Binding IsValid, Converter={StaticResource NotVisibilityValueConverterInstance}}"
             Margin="4" />
 
@@ -48,7 +47,7 @@
             x:Name="_Textbox"
             Text="{Binding Value, Converter={StaticResource SmartValueConverter}, Mode=TwoWay}"
             IsEnabled="{Binding IsEnabled}"
-            Style="{StaticResource FieldTextEditorStyle}"
+            Style="{DynamicResource FieldTextEditorStyle}"
             MinimumHeightRequest="100"
             AutoSize="TextChanges"
             Completed="Entry_Completed" 

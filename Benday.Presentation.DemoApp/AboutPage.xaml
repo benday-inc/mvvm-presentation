@@ -2,52 +2,63 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Benday.Presentation.DemoApp.AboutPage"
+             BackgroundColor="{DynamicResource BendayPageBackgroundColor}"
+             SafeAreaEdges="Container"
              Title="About">
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition
-                Height="Auto" />
-            <RowDefinition
-                Height="Auto" />
-            <RowDefinition />
 
-        </Grid.RowDefinitions>
+    <ContentPage.Resources>
+        <Style x:Key="LinkStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="{DynamicResource BendayFieldBorderFocusedColor}" />
+            <Setter Property="FontSize" Value="{DynamicResource BendayFontSizeBody}" />
+            <Setter Property="TextDecorations" Value="Underline" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="Padding" Value="0,8" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
         <VerticalStackLayout
-            Padding="40,0,0,0">
+            Padding="24,32,24,96"
+            Spacing="8"
+            MaximumWidthRequest="560">
+
             <Label
-                Padding="4"
-                Text="Controls &amp; ViewModel Sample"
-                FontSize="36" />
-            <Label
-                Padding="4"
                 Text="Benday.Presentation"
-                FontSize="24" />
+                TextColor="{DynamicResource BendayTextColor}"
+                FontSize="{DynamicResource BendayFontSizeHeadline}"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center" />
+
             <Label
-                Padding="4"
+                Text="Controls and view models for .NET MAUI and WPF"
+                TextColor="{DynamicResource BendayMutedTextColor}"
+                FontSize="{DynamicResource BendayFontSizeBody}"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Margin="0,24,0,0"
                 Text="by"
-                FontSize="16" />
-        </VerticalStackLayout>
+                TextColor="{DynamicResource BendayMutedTextColor}"
+                FontSize="{DynamicResource BendayFontSizeLabel}"
+                HorizontalTextAlignment="Center" />
 
-        <VerticalStackLayout
-            Grid.Row="1"
-            Padding="40,0,0,0">
-            <Image
-                HorizontalOptions="Start"
-                VerticalOptions="Start"
-                WidthRequest="600"
-                Margin="10"
-                Source="bdc_logo_960x180.png" />
-
-        </VerticalStackLayout>
-
-        <VerticalStackLayout
-            Grid.Row="2"
-            Padding="40,0,0,0">
+            <!-- the logo has dark lettering, so it sits on white in both themes -->
+            <Border
+                BackgroundColor="White"
+                Stroke="{DynamicResource BendayDividerColor}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 10"
+                Padding="16"
+                Margin="0,0,0,24">
+                <Image
+                    Aspect="AspectFit"
+                    Source="bdc_logo_960x180.png" />
+            </Border>
 
             <Label
-                Text="https://www.benday.com"
-                TextColor="Blue"
-                TextDecorations="Underline">
+                Text="www.benday.com"
+                Style="{StaticResource LinkStyle}">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer
                         Tapped="TapGestureRecognizer_Tapped"
@@ -57,8 +68,7 @@
 
             <Label
                 Text="info@benday.com"
-                TextColor="Blue"
-                TextDecorations="Underline">
+                Style="{StaticResource LinkStyle}">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer
                         Tapped="TapGestureRecognizer_Tapped"
@@ -67,20 +77,15 @@
             </Label>
 
             <Label
-                Padding="0,10,0,0"
-                Text="Source code? Bugs? Feature Requests? Click here."
-                TextColor="Blue"
-                TextDecorations="Underline">
+                Text="Source code, bugs and feature requests"
+                Style="{StaticResource LinkStyle}">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer
                         Tapped="TapGestureRecognizer_Tapped"
-                        CommandParameter="https://github.com/benday-inc/maui-research-20231116" />
+                        CommandParameter="https://github.com/benday-inc/mvvm-presentation" />
                 </Label.GestureRecognizers>
             </Label>
 
-
-
         </VerticalStackLayout>
-
-    </Grid>
+    </ScrollView>
 </ContentPage>

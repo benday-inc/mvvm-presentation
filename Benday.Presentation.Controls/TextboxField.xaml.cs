@@ -21,6 +21,9 @@ public partial class TextboxField : ContentView, ILabeledField
     /// </summary>
     public TextboxField()
     {
+        // the styles and converters this control's XAML looks up
+        BendayTheme.EnsureInitialized();
+
         InitializeComponent();
     }
 

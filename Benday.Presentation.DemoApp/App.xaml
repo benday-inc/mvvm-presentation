@@ -2,28 +2,19 @@
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:Benday.Presentation.DemoApp"
-    xmlns:valconvs="clr-namespace:Benday.Presentation.ValueConverters;assembly=Benday.Presentation"
     x:Class="Benday.Presentation.DemoApp.App">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
-                
-                <!-- Load styles from Benday.Presentation -->
-                <ResourceDictionary
-                    Source="Styles/Styles.xaml;assembly=Benday.Presentation" />
             </ResourceDictionary.MergedDictionaries>
-            
-            <!-- load value converters from Benday.Presentation -->
-            <valconvs:VisibilityValueConverter
-                x:Key="VisibilityValueConverterInstance" />
-            <valconvs:NotVisibilityValueConverter
-                x:Key="NotVisibilityValueConverterInstance" />
-            <valconvs:ToUpperCaseValueConverter
-                x:Key="ToUpperCaseValueConverterInstance" />
-            <valconvs:ShortDateValueConverter
-                x:Key="ShortDateValueConverterInstance" />
+
+            <!--
+            Nothing from Benday.Presentation is needed here: UseBendayPresentation() in
+            MauiProgram.cs loads its theme, field styles and value converters. A style
+            or color defined here under one of its keys replaces the built-in one.
+            -->
         </ResourceDictionary>
     </Application.Resources>
 </Application>

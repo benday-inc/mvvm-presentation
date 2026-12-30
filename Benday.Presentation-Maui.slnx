@@ -1,0 +1,49 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Debug-nuget-pkgs" />
+    <BuildType Name="debug-only-nuget" />
+    <BuildType Name="Release" />
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path="copy-docfx-site-to-docs.sh" />
+    <File Path="generate-docfx-docs.sh" />
+    <File Path="LICENSE" />
+    <File Path="README-for-nuget-controls.md" />
+    <File Path="README-for-nuget-presentation.md" />
+    <File Path="README.md" />
+    <File Path="run-on-iphone-simulator.sh" />
+    <File Path="run-on-physical-iphone.sh" />
+    <File Path="serve-docfx-docs.sh" />
+  </Folder>
+  <Project Path="Benday.Presentation.Controls/Benday.Presentation.Controls.csproj" />
+  <Project Path="Benday.Presentation.Core/Benday.Presentation.Core.csproj">
+    <BuildType Solution="Debug-nuget-pkgs|*" Project="Debug" />
+    <BuildType Solution="debug-only-nuget|*" Project="Debug" />
+  </Project>
+  <Project Path="Benday.Presentation.DemoApp.Api/Benday.Presentation.DemoApp.Api.csproj">
+    <BuildType Solution="Debug-nuget-pkgs|Any CPU" Project="Debug" />
+    <BuildType Solution="debug-only-nuget|Any CPU" Project="Debug" />
+  </Project>
+  <Project Path="Benday.Presentation.DemoApp.UnitTests/Benday.Presentation.DemoApp.UnitTests.csproj">
+    <BuildType Solution="Debug-nuget-pkgs|Any CPU" Project="Debug" />
+    <BuildType Solution="debug-only-nuget|Any CPU" Project="Debug" />
+  </Project>
+  <Project Path="Benday.Presentation.DemoApp/Benday.Presentation.DemoApp.csproj">
+    <BuildType Solution="Debug-nuget-pkgs|Any CPU" Project="Debug" />
+    <BuildType Solution="debug-only-nuget|Any CPU" Project="Debug" />
+    <Deploy Solution="*|Any CPU" />
+  </Project>
+  <Project Path="Benday.Presentation.Maui.UnitTests/Benday.Presentation.Maui.UnitTests.csproj">
+    <BuildType Solution="Debug-nuget-pkgs|*" Project="Debug" />
+    <BuildType Solution="debug-only-nuget|*" Project="Debug" />
+  </Project>
+  <Project Path="Benday.Presentation.UnitTests/Benday.Presentation.UnitTests.csproj">
+    <BuildType Solution="Debug-nuget-pkgs|Any CPU" Project="Debug" />
+    <BuildType Solution="debug-only-nuget|Any CPU" Project="Debug" />
+  </Project>
+  <Project Path="Benday.Presentation/Benday.Presentation.csproj" />
+</Solution>

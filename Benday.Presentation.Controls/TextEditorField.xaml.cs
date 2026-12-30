@@ -18,6 +18,9 @@ public partial class TextEditorField : ContentView, ILabeledField
 {
     public TextEditorField()
     {
+        // the styles and converters this control's XAML looks up
+        BendayTheme.EnsureInitialized();
+
         InitializeComponent();
     }
 

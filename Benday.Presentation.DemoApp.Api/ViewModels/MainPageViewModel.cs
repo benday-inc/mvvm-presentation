@@ -265,11 +265,72 @@ public class MainPageViewModel : MessagingViewModelBase
     }
 
 
+    private bool _AreFieldsVisible = true;
+    /// <summary>
+    /// Whether "Toggle Visibility" has the fields showing.
+    /// </summary>
+    public bool AreFieldsVisible
+    {
+        get
+        {
+            return _AreFieldsVisible;
+        }
+        private set
+        {
+            _AreFieldsVisible = value;
+            RaisePropertyChanged(nameof(AreFieldsVisible));
+            RaisePropertyChanged(nameof(VisibilityStatus));
+        }
+    }
+
+    private bool _AreFieldsEnabled = true;
+    /// <summary>
+    /// Whether "Toggle Enabled" has the fields enabled.
+    /// </summary>
+    public bool AreFieldsEnabled
+    {
+        get
+        {
+            return _AreFieldsEnabled;
+        }
+        private set
+        {
+            _AreFieldsEnabled = value;
+            RaisePropertyChanged(nameof(AreFieldsEnabled));
+            RaisePropertyChanged(nameof(EnabledStatus));
+        }
+    }
+
     private bool _IsValidationErrorsVisible = false;
+    /// <summary>
+    /// Whether "Toggle Validation Errors" has the fields marked as invalid.
+    /// </summary>
+    public bool AreValidationErrorsVisible
+    {
+        get
+        {
+            return _IsValidationErrorsVisible;
+        }
+        private set
+        {
+            _IsValidationErrorsVisible = value;
+            RaisePropertyChanged(nameof(AreValidationErrorsVisible));
+            RaisePropertyChanged(nameof(ValidationStatus));
+        }
+    }
+
+    /// <summary>
+    /// The state of the fields as text, for a status display.
+    /// </summary>
+    public string VisibilityStatus => AreFieldsVisible ? "Visible" : "Hidden";
+
+    public string EnabledStatus => AreFieldsEnabled ? "Enabled" : "Disabled";
+
+    public string ValidationStatus => AreValidationErrorsVisible ? "Errors showing" : "No errors";
 
     private void ToggleIsValid()
     {
-        _IsValidationErrorsVisible = !_IsValidationErrorsVisible;
+        AreValidationErrorsVisible = !AreValidationErrorsVisible;
 
         var message = _IsValidationErrorsVisible ?
             "Validation errors are now visible." :
@@ -292,6 +353,9 @@ public class MainPageViewModel : MessagingViewModelBase
 
         NotesField.IsValid = !_IsValidationErrorsVisible;
         NotesField.ValidationMessage = message;
+
+        MiscellaneousItems.IsValid = !_IsValidationErrorsVisible;
+        MiscellaneousItems.ValidationMessage = message;
     }
 
     private static void ChangeFieldSelection(SingleSelectListViewModel field)
@@ -373,21 +437,27 @@ private static void SummarizeSingleSelect(
 
 public void ToggleVisibility()
 {
-    StringField.IsVisible = !StringField.IsVisible;
-    LabelField.IsVisible = !LabelField.IsVisible;
-    NotesField.IsVisible = !NotesField.IsVisible;
-    IntField.IsVisible = !IntField.IsVisible;
-    SingleSelectField.IsVisible = !SingleSelectField.IsVisible;
-    ListboxSingleSelectField.IsVisible = !ListboxSingleSelectField.IsVisible;
+    AreFieldsVisible = !AreFieldsVisible;
+
+    StringField.IsVisible = AreFieldsVisible;
+    LabelField.IsVisible = AreFieldsVisible;
+    NotesField.IsVisible = AreFieldsVisible;
+    IntField.IsVisible = AreFieldsVisible;
+    SingleSelectField.IsVisible = AreFieldsVisible;
+    ListboxSingleSelectField.IsVisible = AreFieldsVisible;
+    MiscellaneousItems.IsVisible = AreFieldsVisible;
 }
 
 public void ToggleEnabled()
 {
-    StringField.IsEnabled = !StringField.IsEnabled;
-    LabelField.IsEnabled = !LabelField.IsEnabled;
-    NotesField.IsEnabled = !NotesField.IsEnabled;
-    IntField.IsEnabled = !IntField.IsEnabled;
-    SingleSelectField.IsEnabled = !SingleSelectField.IsEnabled;
-    ListboxSingleSelectField.IsEnabled = !ListboxSingleSelectField.IsEnabled;
+    AreFieldsEnabled = !AreFieldsEnabled;
+
+    StringField.IsEnabled = AreFieldsEnabled;
+    LabelField.IsEnabled = AreFieldsEnabled;
+    NotesField.IsEnabled = AreFieldsEnabled;
+    IntField.IsEnabled = AreFieldsEnabled;
+    SingleSelectField.IsEnabled = AreFieldsEnabled;
+    ListboxSingleSelectField.IsEnabled = AreFieldsEnabled;
+    MiscellaneousItems.IsEnabled = AreFieldsEnabled;
 }
 }

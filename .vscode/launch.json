@@ -8,7 +8,8 @@
             "name": ".NET MAUI",
             "type": "maui",
             "request": "launch",
-            "preLaunchTask": "maui: Build"
+            "preLaunchTask": "maui: Build",
+            "project": "${workspaceFolder}/Benday.Presentation.DemoApp/Benday.Presentation.DemoApp.csproj"
         }
     ]
 }

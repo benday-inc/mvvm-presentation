@@ -2,97 +2,217 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Benday.Presentation.DemoApp.MainPage"
+             BackgroundColor="{DynamicResource BendayPageBackgroundColor}"
+             SafeAreaEdges="Container"
     xmlns:PresentationControls="clr-namespace:Benday.Presentation.Controls;assembly=Benday.Presentation.Controls"
     xmlns:ViewModels="clr-namespace:Benday.Presentation.DemoApp.Api.ViewModels">
 
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition
-                Width="Auto"></ColumnDefinition>
-            <ColumnDefinition
-                Width="*"></ColumnDefinition>
-        </Grid.ColumnDefinitions>
+    <ContentPage.Resources>
+        <!-- a compact version of the library's button, for the row of actions -->
+        <Style x:Key="ActionButtonStyle" TargetType="Button" BasedOn="{StaticResource BendayPrimaryButtonStyle}">
+            <Setter Property="MinimumHeightRequest" Value="40" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+        </Style>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Stroke" Value="{DynamicResource BendayDividerColor}" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+
+        <Style x:Key="StatusStyle" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{DynamicResource BendayFieldBackgroundColor}" />
+            <Setter Property="Stroke" Value="{DynamicResource BendayDividerColor}" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="Margin" Value="0,4,8,4" />
+        </Style>
+
+        <Style x:Key="StatusTextStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="{DynamicResource BendayTextColor}" />
+            <Setter Property="FontSize" Value="{DynamicResource BendayFontSizeCaption}" />
+        </Style>
+
+        <Style x:Key="CardTitleStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="{DynamicResource BendayTextColor}" />
+            <Setter Property="FontSize" Value="{DynamicResource BendayFontSizeBody}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="Margin" Value="4,0,4,4" />
+        </Style>
+    </ContentPage.Resources>
+
+    <!--
+    One scrolling column on a phone. MainPage.xaml.cs puts the two groups of cards
+    side by side when the page is wide enough.
+    -->
+    <ScrollView>
         <VerticalStackLayout
-            Grid.Column="0"
-            Padding="10"
-            Spacing="15">
-            <Button
-                Text="View Model Summary"
-                Command="{Binding ShowSummaryCommand}"></Button>
-            <Button
-                Text="Message Box"
-                Command="{Binding ShowMessageCommand}"></Button>
-            <Button
-                Text="Async Command (2 seconds)"
-                Command="{Binding SlowOperationCommand}"></Button>
-            <Button
-                Text="Error Message Box"
-                Command="{Binding ShowErrorMessageCommand}"></Button>
-            <Button
-                Text="Change Combobox Selection"
-                Command="{Binding ChangeComboboxSelectionCommand}"></Button>
-            <Button
-                Text="Change Listbox Selection"
-                Command="{Binding ChangeListboxSelectionCommand}"></Button>
-            <Button
-                Text="Update Label Field"
-                Command="{Binding UpdateLabelFieldCommand}"></Button>
-            <Button
-                Text="Toggle Validation Errors"
-                Command="{Binding ToggleIsValidCommand}"></Button>
-            <Button
-                Text="Toggle Visibility"
-                Command="{Binding ToggleVisibilityCommand}"></Button>
-            <Button
-                Text="Toggle Enabled"
-                Command="{Binding ToggleEnabledCommand}"></Button>
+            Padding="16,16,16,96"
+            Spacing="16"
+            MaximumWidthRequest="1200">
+
+            <Border Style="{StaticResource CardStyle}">
+                <VerticalStackLayout>
+                    <Label Text="Actions" Style="{StaticResource CardTitleStyle}" />
+                    <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Start" Margin="4,4,0,0">
+                        <Button
+                            Style="{StaticResource ActionButtonStyle}"
+                            Text="View Model Summary"
+                            Command="{Binding ShowSummaryCommand}" />
+                        <Button
+                            Style="{StaticResource ActionButtonStyle}"
+                            Text="Message Box"
+                            Command="{Binding ShowMessageCommand}" />
+                        <Button
+                            Style="{StaticResource ActionButtonStyle}"
+                            Text="Async Command (2 seconds)"
+                            Command="{Binding SlowOperationCommand}" />
+                        <Button
+                            Style="{StaticResource ActionButtonStyle}"
+                            Text="Error Message Box"
+                            Command="{Binding ShowErrorMessageCommand}" />
+                        <Button
+                            Style="{StaticResource ActionButtonStyle}"
+                            Text="Change Combobox Selection"
+                            Command="{Binding ChangeComboboxSelectionCommand}" />
+                        <Button
+                            Style="{StaticResource ActionButtonStyle}"
+                            Text="Change Listbox Selection"
+                            Command="{Binding ChangeListboxSelectionCommand}" />
+                        <Button
+                            Style="{StaticResource ActionButtonStyle}"
+                            Text="Update Label Field"
+                            Command="{Binding UpdateLabelFieldCommand}" />
+                        <Button
+                            Style="{StaticResource ActionButtonStyle}"
+                            Text="Toggle Validation Errors"
+                            Command="{Binding ToggleIsValidCommand}" />
+                        <Button
+                            Style="{StaticResource ActionButtonStyle}"
+                            Text="Toggle Visibility"
+                            Command="{Binding ToggleVisibilityCommand}" />
+                        <Button
+                            Style="{StaticResource ActionButtonStyle}"
+                            Text="Toggle Enabled"
+                            Command="{Binding ToggleEnabledCommand}" />
+                        <Button
+                            Style="{StaticResource ActionButtonStyle}"
+                            Text="Toggle Light / Dark Theme"
+                            Clicked="ToggleTheme_Clicked" />
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- what the toggle buttons have done -->
+            <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center" Margin="0,-8,0,-8">
+                <Border Style="{StaticResource StatusStyle}">
+                    <Label Style="{StaticResource StatusTextStyle}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Visibility: " TextColor="{DynamicResource BendayMutedTextColor}" />
+                                <Span Text="{Binding VisibilityStatus}" FontAttributes="Bold" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </Border>
+                <Border Style="{StaticResource StatusStyle}">
+                    <Label Style="{StaticResource StatusTextStyle}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Enabled: " TextColor="{DynamicResource BendayMutedTextColor}" />
+                                <Span Text="{Binding EnabledStatus}" FontAttributes="Bold" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </Border>
+                <Border Style="{StaticResource StatusStyle}">
+                    <Label Style="{StaticResource StatusTextStyle}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Validation: " TextColor="{DynamicResource BendayMutedTextColor}" />
+                                <Span Text="{Binding ValidationStatus}" FontAttributes="Bold" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </Border>
+                <Border Style="{StaticResource StatusStyle}">
+                    <Label Style="{StaticResource StatusTextStyle}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Theme: " TextColor="{DynamicResource BendayMutedTextColor}" />
+                                <Span x:Name="_ThemeStatus" Text="Light" FontAttributes="Bold" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </Border>
+            </FlexLayout>
+
+            <Grid
+                x:Name="_Cards"
+                ColumnSpacing="16"
+                RowSpacing="16">
+
+                <VerticalStackLayout
+                    x:Name="_FirstCards"
+                    Spacing="16">
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Text" Style="{StaticResource CardTitleStyle}" />
+
+                            <PresentationControls:TextboxField
+                                LabelText="String Field"
+                                BindingContext="{Binding StringField}" />
+
+                            <PresentationControls:TextboxField
+                                LabelText="Int Field"
+                                BindingContext="{Binding IntField}" />
+
+                            <PresentationControls:TextEditorField
+                                LabelText="Notes Field"
+                                BindingContext="{Binding NotesField}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Label" Style="{StaticResource CardTitleStyle}" />
+
+                            <PresentationControls:LabelField
+                                LabelText="Label Field"
+                                BindingContext="{Binding LabelField}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    x:Name="_SecondCards"
+                    Spacing="16">
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Pickers and lists" Style="{StaticResource CardTitleStyle}" />
+
+                            <PresentationControls:ComboboxField
+                                LabelText="Combo Field"
+                                BindingContext="{Binding SingleSelectField}" />
+
+                            <PresentationControls:ListboxField
+                                LabelText="Listbox Field"
+                                BindingContext="{Binding ListboxSingleSelectField}" />
+
+                            <PresentationControls:ListboxField
+                                LabelText="Listbox Field of ISelectable Objects"
+                                BindingContext="{Binding MiscellaneousItems}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
 
         </VerticalStackLayout>
-
-        <VerticalStackLayout
-            Grid.Column="1"
-            Padding="0,5,5,0"
-            Spacing="15">
-
-            <PresentationControls:TextboxField
-                LabelText="String Field"
-                BindingContext="{Binding StringField}"></PresentationControls:TextboxField>
-
-            <PresentationControls:TextboxField
-                LabelText="Int Field"
-                BindingContext="{Binding IntField}">
-            </PresentationControls:TextboxField>
-
-            <PresentationControls:TextEditorField
-                LabelText="Notes Field"
-                BindingContext="{Binding NotesField}">
-            </PresentationControls:TextEditorField>
-            <PresentationControls:ComboboxField
-                LabelText="Combo Field"
-                BindingContext="{Binding SingleSelectField}">
-
-            </PresentationControls:ComboboxField>
-
-            <PresentationControls:ListboxField
-                LabelText="Listbox Field"
-                BindingContext="{Binding ListboxSingleSelectField}">
-
-            </PresentationControls:ListboxField>
-
-            <PresentationControls:LabelField
-                LabelText="Label Field"
-                BindingContext="{Binding LabelField}">
-
-            </PresentationControls:LabelField>
-
-            
-            <PresentationControls:ListboxField
-                LabelText="Listbox Field of ISelectable Objects"
-                BindingContext="{Binding MiscellaneousItems}">
-
-            </PresentationControls:ListboxField>
-        </VerticalStackLayout>
-
-    </Grid>
+    </ScrollView>
 
 </ContentPage>

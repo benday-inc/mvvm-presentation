@@ -27,12 +27,12 @@
             x:Name="_Label"
             Text="LABEL TEXT"
             IsEnabled="{Binding IsEnabled}"
-            Style="{StaticResource FieldLabelStyle}" />
+            Style="{DynamicResource FieldLabelStyle}" />
 
         <Label
             Grid.Row="1"
             Text="{Binding ValidationMessage}"
-            Style="{StaticResource FieldErrorStyle}"
+            Style="{DynamicResource FieldErrorStyle}"
             IsVisible="{Binding IsValid, Converter={StaticResource NotVisibilityValueConverterInstance}}"
             Margin="4" />
 
@@ -50,17 +50,26 @@
 
         </Picker>-->
 
+        <!--
+        KNOWN ISSUE: dotnet/maui#41308 (https://github.com/dotnet/maui/issues/41308).
+        When the BindingContext of this control changes, the Picker writes through the
+        TwoWay SelectedItem binding into the wrong view model, which leaves a view model
+        with the wrong selection or none. Reproduced with this control on
+        Microsoft.Maui.Controls 10.0.20, 10.0.130 and 11.0.0 to 11.0.20. Fixed upstream
+        on the net11 branch (dotnet/maui#42431), not yet released. Stand-alone repro and
+        a replacement control: https://github.com/benday-inc/MauiPickerBug
+        -->
         <Picker
+            x:Name="_Combobox"
             Grid.Row="2"
             IsEnabled="{Binding IsEnabled}"
             ItemsSource="{Binding Items}"
-            SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+            Style="{DynamicResource FieldPickerStyle}">
 
         </Picker>
 
         <!-- 
-        
-	Style="{StaticResource FieldPickerStyle}"
         
         <ComboBox
         ItemsSource="{Binding Items}"

@@ -15,10 +15,13 @@ namespace Benday.Presentation.Controls;
 /// <summary>
 /// Control for displaying only a label.
 /// </summary>
-public partial class LabelField : ContentView
+public partial class LabelField : ContentView, ILabeledField
 {
     public LabelField()
     {
+        // the styles and converters this control's XAML looks up
+        BendayTheme.EnsureInitialized();
+
         InitializeComponent();
     }
 

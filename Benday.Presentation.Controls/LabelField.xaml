@@ -22,19 +22,21 @@
             x:Name="_Label"
             Text="LABEL TEXT"
             IsEnabled="{Binding IsEnabled}"
-            Style="{StaticResource FieldLabelStyle}" />
+            Style="{DynamicResource FieldLabelStyle}" />
 
         <Label
             Grid.Row="1"
             Text="{Binding ValidationMessage}"
-            Style="{StaticResource FieldErrorStyle}"
+            Style="{DynamicResource FieldErrorStyle}"
             IsVisible="{Binding IsValid, Converter={StaticResource NotVisibilityValueConverterInstance}}"
             Margin="4" />
 
         <Label
             Grid.Row="2"
+            x:Name="_Value"
             IsEnabled="{Binding IsEnabled}"
-            Text="{Binding Value, Mode=TwoWay}">
+            Text="{Binding Value, Mode=TwoWay}"
+            Style="{DynamicResource FieldValueLabelStyle}">
         </Label>
     </Grid>
 </ContentView>

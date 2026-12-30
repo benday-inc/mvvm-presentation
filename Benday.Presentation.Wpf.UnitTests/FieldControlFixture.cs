@@ -311,6 +311,32 @@ public class FieldControlFixture
     }
 
     [Fact]
+    public void ComboboxField_DisabledTextIsGrey()
+    {
+        StaThread.Run(() =>
+        {
+            var list = CreateList();
+            var sut = new ComboboxField { DataContext = list };
+            Layout(sut);
+            var combobox = Find<ComboBox>(sut, "_Combobox");
+            var enabledText = combobox.Foreground;
+
+            list.IsEnabled = false;
+            StaThread.DoEvents();
+
+            AssertThat.IsFalse(combobox.IsEnabled, "Disabled when IsEnabled is false");
+            AssertThat.AreSame(SystemColors.GrayTextBrush, combobox.Foreground,
+                "A disabled combobox should show its text in the system's grey text color.");
+
+            list.IsEnabled = true;
+            StaThread.DoEvents();
+
+            AssertThat.AreSame(enabledText, combobox.Foreground,
+                "The text should go back to its normal color when the combobox is enabled again.");
+        });
+    }
+
+    [Fact]
     public void ListboxField_SelectionWorksBothWays()
     {
         StaThread.Run(() =>
