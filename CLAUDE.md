@@ -24,13 +24,16 @@ Benday.Presentation.Core          net10.0, net11.0           the view models; no
   forwards every type that moved to Core, so assemblies compiled against 2.x
   still load. A type added to Core later does not need a forward.
 - **Benday.Presentation.Controls** (MAUI): TextboxField, TextEditorField,
-  ComboboxField, ListboxField, LabelField.
+  ComboboxField, ListboxField, LabelField, all deriving from `FieldControlBase`.
 - **Benday.Presentation.Wpf**: one package with the same five controls
   (`Benday.Presentation.Wpf.Controls`), the converters
   (`Benday.Presentation.Wpf.ValueConverters`), `Styles/Styles.xaml` and a
   `MessageBoxMessageManager`.
 
-All four packages share one version number (3.0.0); bump them together.
+All four packages share one version number (4.0.0); bump them together.
+
+`ideas-backlog.md` lists the ideas that are not planned, with the design notes for
+each. Read it before proposing a feature; it may already be there with a reason.
 
 ## Goals
 
@@ -81,6 +84,13 @@ dotnet build Benday.Presentation.DemoApp -t:Run -f net11.0-windows10.0.19041.0
 dotnet build Benday.Presentation.DemoApp -t:Run -f net11.0-maccatalyst
 ./run-on-iphone-simulator.sh
 ```
+
+On a Mac whose Xcode is newer than the installed iOS SDK expects, add
+`-p:ValidateXcodeVersion=false` to builds for Apple platforms. On Windows,
+`dotnet build <demo> -t:Run` does not recompile: run a plain `dotnet build`
+of the demo first. `Benday.Presentation.DemoApp/Platforms/` is matched by a
+`platforms/` rule in `.gitignore` on case-insensitive file systems, so a new
+file there needs `git add -f`.
 
 If `dotnet test` prints nothing or mentions VSTest, the project has not been
 restored since a change to its csproj: build it once, then run the tests.
@@ -159,20 +169,25 @@ label, the value, the validation message, and follows `IsVisible` and
 <controls:TextboxField LabelText="First Name" DataContext="{Binding StringField}" />
 ```
 
-WPF controls derive from `FieldControlBase`, which loads the package's
-`Styles/Styles.xaml` itself unless the application defines `FieldLabelStyle`,
-so a consuming app needs nothing in App.xaml. Override the look by defining
-the `Field*Style` keys in the app's resources. Each control's parts are named
-(`_Label`, `_ValidationMessage`, `_Textbox`, `_Combobox`, `_Listbox`,
-`_Value`); the tests find them by name.
+Both UI packages have a `FieldControlBase` that every field control derives
+from. It owns `LabelText` and binds the control's visibility to the view
+model's `IsVisible` (a view model without that property stays visible). Each
+control's parts are named (`_Label`, `_ValidationMessage`, `_Textbox`,
+`_Combobox`, `_Listbox`, `_Value`); the tests find them by name, and the MAUI
+base class finds `_Label` by name to show the label text.
+
+The WPF `FieldControlBase` also loads the package's `Styles/Styles.xaml`
+itself unless the application defines `FieldLabelStyle`, so a consuming app
+needs nothing in App.xaml. Override the look by defining the `Field*Style`
+keys in the app's resources.
 
 A MAUI app calls `UseBendayPresentation()` after `UseMauiApp<App>()` in
 MauiProgram.cs (see the demo app). That loads four dictionaries in front of the
 application's own merged dictionaries, so anything the application defines
 under the same key wins: `Themes/Tokens.xaml` (sizes), the theme's colors
 (`Themes/BendayLight.xaml` or `BendayDark.xaml`), `Styles/Styles.xaml` (the
-`Field*Style` keys) and the value converters. The field controls call
-`BendayTheme.EnsureInitialized()` in their constructors, so they also work in
+`Field*Style` keys) and the value converters. The MAUI `FieldControlBase` calls
+`BendayTheme.EnsureInitialized()` in its constructor, so they also work in
 an app that never called `UseBendayPresentation()`, and an App.xaml written
 for 3.x that merges `Styles/Styles.xaml` itself keeps working.
 
@@ -183,8 +198,27 @@ runs; `BendayTheme.System` (the default) follows the device. For that to work,
 styles and controls read theme values through `DynamicResource`, never
 `StaticResource`. A new color role goes in both theme files under the same key
 (`BendayThemeFixture` checks that) and, if it is used for text or a border,
-in `ThemeContrastFixture`. `theming-plan.md` has the whole plan; WPF does not
-have themes yet.
+in `ThemeContrastFixture`. `theming-plan.md` is the plan the themes came from;
+WPF does not have themes (it is in `ideas-backlog.md`).
+
+Things that are easy to get wrong:
+
+- **Dictionary order is the override mechanism.** `BendayTheme` inserts its
+  dictionaries at the front of the application's merged dictionaries; anything
+  the app defines under the same key wins.
+- **Do not use a trigger or a visual state to change a themed property.** Once
+  the setter is released, the property stops following `DynamicResource`. The
+  list rows use a `BoxView` overlay for selection, and the disabled states only
+  set `Opacity`, for that reason.
+- **Every `Field*Style` has its own `Normal` and `Disabled` visual states.**
+  Without them a control takes the states of the application's implicit style,
+  and the MAUI project template's turn disabled text an unreadable gray.
+- **On Windows the `CollectionView` in `ListboxField` is a WinUI `ItemsView`**
+  with `ItemContainer` rows, not a `ListView`. `ListboxField.xaml.cs` has
+  Windows-only code (`#if WINDOWS`) for tab stops and the selected-row tint. It
+  leans on WinUI internals and has no automated test: after a MAUI or Windows
+  App SDK update, check by hand that a selected row has one highlight and that
+  Tab and Shift+Tab stop once per list, on the selected row.
 
 ### Keeping the two UI layers in step
 

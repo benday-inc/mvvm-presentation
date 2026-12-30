@@ -32,10 +32,17 @@
 	  <PackageLicenseExpression>MIT</PackageLicenseExpression>
 	  <PackageTags>MAUI;MVVM;ViewModel;Xamarin;dotnet;mobile;iOS;Android;macOS;Windows;data-binding;forms;controls</PackageTags>
 	  <Title>Benday.Presentation - MAUI MVVM Toolkit</Title>
-	  <TheVersion>3.0.0</TheVersion>
+	  <TheVersion>4.0.0</TheVersion>
 	  <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
 	  <Version>$(TheVersion)</Version>
 	  <PackageReleaseNotes>
+v4.0.0 - Light and dark themes for the field controls.
+  - New: UseBendayPresentation() in MauiProgram.cs loads the theme, the field styles and the value converters. App.xaml no longer needs to merge Styles.xaml or declare NotVisibilityValueConverterInstance; an App.xaml that still does keeps working
+  - New: BendayTheme.Apply(BendayTheme.Light / Dark / System) switches the theme while the app runs. The default follows the device
+  - New: color roles (BendayTextColor, BendayFieldBackgroundColor and others) and size tokens that an application overrides by defining the same key
+  - New: BendayPageStyle and BendayPrimaryButtonStyle for an application's own pages and buttons
+  - Changed: the default look. DefaultFieldControlHeight is 44 (was 32), styles read their values through DynamicResource and name no font
+  - Changed: a disabled field keeps its colors and is dimmed
 v3.0.0 - .NET 11 support (alongside .NET 10). The view models, interfaces and commands moved to the new Benday.Presentation.Core package, which has no MAUI dependency and is shared with Benday.Presentation.Wpf.
   - Namespaces are unchanged and the moved types are type-forwarded, so existing code and existing binaries keep working
   - This package now holds only the MAUI pieces: value converters, Styles.xaml and MessageBoxMessageManager
@@ -78,7 +85,7 @@ v1.0 - Initial release
 	<Choose>
 	  <When Condition="'$(Configuration)'=='Debug-nuget-pkgs'">
 	    <ItemGroup>
-	      <PackageReference Include="Benday.Presentation.Core" Version="3.0.*" />
+	      <PackageReference Include="Benday.Presentation.Core" Version="4.0.*" />
 	    </ItemGroup>
 	  </When>
 	  <Otherwise>

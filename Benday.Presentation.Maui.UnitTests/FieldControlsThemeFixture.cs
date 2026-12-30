@@ -311,7 +311,7 @@ public class FieldControlsThemeFixture
         MauiTestApplication.Create();
 
         // XAML sets the bindable property and does not go through the LabelText setter
-        var controls = new (ContentView Control, BindableProperty Property)[]
+        var controls = new (FieldControlBase Control, BindableProperty Property)[]
         {
             (new TextboxField(), TextboxField.LabelTextProperty),
             (new TextEditorField(), TextEditorField.LabelTextProperty),

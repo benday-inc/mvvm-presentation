@@ -1,16 +1,12 @@
 # Plan: themed controls for Benday.Presentation 4.0
 
-Written 2026-12-27, updated 2026-12-28 (custom picker added). This is a plan for Ben to approve. No code has been written.
+Written 2026-12-27. **This plan is closed** (Ben, 2026-12-30).
 
 ## Status
 
-- **Phase 1 is implemented** (2026-12-28) using the recommended answers to the decisions below. Not released: `<TheVersion>` is still 3.0.0.
-- Differences from the plan as first written:
-  - Setup is `UseBendayPresentation()` only. `UseBendayControls()` comes with the handler work in phase 2.
-  - The field controls load the theme themselves if the app has not, so an app that calls nothing still works.
-  - The plain `net10.0` and `net11.0` targets on the Controls project and the MAUI test project moved up from phase 2, so phase 1 could be tested.
-  - `FieldListStyle` waits for phase 2. `ListboxField` is already on `CollectionView` (2026-12-29).
-- Verified by 51 tests on .NET 10 and .NET 11, headless on Linux. Not verified: the look on any device, and the demo app, which cannot be built on Linux.
+- **Phase 1 shipped in 4.0.0**: tokens, the light and dark themes, `BendayTheme`, `UseBendayPresentation()`. So did two pieces of phase 2: `ListboxField` on `CollectionView` and the MAUI `FieldControlBase` (without the drawn border and its states).
+- **The rest is not planned.** The drawn field border, the themed message box, `ModalPicker` and the WPF themes moved to `ideas-backlog.md`. The sections below are kept as their design notes, and still read as a plan; treat "will" as "would".
+- The setup call is `UseBendayPresentation()` only. `UseBendayControls()` was never needed.
 
 ## What you get
 
