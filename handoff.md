@@ -53,7 +53,7 @@ On 2026-12-29 and 2026-12-30 it was checked on Ben's Windows machine and these w
 
 ## What has not been verified
 
-- **The Windows-only `ListboxField` code and the disabled-field states on the other platforms.** The first is compiled out there; the second is not. Nothing has been built or run on the Mac, iOS or Android since they went in.
+- **Nothing from the Windows session is unchecked on the other platforms.** On 2026-12-30, at `178e898`, the MAUI solution was rebuilt on the Mac (0 warnings, 0 errors, so the Windows-only code compiles out cleanly) and the MAUI tests pass (59 per target). The disabled-field states were looked at in the demo on Mac Catalyst, the iPhone 17 Pro simulator and the Android 16 emulator: disabled fields and lists are dimmed and readable in the dark theme (and in light on Mac Catalyst), and on Mac Catalyst a field that was disabled follows the theme after it is enabled again.
 - **Row text truncation on Windows.** The demo's item text is shorter than a row at every width the page lays out, so the ellipsis never came up.
 - The .NET 10 iOS targets were not built on the Mac.
 
