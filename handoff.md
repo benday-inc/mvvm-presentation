@@ -1,12 +1,12 @@
-# Handoff: Benday.Presentation 4.0, Windows testing
+# Handoff: Benday.Presentation 4.0, after Windows testing
 
-Written 2026-12-29 for a Claude Code session on Ben's Windows machine. It replaces the handoff written earlier the same day for the Mac. Read `CLAUDE.md` and `theming-plan.md` first; this file is the state of the work and what to check on Windows.
+Updated 2026-12-30 at the end of a Claude Code session on Ben's Windows machine. It replaces the handoff written 2026-12-29 for that session. Read `CLAUDE.md` and `theming-plan.md` first; this file is the state of the work. The Windows testing is done; `windows-testing.md` has the detail.
 
 ## Where things are
 
 | Repo | Branch | State |
 | --- | --- | --- |
-| benday-inc/mvvm-presentation | `claude/wizardly-meitner-1h8tb5` | Pushed. No pull request. `master` untouched. |
+| benday-inc/mvvm-presentation | `claude/wizardly-meitner-1h8tb5` | Pushed through `14375c9`. No pull request. `master` untouched. |
 | benday-inc/MauiPickerBug | `claude/picker-fix-status` | Pushed. No pull request. `master` untouched. Docs only. |
 
 All four packages are still at `<TheVersion>` 3.0.0. **Do not change it** until the release phase: a merge to `master` with a new version publishes to NuGet. Pushing this branch publishes nothing.
@@ -25,6 +25,16 @@ Theming phase 1 (themes, `BendayTheme`, `UseBendayPresentation()`, the MAUI test
 6. **The MAUI demo was reworked.** `MainPage` is a scrolling form of cards with a wrapping row of action buttons and a status row (visibility, enabled, validation, theme). The cards go side by side from 700 wide. The Shell title bar is navy in both themes. The About page is a centered column. The template's Open Sans is no longer applied, so text uses the platform font. The splash is the BDC mark with www.benday.com. iOS and Mac Catalyst got a `UIApplicationSceneManifest` and a `SceneDelegate`, which the 27 SDKs require.
 7. **`MainPageViewModel` has status properties** (`AreFieldsVisible`, `AreFieldsEnabled`, `AreValidationErrorsVisible` and a text version of each), and its toggles now reach `MiscellaneousItems`.
 
+On 2026-12-29 and 2026-12-30 it was checked on Ben's Windows machine and these went on top:
+
+8. **The solutions are `.slnx` files.** `Benday.Presentation-Wpf.slnx` and `Benday.Presentation-Maui.slnx` replace the `.sln` files; the CI workflow and the docs point at them.
+9. **The MAUI demo's window caption follows the theme on Windows** (`App.xaml.cs`, commit `6978005`).
+10. **The WPF combobox greys its text when disabled, and the WPF demo has the MAUI demo's layout**: cards, wrapping action buttons and the status pills (commit `7e67246`). Its page, card and pill colors are hardcoded in `MainWindow.xaml`, copied from the MAUI light theme. The theme dropdown planned for it is in `theming-plan.md` under WPF.
+11. **`ListboxField` has Windows-only code** (`#if WINDOWS` in `ListboxField.xaml.cs`), all of it hung off the platform list in `HandlerChanged`. The other platforms are unchanged, and none of it has an automated test, since it only runs against the real Windows list.
+    - **One tab stop per list** (`8c32cc6`). Shift+Tab from a row used to stop on the list as a whole before leaving it.
+    - **The first selected row has the theme's color** (`e679134`). WinUI's own selected-row tint is cleared for the list.
+    - **Tab and Shift+Tab land on the selected row** (`14375c9`), not on the first row.
+
 ## What has been verified, and where
 
 | Check | Result |
@@ -35,15 +45,18 @@ Theming phase 1 (themes, `BendayTheme`, `UseBendayPresentation()`, the MAUI test
 | Library builds | Plain and Mac Catalyst targets build on .NET 10 and 11; iOS on .NET 11 only. The .NET 10 iOS and all Android targets were not built |
 | Demo on Mac Catalyst | Runs; looked at in light and dark, valid and invalid, enabled and disabled |
 | Demo on iPhone 17 Pro simulator (iOS 26.5) | Runs; looked at in portrait and landscape, light and dark |
-| Demo on Windows (MAUI and WPF) | Ben ran both on 2026-12-29, before the `CollectionView` change: looks good |
+| MAUI solution on Windows | Builds with 0 warnings and 0 errors, including both Windows targets (`net10.0-windows10.0.19041.0`, `net11.0-windows10.0.19041.0`). MAUI tests pass (56 per target), last run at `14375c9` |
+| Demo on Windows (MAUI and WPF) | Ben ran both on 2026-12-29, before the `CollectionView` change: looks good. The checklist below was then worked through in the Windows session |
+| `CollectionView` `ListboxField` on Windows | The ten checks in `windows-testing.md` pass, three of them after the fixes in item 11. Checked in the MAUI demo with real mouse and keyboard input on Windows 11 ARM64 at 200% scaling |
 | Demo on Android | Ben ran it on 2026-12-29: looks good. Run again on the Mac's Android 16 emulator after the `CollectionView` change: the lists select, follow the theme and size to their rows |
 
 ## What has not been verified
 
-- **The `CollectionView` version of `ListboxField` on Windows.** Ben ran the branch on Windows on 2026-12-29 and said it looks good, but that was before commit `af59f94`. `windows-testing.md` is the job for a Windows session.
+- **The Windows-only `ListboxField` code on the other platforms.** It is compiled out there, but nothing has been built or run on the Mac, iOS or Android since it went in.
+- **Row text truncation on Windows.** The demo's item text is shorter than a row at every width the page lays out, so the ellipsis never came up.
 - The .NET 10 iOS targets were not built on the Mac.
 
-The checklist below is the first Windows pass. It is kept for reference; Ben has done it.
+The checklist below is the first Windows pass. It is kept for reference; it has been done.
 
 ## Windows checklist
 
@@ -100,7 +113,9 @@ Run these in order and fix what they turn up.
 - **Disabled text in the dark theme is very faint.** Labels and field text are close to unreadable when disabled.
 - **Android, small things.** The system navigation bar at the bottom stays light in the dark theme. Two action buttons lose the end of their text on a phone ("Change Listbox Selection" shows as "Change Listbox", "Update Label Field" as "Update Label").
 - **Empty cards.** With everything hidden, the demo's "Text" and "Label" cards stay on screen as empty boxes.
-- **The WPF demo has no status display** and none of the new layout. `CLAUDE.md` asks for the two demos to stay in step; the new status properties on `MainPageViewModel` are there for it to bind to.
+- **The WPF demo has no theme switch** and its colors are hardcoded. It has the layout and the status pills now; the dropdown and the theme resources are WPF-phase work in `theming-plan.md`.
+- **The MAUI demo page clips below about 300 wide on Windows** instead of shrinking.
+- **`ListboxField` leans on WinUI internals on Windows.** The three fixes depend on the platform list being a WinUI `ItemsView` with `ItemContainer` rows and on its `ItemContainerSelected*Background` resource keys. A MAUI or Windows App SDK update that changes those would bring the old behavior back without a build error; rerun checks 1 and 9 in `windows-testing.md` after one.
 - **The Notes editor has square corners** while the other fields are rounded. Phase 2 (native borders) covers it.
 - **The selected row reuses `BendayDividerColor`.** A dedicated color role is Ben's call.
 - **User-facing READMEs and release notes say nothing about themes.** That is the release phase.
@@ -121,9 +136,13 @@ Run these in order and fix what they turn up.
 - **Do not use a trigger to change a themed property.** When a trigger's setter is undone, the property stops following `DynamicResource`. The list rows use a `BoxView` overlay for selection for that reason; `ListboxField_RowThatWasSelectedStillFollowsTheTheme` covers it.
 - **`Benday.Presentation.DemoApp/Platforms/` is matched by a `platforms/` rule in `.gitignore`** on case-insensitive file systems. A new file there needs `git add -f`.
 - **`dotnet test` prints nothing for a project that has not been built** since its csproj changed. Build it once, then test.
+- **On Windows, `dotnet build <demo> -t:Run` does not recompile.** Run a plain `dotnet build Benday.Presentation.DemoApp -f net11.0-windows10.0.19041.0` first, then the `-t:Run` line.
+- **On Windows the `CollectionView` is not a `ListView`.** Its platform view is `MauiItemsView`, a WinUI `ItemsView`, and each row is an `ItemContainer`. `ListViewItem...` resource keys do nothing. `windows-testing.md` records what was tried and what crashed.
 - **On the Mac, builds for Apple platforms needed `-p:ValidateXcodeVersion=false`** because Xcode was 27.3 and the SDK expected 27.2. It does not apply on Windows.
 
-## Next steps after Windows
+## Next steps
+
+Windows is done. What is left:
 
 1. Go through the decisions in `theming-plan.md` with Ben.
 2. Ask Ben whether to open a pull request. It would be the first CI run.
