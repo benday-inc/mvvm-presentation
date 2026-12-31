@@ -499,7 +499,7 @@ private static void SummarizeSingleSelect(
     }
 
     builder.Append("Visible: ");
-    builder.AppendLine(viewModel.ToString());
+    builder.AppendLine(viewModel.IsVisible.ToString());
     builder.Append("Valid: ");
     builder.AppendLine(viewModel.IsValid.ToString());
 
