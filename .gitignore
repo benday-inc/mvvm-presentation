@@ -369,3 +369,8 @@ MigrationBackup/
 FodyWeavers.xsd
 
 .claude/settings.json
+
+# docfx output: the API pages and the site are generated (generate-docfx-docs.sh, or the Docs site workflow)
+docfx_project/api/*.yml
+docfx_project/api/.manifest
+docfx_project/_site/

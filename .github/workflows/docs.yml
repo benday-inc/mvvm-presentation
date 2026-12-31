@@ -1,0 +1,79 @@
+name: Docs site
+
+# Builds the documentation site with docfx (the API reference from the four
+# package projects, plus the articles in docfx_project/articles) and, on a
+# push to master, publishes it to GitHub Pages.
+#
+# A pull request builds the site and stops, so a broken article or a broken
+# XML comment shows up before it is merged.
+#
+# Publishing needs the repository's Pages source set to "GitHub Actions"
+# (Settings > Pages > Build and deployment > Source). While it is still set
+# to "Deploy from a branch", the deploy job fails and the site keeps showing
+# the docs folder on master.
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publish at a time. A newer push to a pull request cancels the build for
+# the push before it; a publish from master is never cancelled halfway.
+concurrency:
+  group: docs-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Windows with the MAUI workload, the same as the job that builds the MAUI
+  # packages: docfx loads all four projects to read their public API.
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Install the MAUI workload
+        run: dotnet workload install maui
+
+      - name: Install docfx
+        run: dotnet tool install --global docfx
+
+      # Reads the API from the projects into docfx_project/api, then builds
+      # the site into docfx_project/_site.
+      - name: Build the site
+        run: docfx docfx_project/docfx.json
+
+      - name: Upload the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docfx_project/_site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write      # publish to GitHub Pages
+      id-token: write   # prove the publish comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

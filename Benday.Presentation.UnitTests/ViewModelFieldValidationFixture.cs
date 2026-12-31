@@ -304,6 +304,32 @@ public class ViewModelFieldValidationFixture
     }
 
     [Fact]
+    public void ValidateWith_Attribute_EmptyTextIsLeftToRequired()
+    {
+        var optional = new ViewModelField<string>(string.Empty) { LabelText = "Email" }
+            .ValidateWith(new EmailAddressAttribute())
+            .ValidateWith(new StringLengthAttribute(50) { MinimumLength = 5 })
+            .ValidateWith(new RegularExpressionAttribute("^x+$"));
+
+        AssertThat.IsTrue(optional.Validate(), "An empty optional field should pass every attribute but Required.");
+
+        var required = new ViewModelField<string>(string.Empty) { LabelText = "Email" }
+            .ValidateWith(new RequiredAttribute())
+            .ValidateWith(new EmailAddressAttribute());
+
+        required.Validate();
+
+        var message = required.Messages.ShouldHaveSingleElement("Only Required should complain about an empty field.");
+        AssertThat.AreEqual("The Email field is required.", message.Message, "Message");
+
+        required.Value = "not an email";
+        required.Validate();
+
+        AssertThat.AreEqual(
+            "The Email field is not a valid e-mail address.", required.ValidationMessage, "A value that is not an email");
+    }
+
+    [Fact]
     public void ValidateWith_AttributeThatNeedsAValidationContext_Works()
     {
         var sut = new ViewModelField<string>("abc") { LabelText = "Code" }

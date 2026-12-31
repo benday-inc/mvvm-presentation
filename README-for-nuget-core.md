@@ -90,7 +90,12 @@ public class PersonViewModel : MessagingViewModelBase
 
 ## Documentation
 
-Full documentation: https://benday-inc.github.io/mvvm-presentation/
+Guides and the API reference: https://benday-inc.github.io/mvvm-presentation/
+
+- [Getting started](https://benday-inc.github.io/mvvm-presentation/articles/intro.html)
+- [Validation and typed input](https://benday-inc.github.io/mvvm-presentation/articles/validation.html)
+- [Lists](https://benday-inc.github.io/mvvm-presentation/articles/lists.html)
+- [Testing your view models](https://benday-inc.github.io/mvvm-presentation/articles/testing.html)
 
 ## Suggestions, Problems, or Bugs?
 

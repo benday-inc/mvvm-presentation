@@ -279,10 +279,25 @@ and shown in both demo apps through `MainPageViewModel`.
 
 ## Docs
 
+`docfx_project/` is the documentation site: `index.md`, the articles in `articles/`
+(`intro.md` is Getting started, `validation.md`, `lists.md`, `testing.md`; `toc.yml`
+lists them) and the API reference, which docfx reads from the four package projects.
+
+- **Every sample in an article is a test.** `ValidationGuideSamplesFixture` holds the
+  samples of `validation.md`; `DocsSamplesFixture` holds those of `intro.md`, `lists.md`
+  and `testing.md`, which share one `PersonViewModel`. Change a sample and its test
+  together, and run the test to get the exact messages before quoting them.
+- **Build it with `./generate-docfx-docs.sh`**, or `./serve-docfx-docs.sh` to read it in a
+  browser. The output (`docfx_project/api/*.yml` and `docfx_project/_site`) is not in git.
+- **`.github/workflows/docs.yml` builds the site on a pull request and publishes it to
+  GitHub Pages on a push to `master`.** Publishing needs the repository's Pages source set
+  to "GitHub Actions". The `docs/` folder is the older, hand-copied site (it was what Pages
+  served from `master`); delete it and `copy-docfx-site-to-docs.sh` once the workflow has
+  published.
+
 `README.md` is the repo page. Each package has its own NuGet README at the
 repo root (`README-for-nuget-core.md`, `-presentation.md`, `-controls.md`,
-`-wpf.md`), packed by that project's csproj. `docfx_project/` builds the API
-site (`generate-docfx-docs.sh`).
+`-wpf.md`), packed by that project's csproj.
 
 ## Versions and releasing
 

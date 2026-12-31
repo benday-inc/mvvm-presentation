@@ -1,2 +1,8 @@
-- name: Introduction
+- name: Getting started
   href: intro.md
+- name: Validation and typed input
+  href: validation.md
+- name: Lists
+  href: lists.md
+- name: Testing your view models
+  href: testing.md

@@ -296,13 +296,16 @@ public class SignUpViewModel
         new ViewModelField<int>(0) { LabelText = "Age" }
             .ValidateRange(18, 120, "{0} must be from 18 to 120.");
 
-    public ViewModelField<string> UserName { get; } =
-        new ViewModelField<string>(string.Empty) { LabelText = "User name" }
-            .ValidateWith(value => value.Length >= 3, "{0} needs at least 3 characters.");
+    public ViewModelField<decimal> Price { get; } =
+        new ViewModelField<decimal>(19.99m)
+        {
+            LabelText = "Price",
+            TextConverter = new CurrencyTextConverter()   // "$19.99"
+        };
 
     public bool Save()
     {
-        var fields = new IValidatableField[] { Email, Age, UserName };
+        var fields = new IValidatableField[] { Email, Age, Price };
 
         // run every field's rules, then save only if all of them passed
         var results = fields.Select(field => field.Validate()).ToList();
@@ -313,46 +316,21 @@ public class SignUpViewModel
 ```
 
 ```xml
-<!-- the label comes from the view model -->
+<!-- the label, the text and the messages all come from the field -->
 <controls:TextboxField DataContext="{Binding Age}" />
 ```
 
-**Text and Value.** A text control binds to the field's `Text`. Text that parses sets
-`Value`. Text that does not parse leaves `Value` at its last good value, sets `HasInputError`
-and shows a message such as "Enter a whole number."; `Validate()` returns false until it is
-fixed. Setting `Value` from code rewrites `Text`. Parsing and formatting use the current
-culture. A `TextboxField` leaves the text as it was typed until the user leaves the field,
-then shows the value in the field's format ("007" becomes "7").
+- **Typed input.** Letters typed into `Age` do not become `0`. The field keeps its last good
+  value, shows "Enter a whole number." and fails `Validate()` until the text is fixed.
+- **Rules.** `ValidateWith` takes a function, a `System.ComponentModel.DataAnnotations`
+  attribute or your own `IFieldValidator<T>`; `ValidateRange` is built in. `{0}` in a message
+  is the field's label.
+- **Messages.** `AddError(...)` reports what a rule cannot know, such as "That email is
+  already registered." Setting `IsValid` and `ValidationMessage` by hand still works.
 
-For a value object or a display format of your own, set the field's `TextConverter` to an
-`IFieldTextConverter<T>`. Two come with the package: `ParsableTextConverter<T>` takes a
-format string and works for any type that implements `IParsable<T>`, and
-`CurrencyTextConverter` is for money:
-
-```csharp
-public ViewModelField<decimal> Price { get; } =
-    new ViewModelField<decimal>(19.99m)
-    {
-        LabelText = "Price",
-        TextConverter = new CurrencyTextConverter()   // "$19.99"; "19.999" is an input error
-    };
-```
-
-It uses the current culture's currency symbol and number of decimal places.
-`ShowCurrencySymbol = false` shows the number alone, and `DecimalPlaces` and `Culture`
-override the culture's own.
-
-**Rules.** `ValidateWith` takes a function, a DataAnnotations attribute or an
-`IFieldValidator<T>`, and a field can have several. Nothing runs until you call `Validate()`,
-so a new form does not open covered in errors; set `ValidateOnValueChanged` to check as the
-user types. `{0}` in a message is replaced by the field's `LabelText`.
-
-**Messages.** Everything that is wrong with a field is in its `Messages` list, each with a
-source: `Input` (the text did not parse), `Rule` (a validator failed) or `Manual` (the view
-model said so). `IsValid` is true when the list is empty. `ValidationMessage` is the messages,
-one per line. To report something a rule cannot know, such as "That email is taken.", call
-`AddError(...)`; `ClearErrors()` removes what you added. Setting `IsValid` and
-`ValidationMessage` by hand still works.
+**[The validation guide](docfx_project/articles/validation.md)** has a sample for each of
+these: nullable fields, money, dates, a converter for your own value object, a validator
+class, rules across two fields, and how to unit test a form.
 
 ## Themes (.NET MAUI)
 
@@ -395,7 +373,14 @@ and the WPF package have no breaking changes.
 
 ## Documentation
 
-Full documentation: https://benday-inc.github.io/mvvm-presentation/
+The guides, each with samples that are also unit tests in this repository:
+
+- [Getting started](docfx_project/articles/intro.md): install, write a view model, show it in WPF and in .NET MAUI, test it
+- [Validation and typed input](docfx_project/articles/validation.md)
+- [Lists](docfx_project/articles/lists.md)
+- [Testing your view models](docfx_project/articles/testing.md)
+
+The same guides and the API reference are at https://benday-inc.github.io/mvvm-presentation/
 
 ## Demo Applications
 

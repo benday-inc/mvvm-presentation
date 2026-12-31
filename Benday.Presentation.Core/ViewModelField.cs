@@ -516,6 +516,11 @@ public class ViewModelField<T> : ViewModelBase, INotifyPropertyChanged, IVisible
     /// Adds a System.ComponentModel.DataAnnotations attribute as a rule, for example
     /// <c>new RequiredAttribute()</c> or <c>new RangeAttribute(1, 10)</c>.
     /// </summary>
+    /// <remarks>
+    /// As elsewhere in .NET, an attribute other than Required does not complain about a
+    /// missing value: the empty text of a string field is given to it as null. Add a
+    /// RequiredAttribute when the field must have a value.
+    /// </remarks>
     /// <param name="attribute">The attribute that checks the value.</param>
     /// <param name="message">
     /// Optional. Becomes the attribute's ErrorMessage, so it takes the attribute's own
@@ -531,8 +536,19 @@ public class ViewModelField<T> : ViewModelBase, INotifyPropertyChanged, IVisible
             attribute.ErrorMessage = message;
         }
 
-        _Validators.Add(value =>
+        _Validators.Add(fieldValue =>
         {
+            // The attributes other than Required pass a null value and leave "is there a
+            // value at all" to Required. A string field is never null, so its empty text
+            // is given to them as null; without this an empty email field would report
+            // both "required" and "not a valid e-mail address".
+            object? value = fieldValue;
+
+            if (fieldValue is string { Length: 0 } && attribute is not RequiredAttribute)
+            {
+                value = null;
+            }
+
             if (attribute.RequiresValidationContext == true)
             {
                 var context = new ValidationContext(this) { DisplayName = NameForMessages };
