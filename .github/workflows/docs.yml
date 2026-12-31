@@ -8,9 +8,8 @@ name: Docs site
 # XML comment shows up before it is merged.
 #
 # Publishing needs the repository's Pages source set to "GitHub Actions"
-# (Settings > Pages > Build and deployment > Source). While it is still set
-# to "Deploy from a branch", the deploy job fails and the site keeps showing
-# the docs folder on master.
+# (Settings > Pages > Build and deployment > Source), which it is. Set to
+# "Deploy from a branch", the deploy job fails.
 
 on:
   push:

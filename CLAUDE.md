@@ -324,10 +324,8 @@ lists them) and the API reference, which docfx reads from the four package proje
 - **Build it with `./generate-docfx-docs.sh`**, or `./serve-docfx-docs.sh` to read it in a
   browser. The output (`docfx_project/api/*.yml` and `docfx_project/_site`) is not in git.
 - **`.github/workflows/docs.yml` builds the site on a pull request and publishes it to
-  GitHub Pages on a push to `master`.** Publishing needs the repository's Pages source set
-  to "GitHub Actions". The `docs/` folder is the older, hand-copied site (it was what Pages
-  served from `master`); delete it and `copy-docfx-site-to-docs.sh` once the workflow has
-  published.
+  GitHub Pages on a push to `master`.** The repository's Pages source is "GitHub Actions"
+  (set 2026-12-31); nothing is copied by hand and there is no `docs/` folder any more.
 
 The "More from Benday" section (Ben's other libraries) is the same text in `README.md`,
 the four package READMEs and `docfx_project/index.md`; change all six together.
@@ -344,8 +342,7 @@ package csproj sets it once, as `<TheVersion>` (`Version` and
 `<PackageReleaseNotes>`.
 
 `.github/workflows/benday-presentation.yml` runs on pull requests and on
-pushes to `master` (changes only under `docs/` or `docfx_project/` don't
-trigger it):
+pushes to `master` (changes only under `docfx_project/` don't trigger it):
 
 - `core-and-wpf` (Windows): builds `Benday.Presentation-Wpf.slnx` in Release,
   runs every test project, packs Core and Wpf.
