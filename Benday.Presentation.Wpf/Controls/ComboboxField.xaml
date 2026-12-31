@@ -18,7 +18,7 @@
         <TextBlock
             Grid.Row="0"
             x:Name="_Label"
-            Text="{Binding LabelText, RelativeSource={RelativeSource AncestorType={x:Type local:FieldControlBase}}}"
+            Text="{Binding DisplayLabelText, RelativeSource={RelativeSource AncestorType={x:Type local:FieldControlBase}}}"
             IsEnabled="{Binding IsEnabled, FallbackValue=True}"
             Style="{DynamicResource FieldLabelStyle}" />
 

@@ -110,6 +110,22 @@ Up to version 2.1 the view models lived in Benday.Presentation, which required M
 moved to Benday.Presentation.Core. The namespace is still `Benday.Presentation` and the MAUI
 package forwards the moved types, so existing MAUI code keeps working.
 
+## What's new in 4.1
+
+- **Typed text input.** A text box bound to a `ViewModelField<int>` used to turn "7abc" into
+  `0` without a word. Now the field keeps its last good value, `IsValid` is false and the
+  control shows "Enter a whole number." `double`, `decimal`, dates, times and nullable types
+  work the same way, in the current culture.
+- **Validation rules on the field**: `ValidateWith(...)` takes a function, a
+  `System.ComponentModel.DataAnnotations` attribute or your own `IFieldValidator<T>`, and
+  `ValidateRange(min, max)` is built in. `Validate()` runs them.
+- **A list of messages per field**: `Messages`, `AddError(...)` and `ClearErrors()`. `IsValid`
+  and `ValidationMessage` read from the list, and their setters still work.
+- **`LabelText` on the view model.** A control shows it unless its own `LabelText` is set, and
+  validation messages use it as the field's name.
+
+Nothing in 4.1 breaks 4.0 code. See [Validation and typed input](#validation-and-typed-input).
+
 ## What's new in 4.0
 
 - **Light and dark themes for .NET MAUI.** The field controls have a designed look out of the
@@ -127,7 +143,7 @@ See [Upgrading from 3.x](#upgrading-from-3x) for what changes in an existing app
 
 ### Benday.Presentation.Core
 
-- **ViewModelField<T>** - One object per form field: `Value`, `IsVisible`, `IsEnabled`, `IsValid` and `ValidationMessage`
+- **ViewModelField<T>** - One object per form field: `Value`, `Text`, `LabelText`, `IsVisible`, `IsEnabled`, `IsValid` and `ValidationMessage`, with typed text input and validation rules
 - **SelectableCollectionViewModel<T>** - Observable collections with automatic selection tracking (single or multi-select), drag-and-drop reordering via `Move()`, and selection interception via `BeforeSetSelectedItem`
 - **FilterableListViewModel<T>** - A selectable collection with a `Filter` text property
 - **MessagingViewModelBase / IMessageManager** - Display message boxes and dialogs from your ViewModels
@@ -261,6 +277,83 @@ builder
 
 The controls automatically handle labels, validation messages, visibility, and enabled state.
 
+## Validation and typed input
+
+A field knows its label, parses what the user types, and can check itself.
+
+```csharp
+using System.ComponentModel.DataAnnotations;
+using Benday.Presentation;
+
+public class SignUpViewModel
+{
+    public ViewModelField<string> Email { get; } =
+        new ViewModelField<string>(string.Empty) { LabelText = "Email" }
+            .ValidateWith(new RequiredAttribute())
+            .ValidateWith(new EmailAddressAttribute(), "{0} does not look like an email address.");
+
+    public ViewModelField<int> Age { get; } =
+        new ViewModelField<int>(0) { LabelText = "Age" }
+            .ValidateRange(18, 120, "{0} must be from 18 to 120.");
+
+    public ViewModelField<string> UserName { get; } =
+        new ViewModelField<string>(string.Empty) { LabelText = "User name" }
+            .ValidateWith(value => value.Length >= 3, "{0} needs at least 3 characters.");
+
+    public bool Save()
+    {
+        var fields = new IValidatableField[] { Email, Age, UserName };
+
+        // run every field's rules, then save only if all of them passed
+        var results = fields.Select(field => field.Validate()).ToList();
+
+        return results.All(isValid => isValid);
+    }
+}
+```
+
+```xml
+<!-- the label comes from the view model -->
+<controls:TextboxField DataContext="{Binding Age}" />
+```
+
+**Text and Value.** A text control binds to the field's `Text`. Text that parses sets
+`Value`. Text that does not parse leaves `Value` at its last good value, sets `HasInputError`
+and shows a message such as "Enter a whole number."; `Validate()` returns false until it is
+fixed. Setting `Value` from code rewrites `Text`. Parsing and formatting use the current
+culture. A `TextboxField` leaves the text as it was typed until the user leaves the field,
+then shows the value in the field's format ("007" becomes "7").
+
+For a value object or a display format of your own, set the field's `TextConverter` to an
+`IFieldTextConverter<T>`. Two come with the package: `ParsableTextConverter<T>` takes a
+format string and works for any type that implements `IParsable<T>`, and
+`CurrencyTextConverter` is for money:
+
+```csharp
+public ViewModelField<decimal> Price { get; } =
+    new ViewModelField<decimal>(19.99m)
+    {
+        LabelText = "Price",
+        TextConverter = new CurrencyTextConverter()   // "$19.99"; "19.999" is an input error
+    };
+```
+
+It uses the current culture's currency symbol and number of decimal places.
+`ShowCurrencySymbol = false` shows the number alone, and `DecimalPlaces` and `Culture`
+override the culture's own.
+
+**Rules.** `ValidateWith` takes a function, a DataAnnotations attribute or an
+`IFieldValidator<T>`, and a field can have several. Nothing runs until you call `Validate()`,
+so a new form does not open covered in errors; set `ValidateOnValueChanged` to check as the
+user types. `{0}` in a message is replaced by the field's `LabelText`.
+
+**Messages.** Everything that is wrong with a field is in its `Messages` list, each with a
+source: `Input` (the text did not parse), `Rule` (a validator failed) or `Manual` (the view
+model said so). `IsValid` is true when the list is empty. `ValidationMessage` is the messages,
+one per line. To report something a rule cannot know, such as "That email is taken.", call
+`AddError(...)`; `ClearErrors()` removes what you added. Setting `IsValid` and
+`ValidationMessage` by hand still works.
+
 ## Themes (.NET MAUI)
 
 The MAUI packages come with a light and a dark theme. By default the controls follow the
@@ -321,7 +414,9 @@ Two demo apps show every control over the same `MainPageViewModel` (in **Benday.
 | Class | Purpose |
 |-------|---------|
 | `ViewModelBase` | Base class with `INotifyPropertyChanged` implementation and `DebuggingTag` |
-| `ViewModelField<T>` | Wraps a field value with `Value`, `IsVisible`, `IsEnabled`, `IsValid`, `ValidationMessage` |
+| `ViewModelField<T>` | Wraps a field value with `Value`, `Text`, `LabelText`, `IsVisible`, `IsEnabled`, `IsValid`, `ValidationMessage`, `Messages` and validation rules |
+| `IFieldTextConverter<T>`, `ParsableTextConverter<T>`, `CurrencyTextConverter` | Turn a field's value into text and back |
+| `IFieldValidator<T>`, `IValidatableField` | A reusable validation rule; a field that can validate itself |
 | `SelectableCollectionViewModel<T>` | Collection with selection tracking, `OnItemSelected` event, `Move()` for reordering, `BeforeSetSelectedItem` for interception |
 | `SingleSelectListViewModel` | Specialized collection for dropdown/combobox scenarios |
 | `MessagingViewModelBase` | Extends ViewModelBase with `IMessageManager` for dialogs |

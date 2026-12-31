@@ -36,7 +36,7 @@
             Grid.Row="2"
             x:Name="_Value"
             IsEnabled="{Binding IsEnabled}"
-            Text="{Binding Value, Mode=TwoWay}"
+            Text="{Binding Text, Mode=OneWay}"
             Style="{DynamicResource FieldValueLabelStyle}">
         </Label>
     </Grid>

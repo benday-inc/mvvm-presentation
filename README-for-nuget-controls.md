@@ -42,6 +42,16 @@ yet. A `ComboboxField` whose `BindingContext` is set once is not affected.
 
 *Got ideas for features you'd like to see? Found a bug? Let us know by submitting an issue https://github.com/benday-inc/mvvm-presentation/issues*. *Want to contribute? Submit a pull request.*
 
+## New in 4.1
+
+- **Typed text input.** A `TextboxField` bound to a `ViewModelField<int>` no longer turns
+  "7abc" into `0`. The field keeps its last good value and the control shows "Enter a whole
+  number." `double`, `decimal`, date, time and nullable fields work in a `TextboxField` too.
+- **Labels from the view model.** Set `LabelText` on the `ViewModelField` and leave it off the
+  control; a `LabelText` on the control still wins.
+- **Validation rules** on the field show in the control's validation message. See
+  Benday.Presentation.Core.
+
 ## New in 4.0
 
 | Light | Dark |

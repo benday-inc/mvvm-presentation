@@ -382,4 +382,158 @@ public class FieldControlFixture
             AssertThat.IsTrue(items.Items[1].IsSelected, "Selecting in the list box should select the item.");
         });
     }
+
+    [Fact]
+    public void TextboxField_IntFieldWithTextThatIsNotANumber_ShowsTheInputErrorAndKeepsTheValue()
+    {
+        StaThread.Run(() =>
+        {
+            var field = new ViewModelField<int>(123);
+            var sut = new TextboxField { DataContext = field };
+            Layout(sut);
+            var textbox = Find<TextBox>(sut, "_Textbox");
+            var message = Find<TextBlock>(sut, "_ValidationMessage");
+
+            textbox.Text = "123abc";
+            StaThread.DoEvents();
+
+            AssertThat.AreEqual(123, field.Value, "The view model should keep its last good value.");
+            AssertThat.AreEqual("123abc", textbox.Text, "The text box should keep what was typed.");
+            AssertThat.AreEqual(Visibility.Visible, message.Visibility, "The input error should be visible.");
+            AssertThat.AreEqual(field.InputErrorMessage, message.Text, "The input error message");
+
+            textbox.Text = "124";
+            StaThread.DoEvents();
+
+            AssertThat.AreEqual(124, field.Value, "View model value");
+            AssertThat.AreEqual(Visibility.Collapsed, message.Visibility, "The input error should be gone.");
+        });
+    }
+
+    [Fact]
+    public void TextboxField_WhenTheValueIsSetFromCode_ReplacesTextThatDidNotParse()
+    {
+        StaThread.Run(() =>
+        {
+            var field = new ViewModelField<int>(1);
+            var sut = new TextboxField { DataContext = field };
+            Layout(sut);
+            var textbox = Find<TextBox>(sut, "_Textbox");
+            textbox.Text = "x";
+            StaThread.DoEvents();
+
+            field.Value = 42;
+            StaThread.DoEvents();
+
+            AssertThat.AreEqual("42", textbox.Text, "Textbox text");
+        });
+    }
+
+    [Fact]
+    public void FieldControl_ShowsAFailedRule()
+    {
+        StaThread.Run(() =>
+        {
+            var field = new ViewModelField<int>(500) { LabelText = "Age" }
+                .ValidateRange(1, 120, "{0} must be from 1 to 120.");
+            var sut = new TextboxField { DataContext = field };
+            Layout(sut);
+            var message = Find<TextBlock>(sut, "_ValidationMessage");
+
+            field.Validate();
+            StaThread.DoEvents();
+
+            AssertThat.AreEqual(Visibility.Visible, message.Visibility, "The message should be visible.");
+            AssertThat.AreEqual("Age must be from 1 to 120.", message.Text, "The message");
+        });
+    }
+
+    [Fact]
+    public void LabelText_ComesFromTheViewModel()
+    {
+        StaThread.Run(() =>
+        {
+            var field = new ViewModelField<string>("hello") { LabelText = "First Name" };
+            var controls = new FieldControlBase[]
+            {
+                new TextboxField(), new TextEditorField(), new LabelField(),
+                new ComboboxField(), new ListboxField()
+            };
+
+            foreach (var sut in controls)
+            {
+                sut.DataContext = field;
+                Layout(sut);
+
+                AssertThat.AreEqual("First Name", Find<TextBlock>(sut, "_Label").Text,
+                    $"{sut.GetType().Name} should show the view model's label.");
+            }
+
+            field.LabelText = "Given Name";
+            StaThread.DoEvents();
+
+            foreach (var sut in controls)
+            {
+                AssertThat.AreEqual("Given Name", Find<TextBlock>(sut, "_Label").Text,
+                    $"{sut.GetType().Name} should follow the view model's label.");
+            }
+        });
+    }
+
+    [Fact]
+    public void LabelText_OnTheControl_WinsOverTheViewModel()
+    {
+        StaThread.Run(() =>
+        {
+            var field = new ViewModelField<string>("hello") { LabelText = "From the view model" };
+            var sut = new TextboxField { LabelText = "From the control", DataContext = field };
+            Layout(sut);
+
+            AssertThat.AreEqual("From the control", Find<TextBlock>(sut, "_Label").Text, "Label text");
+            AssertThat.AreEqual("From the control", sut.DisplayLabelText, "DisplayLabelText");
+
+            sut.LabelText = string.Empty;
+            StaThread.DoEvents();
+
+            AssertThat.AreEqual("From the view model", Find<TextBlock>(sut, "_Label").Text,
+                "An empty label on the control should fall back to the view model's label.");
+        });
+    }
+
+    [Fact]
+    public void LabelText_ComesFromAListViewModel()
+    {
+        StaThread.Run(() =>
+        {
+            var list = CreateList();
+            list.LabelText = "Country";
+            var sut = new ComboboxField { DataContext = list };
+            Layout(sut);
+
+            AssertThat.AreEqual("Country", Find<TextBlock>(sut, "_Label").Text, "Label text");
+        });
+    }
+
+    [Fact]
+    public void TextboxField_WhenItLosesFocus_ShowsTheValueInTheFieldsFormat()
+    {
+        StaThread.Run(() =>
+        {
+            var field = new ViewModelField<int>(1);
+            var sut = new TextboxField { DataContext = field };
+            Layout(sut);
+            var textbox = Find<TextBox>(sut, "_Textbox");
+
+            textbox.Text = "007";
+            StaThread.DoEvents();
+
+            AssertThat.AreEqual("007", textbox.Text, "The text should stay as typed while the user is in the field.");
+
+            textbox.RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
+            StaThread.DoEvents();
+
+            AssertThat.AreEqual("7", textbox.Text, "Textbox text after leaving the field");
+            AssertThat.AreEqual(7, field.Value, "View model value");
+        });
+    }
 }

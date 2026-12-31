@@ -14,79 +14,49 @@ below.
 
 ## View models (Core)
 
-### Validation hooks on `ViewModelField<T>`
+4.1.0 built three ideas that used to be here: validation hooks on `ViewModelField<T>`,
+`System.ComponentModel` validation, and value objects as field types (through
+`IFieldTextConverter<T>`). `field-input-and-validation-plan.md` is the design. What that
+work left for later:
 
-`ViewModelField<T>` carries `IsValid` and `ValidationMessage`, but nothing runs a rule:
-the view model sets both by hand. The idea is that a field can validate itself.
+### Messages and rules on the list view models
 
-Proposed design, not built. Ben wants to think about it more; his leaning is an
-injected strategy, perhaps with a lambda form.
+`SelectableCollectionViewModel<T>` still has a hand-set `IsValid` and `ValidationMessage`.
+Give it `Messages`, `AddError`, `ValidateWith` and `Validate()` like a field, for rules such
+as "pick a country", and have it implement `IValidatableField`.
 
-```csharp
-// The strategy. A class implements it when a rule is reused or needs its own tests.
-public interface IFieldValidator<T>
-{
-    FieldValidationResult Validate(T value);
-}
+### Validation attributes on the property
 
-public sealed class FieldValidationResult
-{
-    public bool IsValid { get; }
-    public string Message { get; }
+`[Range(1, 120)] public ViewModelField<int> Age { get; }`, with a call in the view model's
+constructor that finds the attributes and attaches them to each field. It needs reflection
+on the owner, and it can take the display name from the property name or a `[Display]`
+attribute. It builds on `ValidateWith(ValidationAttribute)`.
 
-    public static FieldValidationResult Valid { get; }
-    public static FieldValidationResult Invalid(string message);
-}
+### Message severity: warnings
 
-// added to ViewModelField<T>
-public IFieldValidator<T>? Validator { get; set; }      // the injected strategy; null by default
-public bool Validate();                                 // runs it, sets IsValid and ValidationMessage
-public bool ValidateOnValueChanged { get; set; }        // off by default
-public ViewModelField<T> ValidateWith(Func<T, FieldValidationResult> validate);
-public ViewModelField<T> ValidateWith(Func<T, bool> isValid, string message);
-```
+`Messages` and `FieldMessage` were named so that a `Severity` (default `Error`) and an
+`AddWarning(...)` can be added without a breaking change; `IsValid` would ignore warnings.
+The cost is in showing them: a second label style, a color role in both theme files, a
+contrast check, and the same in WPF. Informational text is better served by a help text
+property on the field; debug text is logging, not a field concern.
 
-```csharp
-public ViewModelField<string> FirstName { get; } =
-    new ViewModelField<string>(string.Empty)
-        .ValidateWith(value => !string.IsNullOrWhiteSpace(value), "First name is required.");
+### Clearing behavior for hand-added messages
 
-public ViewModelField<string> Email { get; } =
-    new ViewModelField<string>(string.Empty) { Validator = new EmailValidator() };
-```
+An `AddError(message, FieldMessageClearing)` overload, for a message such as "This email
+is taken." that should disappear when the value changes. The default stays "until cleared".
 
-Rules of the design:
+### Date and time controls
 
-- A field with no validator behaves exactly as it does today: `Validate()` returns the
-  current `IsValid` and changes nothing, so code that sets `IsValid` by hand keeps working.
-- A passing result sets `IsValid` to true and clears `ValidationMessage`.
-- Nothing validates on its own unless `ValidateOnValueChanged` is on, so a new form does
-  not open covered in errors.
-- One validator per field. A validator that needs several checks does them itself.
+`DateOnly`, `TimeOnly` and `DateTime` fields already work in a `TextboxField` (both demos
+show them). The idea is
+a control over each platform's native picker. .NET MAUI has a date picker and a time
+picker; WPF has only a date picker, so time on WPF stays a text box.
 
-Open questions:
+### Numeric keyboard on .NET MAUI
 
-1. The name of the lambda form: `ValidateWith(...)` or something like `OnValidate`. The
-   class already has `OnValueChanged`, which is an event, so `OnValidate` as a property
-   that returns a result may read wrongly.
-2. One validator or a list of rules. A list reads well for stacked rules but brings
-   ordering and first-failure-or-all questions.
-3. What the lambda returns: a result object, or just the error message (null when valid).
-4. Whether `SelectableCollectionViewModel<T>` gets the same slot ("pick a country").
-5. An `IValidatableField { bool Validate(); }` interface, so a view model can validate a
-   set of fields in a loop.
-
-### `System.ComponentModel` validation
-
-Let a field use the standard attributes (`Required`, `StringLength`, `Range`) through
-`Validator`, as one kind of validator. It depends on the validation hooks above.
-
-### Value objects as field types: `ViewModelField<Phone>`, `ViewModelField<Name>`
-
-A value object already works as `T`. What is missing is the conversion between the text
-a user types and the object, and a control that knows how to do it. Ben's concern: this
-starts to blur the line between model and view model. Validation hooks would cover most
-of the need, since a phone number that does not parse is a validation failure.
+Have `TextboxField` pick a numeric keyboard when the field's type is a number. Not built
+in 4.1 because the iOS number pad has no minus sign, so it would stop negative numbers;
+it needs an opt-in or a per-platform choice.
 
 ### Composite and nested fields: `ViewModelField<Address>`, a field group
 

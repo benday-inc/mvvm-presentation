@@ -30,7 +30,7 @@ Benday.Presentation.Core          net10.0, net11.0           the view models; no
   (`Benday.Presentation.Wpf.ValueConverters`), `Styles/Styles.xaml` and a
   `MessageBoxMessageManager`.
 
-All four packages share one version number (4.0.0); bump them together.
+All four packages share one version number (4.1.0); bump them together.
 
 `ideas-backlog.md` lists the ideas that are not planned, with the design notes for
 each. Read it before proposing a feature; it may already be there with a reason.
@@ -129,12 +129,37 @@ Don't pin a number there.
 
 1. **ViewModelBase**: `INotifyPropertyChanged` via `RaisePropertyChanged()`.
 
-2. **ViewModelField<T>**: one object per form field with `Value`, `IsVisible`,
-   `IsEnabled`, `IsValid` and `ValidationMessage`. A control binds to the
-   whole field. **The constructor argument is the initial value, not a label**
-   (`new ViewModelField<string>(string.Empty)`); the label is the control's
-   `LabelText`. Setters raise PropertyChanged even when the value is unchanged;
-   existing callers rely on that, so leave it.
+2. **ViewModelField<T>**: one object per form field with `Value`, `Text`,
+   `LabelText`, `IsVisible`, `IsEnabled`, `IsValid` and `ValidationMessage`. A
+   control binds to the whole field. **The constructor argument is the initial
+   value, not a label** (`new ViewModelField<string>(string.Empty)`); the label
+   is the field's `LabelText` property or the control's `LabelText`, which wins
+   when it is set. Setters raise PropertyChanged even when the value is
+   unchanged; existing callers rely on that, so leave it.
+
+   - **Text and parsing.** Text controls bind to `Text`. An
+     `IFieldTextConverter<T>` (`TextConverter`) turns the value into text and
+     back; the defaults are in `FieldTextConverters.cs`, listed type by type so
+     nothing builds a generic type at run time (iOS compiles ahead of time).
+     Setting `Text` never rewrites `Text`; setting `Value` and `FormatText()`
+     do. `TextboxField` calls `FormatText()` when it loses focus, through
+     `ITextField`. Text that does not parse leaves `Value` alone and sets
+     `HasInputError`. `CurrencyTextConverter` is the converter for money.
+   - **Messages.** `Messages` is the list of what is wrong, each entry with a
+     `FieldMessageSource`: `Input` (cleared by the next good parse), `Rule`
+     (cleared by the next `Validate()`), `Manual` (cleared by `ClearErrors()`).
+     `IsValid` is "no messages". The `IsValid` and `ValidationMessage` setters
+     manage one `Manual` entry of their own, for code written before 4.1; do
+     not let parsing or `Validate()` touch it.
+   - **Validation.** `ValidateWith(...)` (a function, an `IFieldValidator<T>`
+     or a DataAnnotations attribute) and `ValidateRange(...)` add rules;
+     `Validate()` runs them and runs nothing while there is an input error.
+     "{0}" in a message is the field's `LabelText`, or "value" without one.
+     Core may use `System.ComponentModel.DataAnnotations` but takes no
+     third-party validation library.
+
+   `field-input-and-validation-plan.md` is the design these came from. The
+   list view models have `LabelText` but not yet messages or rules.
 
 3. **SelectableCollectionViewModel<T>**: a collection of `ISelectable` items
    with selection tracking. Single-select by default; `AllowMultipleSelections
@@ -170,8 +195,11 @@ label, the value, the validation message, and follows `IsVisible` and
 ```
 
 Both UI packages have a `FieldControlBase` that every field control derives
-from. It owns `LabelText` and binds the control's visibility to the view
-model's `IsVisible` (a view model without that property stays visible). Each
+from. It owns `LabelText`, falls back to the view model's `LabelText` when its
+own is empty, and binds the control's visibility to the view model's
+`IsVisible` (a view model without those properties has no label of its own and
+stays visible). `TextboxField`, `TextEditorField` and `LabelField` bind to the
+view model's `Text`, with no converter. Each
 control's parts are named (`_Label`, `_ValidationMessage`, `_Textbox`,
 `_Combobox`, `_Listbox`, `_Value`); the tests find them by name, and the MAUI
 base class finds `_Label` by name to show the label text.

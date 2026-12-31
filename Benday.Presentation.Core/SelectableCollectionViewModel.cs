@@ -464,6 +464,25 @@ public class SelectableCollectionViewModel<T> : ViewModelBase, IVisibleField whe
         }
     }
 
+    private const string LabelTextPropertyName = "LabelText";
+
+    private string _LabelText = string.Empty;
+    /// <summary>
+    /// The list's label. A field control shows it unless the control's own LabelText is set.
+    /// </summary>
+    public string LabelText
+    {
+        get
+        {
+            return _LabelText;
+        }
+        set
+        {
+            _LabelText = value ?? string.Empty;
+            RaisePropertyChanged(LabelTextPropertyName);
+        }
+    }
+
     private const string IsVisiblePropertyName = "IsVisible";
 
     private bool _IsVisible = true;

@@ -27,7 +27,9 @@ YouTube: https://www.youtube.com/@_benday
 
 ## Key Features
 
-- **ViewModelField<T>** - One object per form field: `Value`, `IsVisible`, `IsEnabled`, `IsValid` and `ValidationMessage`
+- **ViewModelField<T>** - One object per form field: `Value`, `Text`, `LabelText`, `IsVisible`, `IsEnabled`, `IsValid` and `ValidationMessage`, with typed text input and validation rules
+- **Typed text input** - Text that does not parse (letters in an `int` field) leaves the value alone and reports an input error; it no longer becomes `0`
+- **Validation rules** - `ValidateWith(...)` takes a function, a `System.ComponentModel.DataAnnotations` attribute or an `IFieldValidator<T>`; `ValidateRange(min, max)` is built in
 - **SelectableCollectionViewModel<T>** - Observable collection that keeps `SelectedItem` and each item's `IsSelected` in step (single or multi-select), with `Move()` for reordering and `BeforeSetSelectedItem` to veto a selection
 - **FilterableListViewModel<T>** - A selectable collection with a `Filter` text property
 - **SingleSelectListViewModel / MultiSelectListViewModel** - Lists of `SelectableItem` for drop-downs and list boxes
@@ -57,8 +59,12 @@ public class PersonViewModel : MessagingViewModelBase
         SaveCommand = new ExceptionHandlingAsyncRelayCommand(Messages, SaveAsync);
     }
 
-    public ViewModelField<string> FirstName { get; } = new(string.Empty);
-    public ViewModelField<int> Age { get; } = new(0);
+    public ViewModelField<string> FirstName { get; } =
+        new ViewModelField<string>(string.Empty) { LabelText = "First name" }
+            .ValidateWith(value => !string.IsNullOrWhiteSpace(value), "{0} is required.");
+
+    public ViewModelField<int> Age { get; } =
+        new ViewModelField<int>(0) { LabelText = "Age" }.ValidateRange(0, 120);
     public SingleSelectListViewModel Country { get; } = new(new[]
     {
         new SelectableItem(true, "Canada"),
@@ -69,10 +75,12 @@ public class PersonViewModel : MessagingViewModelBase
 
     private async Task SaveAsync()
     {
-        FirstName.IsValid = !string.IsNullOrWhiteSpace(FirstName.Value);
-        FirstName.ValidationMessage = FirstName.IsValid ? "" : "First name is required";
+        // Validate() is false for a failed rule and for text that did not parse,
+        // such as letters typed into Age
+        var firstNameIsValid = FirstName.Validate();
+        var ageIsValid = Age.Validate();
 
-        if (FirstName.IsValid)
+        if (firstNameIsValid && ageIsValid)
         {
             await Task.Delay(500); // save somewhere; an exception here is shown to the user
         }

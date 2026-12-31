@@ -112,12 +112,34 @@
                                 DataContext="{Binding StringField}" />
 
                             <PresentationControls:TextboxField
-                                LabelText="Int Field"
+                                LabelText="Int Field (0 to 1000)"
                                 DataContext="{Binding IntField}" />
 
                             <PresentationControls:TextEditorField
                                 LabelText="Notes Field"
                                 DataContext="{Binding NotesField}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- no LabelText on these: each label comes from the view model -->
+                    <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Numbers, dates and times" Style="{StaticResource CardTitleStyle}" />
+
+                            <PresentationControls:TextboxField
+                                DataContext="{Binding AmountField}" />
+
+                            <PresentationControls:TextboxField
+                                DataContext="{Binding DoubleField}" />
+
+                            <PresentationControls:TextboxField
+                                DataContext="{Binding DateTimeField}" />
+
+                            <PresentationControls:TextboxField
+                                DataContext="{Binding DateField}" />
+
+                            <PresentationControls:TextboxField
+                                DataContext="{Binding TimeField}" />
                         </StackPanel>
                     </Border>
 

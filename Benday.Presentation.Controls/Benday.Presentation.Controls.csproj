@@ -30,10 +30,15 @@
     <PackageTags>MAUI;MVVM;ViewModel;Xamarin;dotnet;mobile;iOS;Android;macOS;Windows;data-binding;forms;controls;UI</PackageTags>
     <Configurations>Debug;Release;Debug-nuget-pkgs</Configurations>
     <Title>Benday.Presentation.Controls - MAUI MVVM Controls</Title>
-    <TheVersion>4.0.0</TheVersion>
+    <TheVersion>4.1.0</TheVersion>
     <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
     <Version>$(TheVersion)</Version>
     <PackageReleaseNotes>
+v4.1.0 - The controls use the typed text input and labels in Benday.Presentation.Core 4.1.
+  - Fixed: typing text that is not a number into a TextboxField bound to a ViewModelField&lt;int&gt; no longer sets the value to 0. The field keeps its last good value and the control shows "Enter a whole number."
+  - Changed: TextboxField, TextEditorField and LabelField bind to the view model's Text in place of Value through SmartValueConverter. double, decimal, date, time and nullable fields work in a TextboxField
+  - New: TextboxField tidies its text when it loses focus ("007" becomes "7"; a currency field shows "$19.50" for "19.5")
+  - New: every field control shows the view model's LabelText when its own LabelText is not set
 v4.0.0 - Themed controls. Depends on Benday.Presentation 4.0 for the light and dark themes.
   - Changed: ListboxField uses CollectionView in place of the deprecated ListView. It sizes to its rows; give the field a HeightRequest for a long list. Rows and the selection follow the theme
   - Changed: the controls derive from the new FieldControlBase, which owns LabelText and the IsVisible binding. XAML is unchanged; an assembly compiled against 3.x that used a control's LabelTextProperty field needs recompiling. DependencyPropertyUtility is removed
