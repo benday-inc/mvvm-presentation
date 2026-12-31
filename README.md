@@ -409,6 +409,12 @@ Two demo apps show every control over the same `MainPageViewModel` (in **Benday.
 |------------|-----------|---------|
 | <img src="./assets/images/demo-maui-ios-light.png" alt="The MAUI demo app on iOS in the light theme" width="240" /> | <img src="./assets/images/demo-maui-ios-dark.png" alt="The MAUI demo app on iOS in the dark theme" width="240" /> | <img src="./assets/images/demo-maui-android-light.png" alt="The MAUI demo app on Android in the light theme" width="240" /> |
 
+On Windows, the same view model in the .NET MAUI demo and in the WPF demo:
+
+| .NET MAUI, light | .NET MAUI, dark | WPF |
+|------------------|-----------------|-----|
+| <img src="./assets/images/demo-maui-windows-light.png" alt="The MAUI demo app on Windows in the light theme" width="280" /> | <img src="./assets/images/demo-maui-windows-dark.png" alt="The MAUI demo app on Windows in the dark theme" width="280" /> | <img src="./assets/images/demo-wpf-windows.png" alt="The WPF demo app on Windows" width="280" /> |
+
 ## Core Classes
 
 | Class | Purpose |
