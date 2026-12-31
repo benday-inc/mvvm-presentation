@@ -24,6 +24,10 @@ YouTube: https://www.youtube.com/@_benday
   field is one object that carries its value, visibility, enabled state, validity and validation
   message, and a combobox or listbox is one object that carries the available options and the
   selection, single or multiple.
+- **Simple bindings, and logic kept out of the code-behind.** A control binds to a whole field
+  with one binding, and everything a screen decides lives in its view model.
+- **The awkward parts done for you.** Commands that catch an exception and show it to the user,
+  and message boxes shown from a view model through `IMessageManager`, which a test can fake.
 
 ## Key Features
 

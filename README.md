@@ -71,12 +71,10 @@ public SingleSelectListViewModel Country { get; } = new(new[]
 });
 ```
 
-- **`ViewModelField<T>`** packages a field's `Value` with `IsVisible`, `IsEnabled`, `IsValid` and
-  `ValidationMessage`.
+- **`ViewModelField<T>`** packages a field's `Value` with its label, `IsVisible`, `IsEnabled`,
+  `IsValid`, `ValidationMessage` and its validation rules.
 - **`SelectableCollectionViewModel<T>`**, `SingleSelectListViewModel` and
   `MultiSelectListViewModel` package the list of options with the selection, single or multiple.
-- **The controls bind to the whole object with one binding** and show the label, the value, the
-  validation message, and follow visibility and enabled state.
 
 The two goals support each other: because a field's concerns live in one object on the view
 model, a test can assert on all of them.
@@ -89,6 +87,66 @@ viewModel.SaveCommand.Execute(null);
 AssertThat.IsFalse(viewModel.FirstName.IsValid, "An empty first name should be invalid.");
 AssertThat.AreEqual("First name is required.", viewModel.FirstName.ValidationMessage, "Wrong validation message.");
 ```
+
+### What that buys you day to day
+
+**Simple bindings.** A control binds to the whole field with one binding. Without that, one
+field is a block of XAML with a binding and a converter for each concern:
+
+```xml
+<!-- one field, with loose properties -->
+<TextBlock Text="First Name"
+           Visibility="{Binding IsFirstNameVisible, Converter={StaticResource BoolToVisibility}}" />
+<TextBlock Text="{Binding FirstNameValidationMessage}"
+           Visibility="{Binding IsFirstNameValid, Converter={StaticResource InvertedBoolToVisibility}}" />
+<TextBox Text="{Binding FirstName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+         IsEnabled="{Binding IsFirstNameEnabled}"
+         Visibility="{Binding IsFirstNameVisible, Converter={StaticResource BoolToVisibility}}" />
+
+<!-- the same field, with this library -->
+<controls:TextboxField LabelText="First Name" DataContext="{Binding FirstName}" />
+```
+
+**Logic stays out of the code-behind.** Everything a screen decides is in the view model:
+what is visible, what is enabled, what is valid, what Save does, what the user is told.
+The code-behind is left with creating the view model. Logic in a code-behind can only be
+tested by running the application; logic in a view model is tested in milliseconds.
+
+**The awkward parts are done for you.** Two things that usually pull code into the view, or
+get copied from screen to screen:
+
+- *Exceptions in commands.* `ExceptionHandlingRelayCommand` and
+  `ExceptionHandlingAsyncRelayCommand` catch an exception and show it to the user. No
+  `try`/`catch` in every command, and no unhandled exception closing the application. The
+  async command also reports that it cannot run while it is still running.
+- *Message boxes.* A view model shows one through `IMessageManager`. The WPF and .NET MAUI
+  packages each bring an implementation, and a test passes a fake and checks what was shown.
+
+```csharp
+SaveCommand = new ExceptionHandlingAsyncRelayCommand(Messages, SaveAsync);
+
+private async Task SaveAsync()
+{
+    await _service.SaveAsync(FirstName.Value);          // if this throws, the user is told
+    await Messages.ShowMessage("Saved.", "Person");     // a message box, from the view model
+}
+```
+
+**The controls are a standard way to show a field.** `TextboxField`, `TextEditorField`,
+`ComboboxField`, `ListboxField` and `LabelField` look and behave the same in WPF and in .NET
+MAUI, and each one handles, with no extra XAML:
+
+- the label
+- visibility and enabled state
+- validation: the field's rules, an error for text that is not a valid value, and the
+  messages for both
+- for a list, the options and a single selection that stays in step with the view model
+
+The view models also support selecting several items (`MultiSelectListViewModel`, or
+`AllowMultipleSelections` on a `SelectableCollectionViewModel<T>`). The list controls in this
+library select one item at a time, and the demos do not show multiple selection; bind the
+items to check boxes of your own for that. See the
+[lists guide](docfx_project/articles/lists.md).
 
 ## Packages
 

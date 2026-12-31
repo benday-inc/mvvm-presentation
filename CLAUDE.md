@@ -55,6 +55,18 @@ in the docs.
 So: a new concern of a field or a list belongs on its view model object, not as a loose
 property beside it or as state held only in a control, and it gets a unit test.
 
+What the goals are meant to buy an application (Ben, 2026-12-31). The README says these
+under "What that buys you day to day"; keep them in mind when adding a feature.
+
+- **Simple bindings.** One binding per control, to the whole field or list.
+- **Logic stays out of the code-behind.** If a feature would need code in a view to work,
+  move the decision to the view model.
+- **Difficult-ish things made less difficult**, such as exception handling on commands and
+  message boxes from a view model.
+- **The controls are the standard way to show a field**: label, visible, enabled, input
+  errors, validation messages, and single selection for lists. The view models support
+  multiple selection, but no control does and the demos do not show it.
+
 ## Build Commands
 
 There are two solutions because MAUI needs a workload and WPF needs Windows.
