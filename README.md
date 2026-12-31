@@ -1,6 +1,7 @@
 # Benday.Presentation
 
 MVVM view models and controls for unit testable WPF and .NET MAUI applications.
+The .NET MAUI controls run on Windows, macOS, iOS, iPad and Android.
 Each form field and each list is one view model object, not a handful of loose `string`, `int` and `bool` properties.
 Write the view models once, on plain .NET, and put either UI on top.
 
@@ -90,6 +91,14 @@ Benday.Presentation.Core          (net10.0, net11.0)
     └── Benday.Presentation.Controls
 ```
 
+The .NET MAUI packages run on **Windows, macOS, iOS (iPhone and iPad) and Android**.
+The WPF package runs on Windows.
+
+| | Windows | macOS | iOS and iPadOS | Android |
+|---|---|---|---|---|
+| **.NET MAUI** (Benday.Presentation, Benday.Presentation.Controls) | 10 version 1809 or later | 13.1 or later (Mac Catalyst) | 16.1 or later | 7.0 (API 24) or later |
+| **WPF** (Benday.Presentation.Wpf) | yes | | | |
+
 Up to version 2.1 the view models lived in Benday.Presentation, which required MAUI. In 3.0 they
 moved to Benday.Presentation.Core. The namespace is still `Benday.Presentation` and the MAUI
 package forwards the moved types, so existing MAUI code keeps working.
@@ -144,7 +153,7 @@ See [Upgrading from 3.x](#upgrading-from-3x) for what changes in an existing app
 Both UI packages also have value converters (including `VisibleIfNullValueConverter` and
 `VisibleIfNotNullValueConverter`) and an `IMessageManager` that shows a native message box.
 
-### Known issue: ComboboxField on .NET MAUI
+### Known issue (with imminent fix): ComboboxField on .NET MAUI
 
 The MAUI `ComboboxField` (Benday.Presentation.Controls) wraps the stock MAUI `Picker`. If the field is
 re-bound to a different view model (a master/detail page, a recycled list row), the `Picker`

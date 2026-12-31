@@ -47,7 +47,8 @@ There are four packages. Pick by the kind of project:
 dotnet add package Benday.Presentation.Wpf
 ```
 
-The UI packages bring Core in. The namespace for the view model types is
+The .NET MAUI packages run on Windows, macOS, iOS (iPhone and iPad) and Android. The UI
+packages bring Core in. The namespace for the view model types is
 `Benday.Presentation` in every case. They target .NET 10 and .NET 11.
 
 A layout that works well: put the view models in a class library that references only

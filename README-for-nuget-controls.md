@@ -15,6 +15,8 @@ YouTube: https://www.youtube.com/@_benday
 
 > 📖 **New book:** [*Azure Cosmos DB for .NET Developers: From Document Thinking to Production Patterns*](https://a.co/d/0dYOd6D8) — It's the book on Cosmos DB for .NET developers! Document modeling with aggregate roots, hierarchical partition keys, request unit economics, Change Feed patterns, and a complete production case study — all in C# and ASP.NET Core.
 
+Runs on Windows, macOS, iOS (iPhone and iPad) and Android.
+
 ## Available Controls
 
 - **TextboxField** - Text input with label and validation
@@ -23,7 +25,7 @@ YouTube: https://www.youtube.com/@_benday
 - **ListboxField** - List selection bound to SelectableCollectionViewModel
 - **LabelField** - Display-only field with consistent styling
 
-## Known Issue: ComboboxField and the MAUI Picker
+## Known Issue (with imminent fix): ComboboxField and the MAUI Picker
 
 `ComboboxField` wraps the stock MAUI `Picker`. If the field is
 re-bound to a different view model (a master/detail page, a recycled list row), the `Picker`

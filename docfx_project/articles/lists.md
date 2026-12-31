@@ -182,9 +182,9 @@ set `IsValid` and `ValidationMessage` as above.
 - `Move(fromIndex, toIndex)` reorders them, for drag and drop, and raises `AfterMove`.
 - `FilterableListViewModel<T>` adds a `Filter` text property for a search box.
 
-## A known issue on .NET MAUI
+## A known issue on .NET MAUI, with a fix on the way
 
 On .NET MAUI, a `ComboboxField` that is given a new view model can write a selection into
 the wrong one. The fix is merged in .NET MAUI but not yet released. The
-[README](https://github.com/benday-inc/mvvm-presentation#known-issue-comboboxfield-on-net-maui)
+[README](https://github.com/benday-inc/mvvm-presentation#known-issue-with-imminent-fix-comboboxfield-on-net-maui)
 has the details.

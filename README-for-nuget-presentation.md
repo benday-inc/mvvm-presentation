@@ -10,6 +10,8 @@ MAUI dependency and is shared with the WPF package. This package depends on it a
 pieces: value converters, styles and `MessageBoxMessageManager`. Namespaces did not change, so
 code written against 2.x compiles as it is.
 
+Runs on Windows, macOS, iOS (iPhone and iPad) and Android.
+
 [![NuGet](https://img.shields.io/nuget/v/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.Presentation.svg)](https://www.nuget.org/packages/Benday.Presentation/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
