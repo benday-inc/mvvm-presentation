@@ -25,128 +25,54 @@ The .NET MAUI demo app on macOS: every control is bound to one view model object
 
 ## Why this exists
 
-Two goals drive the design.
+**To make it easy to really do the view model pattern.**
 
-### 1. Unit testable WPF and .NET MAUI applications
-
-The view models are plain .NET classes with no reference to either UI framework. What a screen
-does goes through its view model, including the parts that usually leak into code-behind:
-showing a message box (`IMessageManager`) and handling an exception thrown by a command
-(`ExceptionHandlingRelayCommand`). A unit test can drive a screen's whole behavior with no
-window, no device and no UI thread.
-
-### 2. A fix for primitive obsession in view models
-
-Primitive obsession is the anti-pattern where every property ends up as a `string`, `int` or
-`bool`. Most MVVM samples work this way: one primitive property per control, holding the value
-and nothing else.
-
-A real form has more concerns than the value. For every field, the screen needs to know whether
-it is visible, whether it is enabled, whether it is valid, and what the validation message is.
-With primitives, each of those is one more loose property, tied to the others only by its name,
-and one more binding in the XAML:
+MVVM is simple to describe and hard to keep doing. Every screen starts with good intentions,
+and then a click handler is quicker than a command, a field needs four more properties, a
+message box has to be shown from somewhere, and the logic ends up in the code-behind where
+nothing can test it. This library takes away the reasons to give up, one at a time.
 
 ```csharp
-public string FirstName { get; set; }
-public bool IsFirstNameVisible { get; set; }
-public bool IsFirstNameEnabled { get; set; }
-public bool IsFirstNameValid { get; set; }
-public string FirstNameValidationMessage { get; set; }
-```
-
-Lists are worse. A combobox or listbox needs the available options and the selection, single or
-multiple, and with primitives those live in separate properties that nothing keeps consistent.
-
-Here each of those is one object:
-
-```csharp
-// the value, visibility, enabled state, validity and validation message of one field
+// one object: the value, label, visibility, enabled state, validation rules and messages
 public ViewModelField<string> FirstName { get; } = new(string.Empty);
-
-// the available options and the selection, kept in step
-public SingleSelectListViewModel Country { get; } = new(new[]
-{
-    new SelectableItem(true, "United States"),
-    new SelectableItem(false, "Canada"),
-});
 ```
-
-- **`ViewModelField<T>`** packages a field's `Value` with its label, `IsVisible`, `IsEnabled`,
-  `IsValid`, `ValidationMessage` and its validation rules.
-- **`SelectableCollectionViewModel<T>`**, `SingleSelectListViewModel` and
-  `MultiSelectListViewModel` package the list of options with the selection, single or multiple.
-
-The two goals support each other: because a field's concerns live in one object on the view
-model, a test can assert on all of them.
-
-```csharp
-viewModel.FirstName.Value = string.Empty;
-
-viewModel.SaveCommand.Execute(null);
-
-AssertThat.IsFalse(viewModel.FirstName.IsValid, "An empty first name should be invalid.");
-AssertThat.AreEqual("First name is required.", viewModel.FirstName.ValidationMessage, "Wrong validation message.");
-```
-
-### What that buys you day to day
-
-**Simple bindings.** A control binds to the whole field with one binding. Without that, one
-field is a block of XAML with a binding and a converter for each concern:
 
 ```xml
-<!-- one field, with loose properties -->
-<TextBlock Text="First Name"
-           Visibility="{Binding IsFirstNameVisible, Converter={StaticResource BoolToVisibility}}" />
-<TextBlock Text="{Binding FirstNameValidationMessage}"
-           Visibility="{Binding IsFirstNameValid, Converter={StaticResource InvertedBoolToVisibility}}" />
-<TextBox Text="{Binding FirstName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-         IsEnabled="{Binding IsFirstNameEnabled}"
-         Visibility="{Binding IsFirstNameVisible, Converter={StaticResource BoolToVisibility}}" />
-
-<!-- the same field, with this library -->
+<!-- one binding -->
 <controls:TextboxField LabelText="First Name" DataContext="{Binding FirstName}" />
 ```
 
-**Logic stays out of the code-behind.** Everything a screen decides is in the view model:
-what is visible, what is enabled, what is valid, what Save does, what the user is told.
-The code-behind is left with creating the view model. Logic in a code-behind can only be
-tested by running the application; logic in a view model is tested in milliseconds.
+Two goals drive the design, and nine more things follow from them.
 
-**The awkward parts are done for you.** Two things that usually pull code into the view, or
-get copied from screen to screen:
+1. **Unit testable WPF and .NET MAUI applications.** The view models are plain .NET, so a
+   test drives a screen's whole behavior with no window, no device and no UI thread.
+2. **A fix for primitive obsession in view models.** A field is one object, not a `string`
+   plus four loose properties for visible, enabled, valid and the message. A list is one
+   object that holds the options and the selection.
+3. **Simple bindings.** One binding per control, to the whole field.
+4. **Logic stays out of the code-behind.** The more code in the code-behind, the harder an
+   application is to test and maintain. We wanted to make `ICommand` easy to use, because
+   commands are the number one reason logic shows up there.
+5. **Change notification you do not have to write.** The fields and lists raise
+   `PropertyChanged` themselves; `ViewModelBase` gives one reliable pattern for the rest.
+6. **Events that keep logic in the view model.** "When this changes, do that" is an event on
+   the field or list, not a handler in the view.
+7. **What the user types is checked, not trusted.** A text box hands back a string. The
+   field turns it into the `int`, `decimal` or date you asked for, and says so when it
+   cannot, where "7abc" used to become `0`.
+8. **The awkward parts are done for you.** Commands that catch an exception and show it to
+   the user, and message boxes shown from a view model.
+9. **The controls are a standard way to show a field.** The label, visibility, enabled
+   state, validation and its messages, and single selection for lists, the same in WPF and
+   in .NET MAUI.
+10. **One view model, two UI frameworks.** A desktop application and a phone application
+    share the view models and their tests.
+11. **No framework to buy into.** WPF and .NET MAUI run on `INotifyPropertyChanged`. We
+    didn't want to add a bunch of custom stuff. You can use our controls or use someone
+    else's. It's all the same `INotifyPropertyChanged`.
 
-- *Exceptions in commands.* `ExceptionHandlingRelayCommand` and
-  `ExceptionHandlingAsyncRelayCommand` catch an exception and show it to the user. No
-  `try`/`catch` in every command, and no unhandled exception closing the application. The
-  async command also reports that it cannot run while it is still running.
-- *Message boxes.* A view model shows one through `IMessageManager`. The WPF and .NET MAUI
-  packages each bring an implementation, and a test passes a fake and checks what was shown.
-
-```csharp
-SaveCommand = new ExceptionHandlingAsyncRelayCommand(Messages, SaveAsync);
-
-private async Task SaveAsync()
-{
-    await _service.SaveAsync(FirstName.Value);          // if this throws, the user is told
-    await Messages.ShowMessage("Saved.", "Person");     // a message box, from the view model
-}
-```
-
-**The controls are a standard way to show a field.** `TextboxField`, `TextEditorField`,
-`ComboboxField`, `ListboxField` and `LabelField` look and behave the same in WPF and in .NET
-MAUI, and each one handles, with no extra XAML:
-
-- the label
-- visibility and enabled state
-- validation: the field's rules, an error for text that is not a valid value, and the
-  messages for both
-- for a list, the options and a single selection that stays in step with the view model
-
-The view models also support selecting several items (`MultiSelectListViewModel`, or
-`AllowMultipleSelections` on a `SelectableCollectionViewModel<T>`). The list controls in this
-library select one item at a time, and the demos do not show multiple selection; bind the
-items to check boxes of your own for that. See the
-[lists guide](docfx_project/articles/lists.md).
+**[Why this exists, in full](docfx_project/articles/why.md)** has the reasoning and the code
+behind each of these.
 
 ## Packages
 
@@ -434,6 +360,7 @@ and the WPF package have no breaking changes.
 The guides, each with samples that are also unit tests in this repository:
 
 - [Getting started](docfx_project/articles/intro.md): install, write a view model, show it in WPF and in .NET MAUI, test it
+- [Why this exists](docfx_project/articles/why.md): the eleven reasons, with code
 - [Validation and typed input](docfx_project/articles/validation.md)
 - [Lists](docfx_project/articles/lists.md)
 - [Testing your view models](docfx_project/articles/testing.md)
@@ -484,6 +411,27 @@ dotnet test --solution Benday.Presentation-Wpf.slnx
 Pull requests and pushes to `master` are built and tested by GitHub Actions
 (`.github/workflows/benday-presentation.yml`); a push to `master` also publishes
 any package version that is not on nuget.org yet.
+
+## More from Benday
+
+And by the way, if this is useful, there is a whole family of these. If you are looking
+for good patterns for the service layer, repositories and adapters; if you are doing EF
+Core, Cosmos DB or Azure Storage; if you need a way to attach blobs to your domain model
+objects; if you need passkeys and ASP.NET Core Identity on Cosmos DB; or if you want helpful
+xunit asserts and test data generation: we've got those too.
+
+| If you need | Look at |
+| --- | --- |
+| The repository, adapter and service layer patterns on Entity Framework Core | [Benday.EfCore](https://github.com/benday-inc/Benday.EfCore) |
+| The domain model and repository patterns on Azure Cosmos DB, with hierarchical partition keys | [Benday.CosmosDb](https://github.com/benday-inc/Benday.CosmosDb) |
+| ASP.NET Core Identity on Cosmos DB, with passkeys | [Benday.Identity.CosmosDb](https://www.nuget.org/packages/Benday.Identity.CosmosDb/) |
+| Blobs, tables and queues in Azure Storage, and blobs attached to your domain model objects | [Benday.AzureStorage](https://github.com/benday-inc/Benday.AzureStorage) |
+| Domain model base classes, searching and paging | [Benday.Common](https://github.com/benday-inc/Benday.Common) |
+| xunit asserts that say what went wrong, and test data generation | [Benday.Common.Testing](https://www.nuget.org/packages/Benday.Common.Testing/) |
+| Command-line utilities with typed, validated arguments | [Benday.CommandsFramework](https://github.com/benday-inc/Benday.CommandsFramework) |
+
+Want to learn what an aggregate root is, and how to model one? That is in the book:
+[*Azure Cosmos DB for .NET Developers*](https://a.co/d/0dYOd6D8).
 
 ## License
 

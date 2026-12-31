@@ -1,5 +1,7 @@
 - name: Getting started
   href: intro.md
+- name: Why this exists
+  href: why.md
 - name: Validation and typed input
   href: validation.md
 - name: Lists

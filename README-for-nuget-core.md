@@ -110,3 +110,24 @@ Guides and the API reference: https://benday-inc.github.io/mvvm-presentation/
 - **[Benday.Presentation.Wpf](https://www.nuget.org/packages/Benday.Presentation.Wpf/)** - WPF controls, converters and message boxes for these view models
 - **[Benday.Presentation](https://www.nuget.org/packages/Benday.Presentation/)** - .NET MAUI converters, styles and message boxes
 - **[Benday.Presentation.Controls](https://www.nuget.org/packages/Benday.Presentation.Controls/)** - .NET MAUI controls
+
+## More from Benday
+
+And by the way, if this is useful, there is a whole family of these. If you are looking
+for good patterns for the service layer, repositories and adapters; if you are doing EF
+Core, Cosmos DB or Azure Storage; if you need a way to attach blobs to your domain model
+objects; if you need passkeys and ASP.NET Core Identity on Cosmos DB; or if you want helpful
+xunit asserts and test data generation: we've got those too.
+
+| If you need | Look at |
+| --- | --- |
+| The repository, adapter and service layer patterns on Entity Framework Core | [Benday.EfCore](https://github.com/benday-inc/Benday.EfCore) |
+| The domain model and repository patterns on Azure Cosmos DB, with hierarchical partition keys | [Benday.CosmosDb](https://github.com/benday-inc/Benday.CosmosDb) |
+| ASP.NET Core Identity on Cosmos DB, with passkeys | [Benday.Identity.CosmosDb](https://www.nuget.org/packages/Benday.Identity.CosmosDb/) |
+| Blobs, tables and queues in Azure Storage, and blobs attached to your domain model objects | [Benday.AzureStorage](https://github.com/benday-inc/Benday.AzureStorage) |
+| Domain model base classes, searching and paging | [Benday.Common](https://github.com/benday-inc/Benday.Common) |
+| xunit asserts that say what went wrong, and test data generation | [Benday.Common.Testing](https://www.nuget.org/packages/Benday.Common.Testing/) |
+| Command-line utilities with typed, validated arguments | [Benday.CommandsFramework](https://github.com/benday-inc/Benday.CommandsFramework) |
+
+Want to learn what an aggregate root is, and how to model one? That is in the book:
+[*Azure Cosmos DB for .NET Developers*](https://a.co/d/0dYOd6D8).

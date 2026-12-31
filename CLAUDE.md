@@ -55,14 +55,36 @@ in the docs.
 So: a new concern of a field or a list belongs on its view model object, not as a loose
 property beside it or as state held only in a control, and it gets a unit test.
 
-What the goals are meant to buy an application (Ben, 2026-12-31). The README says these
-under "What that buys you day to day"; keep them in mind when adding a feature.
+The point of all of it, in Ben's words (2026-12-31): **make it easy to really actually do
+the ViewModel pattern.** The README opens "Why this exists" with that.
+
+What the goals are meant to buy an application (Ben, 2026-12-31). They are reasons 3 to
+11 of "Why this exists": a line each in `README.md`, and in full with code in
+`docfx_project/articles/why.md`. Change the two together, and keep them in mind when adding
+a feature.
 
 - **Simple bindings.** One binding per control, to the whole field or list.
-- **Logic stays out of the code-behind.** If a feature would need code in a view to work,
-  move the decision to the view model.
+- **Logic stays out of the code-behind.** The more code there, the harder an application
+  is to test and maintain. `ICommand` has to be easy to use, because commands are the
+  number one reason logic ends up in a code-behind. If a feature would need code in a view
+  to work, move the decision to the view model.
+- **A reliable, consistent pattern for `INotifyPropertyChanged`.** The fields and lists
+  raise it themselves; `ViewModelBase.RaisePropertyChanged` is the one way to do it by hand.
+- **Helpful events on the fields and lists** (`OnValueChanged`, `OnItemSelected`,
+  `BeforeSetSelectedItem`, `AfterMove`), so that "when this changes, do that" is written in
+  the view model and not in a view's event handler.
+- **What the user types is checked, not trusted.** Every UI technology hands back strings
+  from its text boxes, so an application has to convert data types or hope they just work.
+  The field does the conversion and reports text that does not convert.
 - **Difficult-ish things made less difficult**, such as exception handling on commands and
   message boxes from a view model.
+- **One view model, two UI frameworks.** A WPF application and a .NET MAUI application
+  share the view models and their tests.
+- **No framework to buy into.** In Ben's words: "WPF and MAUI run on INotifyPropertyChanged.
+  We didn't want to add a bunch of custom stuff. You can use our controls or use someone
+  else's. It's all the same INotifyPropertyChanged." So a field must keep working inside
+  any class and with any control; do not add a feature that only works through
+  `ViewModelBase` or only through the library's own controls.
 - **The controls are the standard way to show a field**: label, visible, enabled, input
   errors, validation messages, and single selection for lists. The view models support
   multiple selection, but no control does and the demos do not show it.
@@ -292,7 +314,7 @@ and shown in both demo apps through `MainPageViewModel`.
 ## Docs
 
 `docfx_project/` is the documentation site: `index.md`, the articles in `articles/`
-(`intro.md` is Getting started, `validation.md`, `lists.md`, `testing.md`; `toc.yml`
+(`intro.md` is Getting started, `why.md`, `validation.md`, `lists.md`, `testing.md`; `toc.yml`
 lists them) and the API reference, which docfx reads from the four package projects.
 
 - **Every sample in an article is a test.** `ValidationGuideSamplesFixture` holds the
@@ -306,6 +328,9 @@ lists them) and the API reference, which docfx reads from the four package proje
   to "GitHub Actions". The `docs/` folder is the older, hand-copied site (it was what Pages
   served from `master`); delete it and `copy-docfx-site-to-docs.sh` once the workflow has
   published.
+
+The "More from Benday" section (Ben's other libraries) is the same text in `README.md`,
+the four package READMEs and `docfx_project/index.md`; change all six together.
 
 `README.md` is the repo page. Each package has its own NuGet README at the
 repo root (`README-for-nuget-core.md`, `-presentation.md`, `-controls.md`,

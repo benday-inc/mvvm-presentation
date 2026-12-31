@@ -255,6 +255,37 @@ public class DocsSamplesFixture
         Assert.False(viewModel.LastName.IsEnabled);
     }
 
+    // ---- README.md, "Events that keep logic in the view model"
+
+    public class OrderLineViewModel
+    {
+        public OrderLineViewModel()
+        {
+            Quantity = new ViewModelField<int>(1) { LabelText = "Quantity" };
+            UnitPrice = new ViewModelField<decimal>(2.50m) { LabelText = "Unit price" };
+            Total = new ViewModelField<decimal>(2.50m) { LabelText = "Total" };
+
+            // a field: recalculate when the quantity changes
+            Quantity.OnValueChanged += (sender, e) => Total.Value = Quantity.Value * UnitPrice.Value;
+        }
+
+        public ViewModelField<int> Quantity { get; }
+        public ViewModelField<decimal> UnitPrice { get; }
+        public ViewModelField<decimal> Total { get; }
+    }
+
+    [Fact]
+    public void Events_AFieldRecalculatesAnother()
+    {
+        using var culture = new CultureScope();
+        var viewModel = new OrderLineViewModel();
+
+        viewModel.Quantity.Text = "4";      // typed into the text box
+
+        Assert.Equal(10.00m, viewModel.Total.Value);
+        Assert.Equal("10.00", viewModel.Total.Text);
+    }
+
     // ---- lists.md
 
     [Fact]
