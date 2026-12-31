@@ -6,7 +6,6 @@
     xmlns:ValueConverters="clr-namespace:Benday.Presentation.Wpf.ValueConverters">
     <local:FieldControlBase.Resources>
         <ValueConverters:NotVisibilityValueConverter x:Key="NotVisibility" />
-        <ValueConverters:SmartValueConverter x:Key="SmartValue" />
     </local:FieldControlBase.Resources>
     <Grid x:Name="LayoutRoot">
         <Grid.RowDefinitions>
@@ -18,7 +17,7 @@
         <TextBlock
             Grid.Row="0"
             x:Name="_Label"
-            Text="{Binding LabelText, RelativeSource={RelativeSource AncestorType={x:Type local:FieldControlBase}}}"
+            Text="{Binding DisplayLabelText, RelativeSource={RelativeSource AncestorType={x:Type local:FieldControlBase}}}"
             IsEnabled="{Binding IsEnabled, FallbackValue=True}"
             Style="{DynamicResource FieldLabelStyle}" />
 
@@ -32,7 +31,7 @@
         <TextBlock
             Grid.Row="2"
             x:Name="_Value"
-            Text="{Binding Value, Converter={StaticResource SmartValue}, Mode=OneWay}"
+            Text="{Binding Text, Mode=OneWay}"
             IsEnabled="{Binding IsEnabled, FallbackValue=True}"
             Style="{DynamicResource FieldValueLabelStyle}" />
     </Grid>

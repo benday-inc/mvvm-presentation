@@ -30,7 +30,7 @@ Benday.Presentation.Core          net10.0, net11.0           the view models; no
   (`Benday.Presentation.Wpf.ValueConverters`), `Styles/Styles.xaml` and a
   `MessageBoxMessageManager`.
 
-All four packages share one version number (4.0.0); bump them together.
+All four packages share one version number (4.1.0); bump them together.
 
 `ideas-backlog.md` lists the ideas that are not planned, with the design notes for
 each. Read it before proposing a feature; it may already be there with a reason.
@@ -54,6 +54,40 @@ in the docs.
 
 So: a new concern of a field or a list belongs on its view model object, not as a loose
 property beside it or as state held only in a control, and it gets a unit test.
+
+The point of all of it, in Ben's words (2026-12-31): **make it easy to really actually do
+the ViewModel pattern.** The README opens "Why this exists" with that.
+
+What the goals are meant to buy an application (Ben, 2026-12-31). They are reasons 3 to
+11 of "Why this exists": a line each in `README.md`, and in full with code in
+`docfx_project/articles/why.md`. Change the two together, and keep them in mind when adding
+a feature.
+
+- **Simple bindings.** One binding per control, to the whole field or list.
+- **Logic stays out of the code-behind.** The more code there, the harder an application
+  is to test and maintain. `ICommand` has to be easy to use, because commands are the
+  number one reason logic ends up in a code-behind. If a feature would need code in a view
+  to work, move the decision to the view model.
+- **A reliable, consistent pattern for `INotifyPropertyChanged`.** The fields and lists
+  raise it themselves; `ViewModelBase.RaisePropertyChanged` is the one way to do it by hand.
+- **Helpful events on the fields and lists** (`OnValueChanged`, `OnItemSelected`,
+  `BeforeSetSelectedItem`, `AfterMove`), so that "when this changes, do that" is written in
+  the view model and not in a view's event handler.
+- **What the user types is checked, not trusted.** Every UI technology hands back strings
+  from its text boxes, so an application has to convert data types or hope they just work.
+  The field does the conversion and reports text that does not convert.
+- **Difficult-ish things made less difficult**, such as exception handling on commands and
+  message boxes from a view model.
+- **One view model, two UI frameworks.** A WPF application and a .NET MAUI application
+  share the view models and their tests.
+- **No framework to buy into.** In Ben's words: "WPF and MAUI run on INotifyPropertyChanged.
+  We didn't want to add a bunch of custom stuff. You can use our controls or use someone
+  else's. It's all the same INotifyPropertyChanged." So a field must keep working inside
+  any class and with any control; do not add a feature that only works through
+  `ViewModelBase` or only through the library's own controls.
+- **The controls are the standard way to show a field**: label, visible, enabled, input
+  errors, validation messages, and single selection for lists. The view models support
+  multiple selection, but no control does and the demos do not show it.
 
 ## Build Commands
 
@@ -129,12 +163,37 @@ Don't pin a number there.
 
 1. **ViewModelBase**: `INotifyPropertyChanged` via `RaisePropertyChanged()`.
 
-2. **ViewModelField<T>**: one object per form field with `Value`, `IsVisible`,
-   `IsEnabled`, `IsValid` and `ValidationMessage`. A control binds to the
-   whole field. **The constructor argument is the initial value, not a label**
-   (`new ViewModelField<string>(string.Empty)`); the label is the control's
-   `LabelText`. Setters raise PropertyChanged even when the value is unchanged;
-   existing callers rely on that, so leave it.
+2. **ViewModelField<T>**: one object per form field with `Value`, `Text`,
+   `LabelText`, `IsVisible`, `IsEnabled`, `IsValid` and `ValidationMessage`. A
+   control binds to the whole field. **The constructor argument is the initial
+   value, not a label** (`new ViewModelField<string>(string.Empty)`); the label
+   is the field's `LabelText` property or the control's `LabelText`, which wins
+   when it is set. Setters raise PropertyChanged even when the value is
+   unchanged; existing callers rely on that, so leave it.
+
+   - **Text and parsing.** Text controls bind to `Text`. An
+     `IFieldTextConverter<T>` (`TextConverter`) turns the value into text and
+     back; the defaults are in `FieldTextConverters.cs`, listed type by type so
+     nothing builds a generic type at run time (iOS compiles ahead of time).
+     Setting `Text` never rewrites `Text`; setting `Value` and `FormatText()`
+     do. `TextboxField` calls `FormatText()` when it loses focus, through
+     `ITextField`. Text that does not parse leaves `Value` alone and sets
+     `HasInputError`. `CurrencyTextConverter` is the converter for money.
+   - **Messages.** `Messages` is the list of what is wrong, each entry with a
+     `FieldMessageSource`: `Input` (cleared by the next good parse), `Rule`
+     (cleared by the next `Validate()`), `Manual` (cleared by `ClearErrors()`).
+     `IsValid` is "no messages". The `IsValid` and `ValidationMessage` setters
+     manage one `Manual` entry of their own, for code written before 4.1; do
+     not let parsing or `Validate()` touch it.
+   - **Validation.** `ValidateWith(...)` (a function, an `IFieldValidator<T>`
+     or a DataAnnotations attribute) and `ValidateRange(...)` add rules;
+     `Validate()` runs them and runs nothing while there is an input error.
+     "{0}" in a message is the field's `LabelText`, or "value" without one.
+     Core may use `System.ComponentModel.DataAnnotations` but takes no
+     third-party validation library.
+
+   `field-input-and-validation-plan.md` is the design these came from. The
+   list view models have `LabelText` but not yet messages or rules.
 
 3. **SelectableCollectionViewModel<T>**: a collection of `ISelectable` items
    with selection tracking. Single-select by default; `AllowMultipleSelections
@@ -170,8 +229,11 @@ label, the value, the validation message, and follows `IsVisible` and
 ```
 
 Both UI packages have a `FieldControlBase` that every field control derives
-from. It owns `LabelText` and binds the control's visibility to the view
-model's `IsVisible` (a view model without that property stays visible). Each
+from. It owns `LabelText`, falls back to the view model's `LabelText` when its
+own is empty, and binds the control's visibility to the view model's
+`IsVisible` (a view model without those properties has no label of its own and
+stays visible). `TextboxField`, `TextEditorField` and `LabelField` bind to the
+view model's `Text`, with no converter. Each
 control's parts are named (`_Label`, `_ValidationMessage`, `_Textbox`,
 `_Combobox`, `_Listbox`, `_Value`); the tests find them by name, and the MAUI
 base class finds `_Label` by name to show the label text.
@@ -251,10 +313,28 @@ and shown in both demo apps through `MainPageViewModel`.
 
 ## Docs
 
+`docfx_project/` is the documentation site: `index.md`, the articles in `articles/`
+(`intro.md` is Getting started, `why.md`, `validation.md`, `lists.md`, `testing.md`; `toc.yml`
+lists them) and the API reference, which docfx reads from the four package projects.
+
+- **Every sample in an article is a test.** `ValidationGuideSamplesFixture` holds the
+  samples of `validation.md`; `DocsSamplesFixture` holds those of `intro.md`, `lists.md`
+  and `testing.md`, which share one `PersonViewModel`. Change a sample and its test
+  together, and run the test to get the exact messages before quoting them.
+- **Build it with `./generate-docfx-docs.sh`**, or `./serve-docfx-docs.sh` to read it in a
+  browser. The output (`docfx_project/api/*.yml` and `docfx_project/_site`) is not in git.
+- **`.github/workflows/docs.yml` builds the site on a pull request and publishes it to
+  GitHub Pages on a push to `master`.** Publishing needs the repository's Pages source set
+  to "GitHub Actions". The `docs/` folder is the older, hand-copied site (it was what Pages
+  served from `master`); delete it and `copy-docfx-site-to-docs.sh` once the workflow has
+  published.
+
+The "More from Benday" section (Ben's other libraries) is the same text in `README.md`,
+the four package READMEs and `docfx_project/index.md`; change all six together.
+
 `README.md` is the repo page. Each package has its own NuGet README at the
 repo root (`README-for-nuget-core.md`, `-presentation.md`, `-controls.md`,
-`-wpf.md`), packed by that project's csproj. `docfx_project/` builds the API
-site (`generate-docfx-docs.sh`).
+`-wpf.md`), packed by that project's csproj.
 
 ## Versions and releasing
 

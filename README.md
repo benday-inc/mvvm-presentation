@@ -1,6 +1,7 @@
 # Benday.Presentation
 
 MVVM view models and controls for unit testable WPF and .NET MAUI applications.
+The .NET MAUI controls run on Windows, macOS, iOS, iPad and Android.
 Each form field and each list is one view model object, not a handful of loose `string`, `int` and `bool` properties.
 Write the view models once, on plain .NET, and put either UI on top.
 
@@ -25,70 +26,54 @@ The .NET MAUI demo app on macOS: every control is bound to one view model object
 
 ## Why this exists
 
-Two goals drive the design.
+**To make it easy to really do the view model pattern.**
 
-### 1. Unit testable WPF and .NET MAUI applications
-
-The view models are plain .NET classes with no reference to either UI framework. What a screen
-does goes through its view model, including the parts that usually leak into code-behind:
-showing a message box (`IMessageManager`) and handling an exception thrown by a command
-(`ExceptionHandlingRelayCommand`). A unit test can drive a screen's whole behavior with no
-window, no device and no UI thread.
-
-### 2. A fix for primitive obsession in view models
-
-Primitive obsession is the anti-pattern where every property ends up as a `string`, `int` or
-`bool`. Most MVVM samples work this way: one primitive property per control, holding the value
-and nothing else.
-
-A real form has more concerns than the value. For every field, the screen needs to know whether
-it is visible, whether it is enabled, whether it is valid, and what the validation message is.
-With primitives, each of those is one more loose property, tied to the others only by its name,
-and one more binding in the XAML:
+MVVM is simple to describe and hard to keep doing. Every screen starts with good intentions,
+and then a click handler is quicker than a command, a field needs four more properties, a
+message box has to be shown from somewhere, and the logic ends up in the code-behind where
+nothing can test it. This library takes away the reasons to give up, one at a time.
 
 ```csharp
-public string FirstName { get; set; }
-public bool IsFirstNameVisible { get; set; }
-public bool IsFirstNameEnabled { get; set; }
-public bool IsFirstNameValid { get; set; }
-public string FirstNameValidationMessage { get; set; }
-```
-
-Lists are worse. A combobox or listbox needs the available options and the selection, single or
-multiple, and with primitives those live in separate properties that nothing keeps consistent.
-
-Here each of those is one object:
-
-```csharp
-// the value, visibility, enabled state, validity and validation message of one field
+// one object: the value, label, visibility, enabled state, validation rules and messages
 public ViewModelField<string> FirstName { get; } = new(string.Empty);
-
-// the available options and the selection, kept in step
-public SingleSelectListViewModel Country { get; } = new(new[]
-{
-    new SelectableItem(true, "United States"),
-    new SelectableItem(false, "Canada"),
-});
 ```
 
-- **`ViewModelField<T>`** packages a field's `Value` with `IsVisible`, `IsEnabled`, `IsValid` and
-  `ValidationMessage`.
-- **`SelectableCollectionViewModel<T>`**, `SingleSelectListViewModel` and
-  `MultiSelectListViewModel` package the list of options with the selection, single or multiple.
-- **The controls bind to the whole object with one binding** and show the label, the value, the
-  validation message, and follow visibility and enabled state.
-
-The two goals support each other: because a field's concerns live in one object on the view
-model, a test can assert on all of them.
-
-```csharp
-viewModel.FirstName.Value = string.Empty;
-
-viewModel.SaveCommand.Execute(null);
-
-AssertThat.IsFalse(viewModel.FirstName.IsValid, "An empty first name should be invalid.");
-AssertThat.AreEqual("First name is required.", viewModel.FirstName.ValidationMessage, "Wrong validation message.");
+```xml
+<!-- one binding -->
+<controls:TextboxField LabelText="First Name" DataContext="{Binding FirstName}" />
 ```
+
+Two goals drive the design, and nine more things follow from them.
+
+1. **Unit testable WPF and .NET MAUI applications.** The view models are plain .NET, so a
+   test drives a screen's whole behavior with no window, no device and no UI thread.
+2. **A fix for primitive obsession in view models.** A field is one object, not a `string`
+   plus four loose properties for visible, enabled, valid and the message. A list is one
+   object that holds the options and the selection.
+3. **Simple bindings.** One binding per control, to the whole field.
+4. **Logic stays out of the code-behind.** The more code in the code-behind, the harder an
+   application is to test and maintain. We wanted to make `ICommand` easy to use, because
+   commands are the number one reason logic shows up there.
+5. **Change notification you do not have to write.** The fields and lists raise
+   `PropertyChanged` themselves; `ViewModelBase` gives one reliable pattern for the rest.
+6. **Events that keep logic in the view model.** "When this changes, do that" is an event on
+   the field or list, not a handler in the view.
+7. **What the user types is checked, not trusted.** A text box hands back a string. The
+   field turns it into the `int`, `decimal` or date you asked for, and says so when it
+   cannot, where "7abc" used to become `0`.
+8. **The awkward parts are done for you.** Commands that catch an exception and show it to
+   the user, and message boxes shown from a view model.
+9. **The controls are a standard way to show a field.** The label, visibility, enabled
+   state, validation and its messages, and single selection for lists, the same in WPF and
+   in .NET MAUI.
+10. **One view model, two UI frameworks.** A desktop application and a phone application
+    share the view models and their tests.
+11. **No framework to buy into.** WPF and .NET MAUI run on `INotifyPropertyChanged`. We
+    didn't want to add a bunch of custom stuff. You can use our controls or use someone
+    else's. It's all the same `INotifyPropertyChanged`.
+
+**[Why this exists, in full](docfx_project/articles/why.md)** has the reasoning and the code
+behind each of these.
 
 ## Packages
 
@@ -106,9 +91,33 @@ Benday.Presentation.Core          (net10.0, net11.0)
     └── Benday.Presentation.Controls
 ```
 
+The .NET MAUI packages run on **Windows, macOS, iOS (iPhone and iPad) and Android**.
+The WPF package runs on Windows.
+
+| | Windows | macOS | iOS and iPadOS | Android |
+|---|---|---|---|---|
+| **.NET MAUI** (Benday.Presentation, Benday.Presentation.Controls) | 10 version 1809 or later | 13.1 or later (Mac Catalyst) | 16.1 or later | 7.0 (API 24) or later |
+| **WPF** (Benday.Presentation.Wpf) | yes | | | |
+
 Up to version 2.1 the view models lived in Benday.Presentation, which required MAUI. In 3.0 they
 moved to Benday.Presentation.Core. The namespace is still `Benday.Presentation` and the MAUI
 package forwards the moved types, so existing MAUI code keeps working.
+
+## What's new in 4.1
+
+- **Typed text input.** A text box bound to a `ViewModelField<int>` used to turn "7abc" into
+  `0` without a word. Now the field keeps its last good value, `IsValid` is false and the
+  control shows "Enter a whole number." `double`, `decimal`, dates, times and nullable types
+  work the same way, in the current culture.
+- **Validation rules on the field**: `ValidateWith(...)` takes a function, a
+  `System.ComponentModel.DataAnnotations` attribute or your own `IFieldValidator<T>`, and
+  `ValidateRange(min, max)` is built in. `Validate()` runs them.
+- **A list of messages per field**: `Messages`, `AddError(...)` and `ClearErrors()`. `IsValid`
+  and `ValidationMessage` read from the list, and their setters still work.
+- **`LabelText` on the view model.** A control shows it unless its own `LabelText` is set, and
+  validation messages use it as the field's name.
+
+Nothing in 4.1 breaks 4.0 code. See [Validation and typed input](#validation-and-typed-input).
 
 ## What's new in 4.0
 
@@ -127,7 +136,7 @@ See [Upgrading from 3.x](#upgrading-from-3x) for what changes in an existing app
 
 ### Benday.Presentation.Core
 
-- **ViewModelField<T>** - One object per form field: `Value`, `IsVisible`, `IsEnabled`, `IsValid` and `ValidationMessage`
+- **ViewModelField<T>** - One object per form field: `Value`, `Text`, `LabelText`, `IsVisible`, `IsEnabled`, `IsValid` and `ValidationMessage`, with typed text input and validation rules
 - **SelectableCollectionViewModel<T>** - Observable collections with automatic selection tracking (single or multi-select), drag-and-drop reordering via `Move()`, and selection interception via `BeforeSetSelectedItem`
 - **FilterableListViewModel<T>** - A selectable collection with a `Filter` text property
 - **MessagingViewModelBase / IMessageManager** - Display message boxes and dialogs from your ViewModels
@@ -144,7 +153,7 @@ See [Upgrading from 3.x](#upgrading-from-3x) for what changes in an existing app
 Both UI packages also have value converters (including `VisibleIfNullValueConverter` and
 `VisibleIfNotNullValueConverter`) and an `IMessageManager` that shows a native message box.
 
-### Known issue: ComboboxField on .NET MAUI
+### Known issue (with imminent fix): ComboboxField on .NET MAUI
 
 The MAUI `ComboboxField` (Benday.Presentation.Controls) wraps the stock MAUI `Picker`. If the field is
 re-bound to a different view model (a master/detail page, a recycled list row), the `Picker`
@@ -261,6 +270,61 @@ builder
 
 The controls automatically handle labels, validation messages, visibility, and enabled state.
 
+## Validation and typed input
+
+A field knows its label, parses what the user types, and can check itself.
+
+```csharp
+using System.ComponentModel.DataAnnotations;
+using Benday.Presentation;
+
+public class SignUpViewModel
+{
+    public ViewModelField<string> Email { get; } =
+        new ViewModelField<string>(string.Empty) { LabelText = "Email" }
+            .ValidateWith(new RequiredAttribute())
+            .ValidateWith(new EmailAddressAttribute(), "{0} does not look like an email address.");
+
+    public ViewModelField<int> Age { get; } =
+        new ViewModelField<int>(0) { LabelText = "Age" }
+            .ValidateRange(18, 120, "{0} must be from 18 to 120.");
+
+    public ViewModelField<decimal> Price { get; } =
+        new ViewModelField<decimal>(19.99m)
+        {
+            LabelText = "Price",
+            TextConverter = new CurrencyTextConverter()   // "$19.99"
+        };
+
+    public bool Save()
+    {
+        var fields = new IValidatableField[] { Email, Age, Price };
+
+        // run every field's rules, then save only if all of them passed
+        var results = fields.Select(field => field.Validate()).ToList();
+
+        return results.All(isValid => isValid);
+    }
+}
+```
+
+```xml
+<!-- the label, the text and the messages all come from the field -->
+<controls:TextboxField DataContext="{Binding Age}" />
+```
+
+- **Typed input.** Letters typed into `Age` do not become `0`. The field keeps its last good
+  value, shows "Enter a whole number." and fails `Validate()` until the text is fixed.
+- **Rules.** `ValidateWith` takes a function, a `System.ComponentModel.DataAnnotations`
+  attribute or your own `IFieldValidator<T>`; `ValidateRange` is built in. `{0}` in a message
+  is the field's label.
+- **Messages.** `AddError(...)` reports what a rule cannot know, such as "That email is
+  already registered." Setting `IsValid` and `ValidationMessage` by hand still works.
+
+**[The validation guide](docfx_project/articles/validation.md)** has a sample for each of
+these: nullable fields, money, dates, a converter for your own value object, a validator
+class, rules across two fields, and how to unit test a form.
+
 ## Themes (.NET MAUI)
 
 The MAUI packages come with a light and a dark theme. By default the controls follow the
@@ -302,7 +366,15 @@ and the WPF package have no breaking changes.
 
 ## Documentation
 
-Full documentation: https://benday-inc.github.io/mvvm-presentation/
+The guides, each with samples that are also unit tests in this repository:
+
+- [Getting started](docfx_project/articles/intro.md): install, write a view model, show it in WPF and in .NET MAUI, test it
+- [Why this exists](docfx_project/articles/why.md): the eleven reasons, with code
+- [Validation and typed input](docfx_project/articles/validation.md)
+- [Lists](docfx_project/articles/lists.md)
+- [Testing your view models](docfx_project/articles/testing.md)
+
+The same guides and the API reference are at https://benday-inc.github.io/mvvm-presentation/
 
 ## Demo Applications
 
@@ -316,12 +388,20 @@ Two demo apps show every control over the same `MainPageViewModel` (in **Benday.
 |------------|-----------|---------|
 | <img src="./assets/images/demo-maui-ios-light.png" alt="The MAUI demo app on iOS in the light theme" width="240" /> | <img src="./assets/images/demo-maui-ios-dark.png" alt="The MAUI demo app on iOS in the dark theme" width="240" /> | <img src="./assets/images/demo-maui-android-light.png" alt="The MAUI demo app on Android in the light theme" width="240" /> |
 
+On Windows, the same view model in the .NET MAUI demo and in the WPF demo:
+
+| .NET MAUI, light | .NET MAUI, dark | WPF |
+|------------------|-----------------|-----|
+| <img src="./assets/images/demo-maui-windows-light.png" alt="The MAUI demo app on Windows in the light theme" width="280" /> | <img src="./assets/images/demo-maui-windows-dark.png" alt="The MAUI demo app on Windows in the dark theme" width="280" /> | <img src="./assets/images/demo-wpf-windows.png" alt="The WPF demo app on Windows" width="280" /> |
+
 ## Core Classes
 
 | Class | Purpose |
 |-------|---------|
 | `ViewModelBase` | Base class with `INotifyPropertyChanged` implementation and `DebuggingTag` |
-| `ViewModelField<T>` | Wraps a field value with `Value`, `IsVisible`, `IsEnabled`, `IsValid`, `ValidationMessage` |
+| `ViewModelField<T>` | Wraps a field value with `Value`, `Text`, `LabelText`, `IsVisible`, `IsEnabled`, `IsValid`, `ValidationMessage`, `Messages` and validation rules |
+| `IFieldTextConverter<T>`, `ParsableTextConverter<T>`, `CurrencyTextConverter` | Turn a field's value into text and back |
+| `IFieldValidator<T>`, `IValidatableField` | A reusable validation rule; a field that can validate itself |
 | `SelectableCollectionViewModel<T>` | Collection with selection tracking, `OnItemSelected` event, `Move()` for reordering, `BeforeSetSelectedItem` for interception |
 | `SingleSelectListViewModel` | Specialized collection for dropdown/combobox scenarios |
 | `MessagingViewModelBase` | Extends ViewModelBase with `IMessageManager` for dialogs |
@@ -340,6 +420,27 @@ dotnet test --solution Benday.Presentation-Wpf.slnx
 Pull requests and pushes to `master` are built and tested by GitHub Actions
 (`.github/workflows/benday-presentation.yml`); a push to `master` also publishes
 any package version that is not on nuget.org yet.
+
+## More from Benday
+
+And by the way, if this is useful, there is a whole family of these. If you are looking
+for good patterns for the service layer, repositories and adapters; if you are doing EF
+Core, Cosmos DB or Azure Storage; if you need a way to attach blobs to your domain model
+objects; if you need passkeys and ASP.NET Core Identity on Cosmos DB; or if you want helpful
+xunit asserts and test data generation: we've got those too.
+
+| If you need | Look at |
+| --- | --- |
+| The repository, adapter and service layer patterns on Entity Framework Core | [Benday.EfCore](https://github.com/benday-inc/Benday.EfCore) |
+| The domain model and repository patterns on Azure Cosmos DB, with hierarchical partition keys | [Benday.CosmosDb](https://github.com/benday-inc/Benday.CosmosDb) |
+| ASP.NET Core Identity on Cosmos DB, with passkeys | [Benday.Identity.CosmosDb](https://www.nuget.org/packages/Benday.Identity.CosmosDb/) |
+| Blobs, tables and queues in Azure Storage, and blobs attached to your domain model objects | [Benday.AzureStorage](https://github.com/benday-inc/Benday.AzureStorage) |
+| Domain model base classes, searching and paging | [Benday.Common](https://github.com/benday-inc/Benday.Common) |
+| xunit asserts that say what went wrong, and test data generation | [Benday.Common.Testing](https://www.nuget.org/packages/Benday.Common.Testing/) |
+| Command-line utilities with typed, validated arguments | [Benday.CommandsFramework](https://github.com/benday-inc/Benday.CommandsFramework) |
+
+Want to learn what an aggregate root is, and how to model one? That is in the book:
+[*Azure Cosmos DB for .NET Developers*](https://a.co/d/0dYOd6D8).
 
 ## License
 

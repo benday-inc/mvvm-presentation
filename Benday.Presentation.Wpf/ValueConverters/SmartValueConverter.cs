@@ -8,7 +8,9 @@ using System.Threading.Tasks;
 namespace Benday.Presentation.Wpf.ValueConverters;
 /// <summary>
 /// A value converter that converts between the value returned from the user interface and the value used by the view model.
-/// This is typically used with ViewModelField.
+/// The field controls no longer use it: since 4.1 they bind to ViewModelField.Text, which
+/// reports text that does not parse. This converter turns such text into 0 or 1900-01-01
+/// without saying so; it stays for applications that use it in their own XAML.
 /// </summary>
 public class SmartValueConverter : BendayValueConverterBase
 {

@@ -23,10 +23,19 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>MVVM;ViewModel;WPF;MAUI;dotnet;data-binding;forms</PackageTags>
     <Title>Benday.Presentation.Core - MVVM view models without a UI framework</Title>
-    <TheVersion>4.0.0</TheVersion>
+    <TheVersion>4.1.0</TheVersion>
     <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
     <Version>$(TheVersion)</Version>
     <PackageReleaseNotes>
+v4.1.0 - Typed text input, field messages, validation and labels on the view model. No breaking changes.
+  - Fixed: text that does not parse no longer becomes 0 or 1900-01-01. ViewModelField&lt;T&gt; has a Text property that the text controls bind to; text that does not parse leaves Value at its last good value and sets HasInputError and a message ("Enter a whole number.")
+  - New: IFieldTextConverter&lt;T&gt; turns a value into text and back. The default handles string, the number types, dates, times, Guid, bool, their nullable forms and any IParsable type, with the current culture. ParsableTextConverter&lt;T&gt; takes a format string
+  - New: CurrencyTextConverter for a decimal field: the culture's currency symbol and decimal places ("$19.50"), with ShowCurrencySymbol, DecimalPlaces and Culture options. Text with too many decimal places is an input error
+  - New: FormatText() rewrites a field's text in its own format ("007" becomes "7"); the text box controls call it when they lose focus
+  - New: a field holds a list of messages (Messages, AddError, ClearErrors). IsValid is true when the list is empty and ValidationMessage is the messages one per line. The IsValid and ValidationMessage setters still work and manage one message of their own
+  - New: a field can validate itself: ValidateWith(function, message), ValidateWith(IFieldValidator), ValidateWith(a DataAnnotations attribute), ValidateRange(min, max), Validate() and ValidateOnValueChanged. IValidatableField lets a view model validate fields of different types in one loop
+  - New: LabelText on ViewModelField&lt;T&gt; and the list view models. A field control shows it unless its own LabelText is set, and "{0}" in a validation message is replaced by it
+  - Changed: IsValid reads false while the field has an input error or a failed rule, even straight after IsValid = true
 v4.0.0 - Released together with the 4.0 UI packages.
   - SelectableCollectionViewModel&lt;T&gt; has IsVisible and ValidationMessage and implements IVisibleField, so every list view model can be hidden and can show a validation message. They moved down from SingleSelectListViewModel; source code is unaffected
 v3.0.0 - First release. The view models, interfaces and commands that used to live in Benday.Presentation (which required .NET MAUI) now live here with no UI framework dependency. Targets .NET 10 and .NET 11.

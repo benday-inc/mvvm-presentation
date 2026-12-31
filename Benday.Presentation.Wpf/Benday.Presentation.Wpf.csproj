@@ -25,10 +25,15 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>WPF;MVVM;ViewModel;dotnet;Windows;data-binding;forms;controls;UI</PackageTags>
     <Title>Benday.Presentation.Wpf - WPF MVVM Toolkit and Controls</Title>
-    <TheVersion>4.0.0</TheVersion>
+    <TheVersion>4.1.0</TheVersion>
     <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
     <Version>$(TheVersion)</Version>
     <PackageReleaseNotes>
+v4.1.0 - The controls use the typed text input and labels in Benday.Presentation.Core 4.1.
+  - Fixed: typing text that is not a number into a TextboxField bound to a ViewModelField&lt;int&gt; no longer sets the value to 0. The field keeps its last good value and the control shows "Enter a whole number."
+  - Changed: TextboxField, TextEditorField and LabelField bind to the view model's Text in place of Value through SmartValueConverter. double, decimal, date, time and nullable fields work in a TextboxField
+  - New: TextboxField tidies its text when it loses focus ("007" becomes "7"; a currency field shows "$19.50" for "19.5")
+  - New: every field control shows the view model's LabelText when its own LabelText is not set. FieldControlBase.DisplayLabelText is the label text in use
 v4.0.0 - Released together with the 4.0 .NET MAUI packages; the version number matches Benday.Presentation.Core. The .NET MAUI themes are not in the WPF package.
   - Fixed: a disabled ComboboxField greys its text
 v3.0.0 - First release. WPF controls, value converters, styles and MessageBoxMessageManager for the Benday.Presentation view models, for .NET 10 and .NET 11. The version number matches the Benday.Presentation.Core release it is built on.

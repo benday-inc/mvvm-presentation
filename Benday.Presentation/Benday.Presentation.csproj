@@ -32,10 +32,11 @@
 	  <PackageLicenseExpression>MIT</PackageLicenseExpression>
 	  <PackageTags>MAUI;MVVM;ViewModel;Xamarin;dotnet;mobile;iOS;Android;macOS;Windows;data-binding;forms;controls</PackageTags>
 	  <Title>Benday.Presentation - MAUI MVVM Toolkit</Title>
-	  <TheVersion>4.0.0</TheVersion>
+	  <TheVersion>4.1.0</TheVersion>
 	  <AssemblyVersion>$(TheVersion).0</AssemblyVersion>
 	  <Version>$(TheVersion)</Version>
 	  <PackageReleaseNotes>
+v4.1.0 - Released together with Benday.Presentation.Core 4.1, which adds typed text input, field messages, validation and labels on the view model. Nothing changes in this package.
 v4.0.0 - Light and dark themes for the field controls.
   - New: UseBendayPresentation() in MauiProgram.cs loads the theme, the field styles and the value converters. App.xaml no longer needs to merge Styles.xaml or declare NotVisibilityValueConverterInstance; an App.xaml that still does keeps working
   - New: BendayTheme.Apply(BendayTheme.Light / Dark / System) switches the theme while the app runs. The default follows the device

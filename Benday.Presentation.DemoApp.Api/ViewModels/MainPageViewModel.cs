@@ -12,7 +12,46 @@ public class MainPageViewModel : MessagingViewModelBase
     public MainPageViewModel(IMessageManager messageManager) : base(messageManager)
     {
         StringField = new ViewModelField<string>(String.Empty);
-        IntField = new ViewModelField<int>(123);
+
+        // Text that is not a whole number is an input error: the field keeps its last
+        // good value and says so. The range rule runs each time the value changes.
+        IntField = new ViewModelField<int>(123) { ValidateOnValueChanged = true }
+            .ValidateRange(0, 1000);
+
+        // The fields below carry their own labels, so the views set no LabelText for them.
+
+        // Money: shown with the currency symbol when the user leaves the field, and
+        // text with more decimal places than the currency has is an input error.
+        AmountField = new ViewModelField<decimal>(19.99m)
+        {
+            LabelText = "Amount Field ($0.01 to $500)",
+            TextConverter = new CurrencyTextConverter(),
+            ValidateOnValueChanged = true
+        }.ValidateRange(0.01m, 500m, "Enter an amount from $0.01 to $500.");
+
+        // Range rules. Each field checks its range as the value changes; "{0}" in a
+        // message is the field's label.
+        DoubleField = new ViewModelField<double>(98.6)
+        {
+            LabelText = "Double Field",
+            ValidateOnValueChanged = true
+        }.ValidateRange(0, 200, "{0} must be from 0 to 200.");
+
+        // A DateTime field shows a short date unless it is given a format; "g" is the
+        // short date and the short time.
+        DateTimeField = new ViewModelField<DateTime>(new DateTime(2027, 1, 15, 9, 30, 0))
+        {
+            LabelText = "Date and Time Field",
+            TextConverter = new ParsableTextConverter<DateTime>("Enter a date and a time.", "g")
+        };
+
+        DateField = new ViewModelField<DateOnly>(new DateOnly(2027, 1, 15))
+        {
+            LabelText = "Date Field (in 2027)",
+            ValidateOnValueChanged = true
+        }.ValidateRange(new DateOnly(2027, 1, 1), new DateOnly(2027, 12, 31), "Enter a date in 2027.");
+
+        TimeField = new ViewModelField<TimeOnly>(new TimeOnly(9, 30)) { LabelText = "Time Field" };
         SingleSelectField = new SingleSelectListViewModel(GetSampleItems("Combobox"));
         ListboxSingleSelectField = new SingleSelectListViewModel(GetSampleItems("Single Select Listbox"));
         LabelField = new ViewModelField<string>(String.Empty);
@@ -33,6 +72,11 @@ public class MainPageViewModel : MessagingViewModelBase
     public ViewModelField<string> LabelField { get; private set; }
     public ViewModelField<string> NotesField { get; private set; }
     public ViewModelField<int> IntField { get; private set; }
+    public ViewModelField<decimal> AmountField { get; private set; }
+    public ViewModelField<double> DoubleField { get; private set; }
+    public ViewModelField<DateTime> DateTimeField { get; private set; }
+    public ViewModelField<DateOnly> DateField { get; private set; }
+    public ViewModelField<TimeOnly> TimeField { get; private set; }
     public SingleSelectListViewModel SingleSelectField { get; private set; }
     public SingleSelectListViewModel ListboxSingleSelectField { get; private set; }
 
@@ -348,6 +392,21 @@ public class MainPageViewModel : MessagingViewModelBase
         IntField.IsValid = !_IsValidationErrorsVisible;
         IntField.ValidationMessage = message;
 
+        AmountField.IsValid = !_IsValidationErrorsVisible;
+        AmountField.ValidationMessage = message;
+
+        DoubleField.IsValid = !_IsValidationErrorsVisible;
+        DoubleField.ValidationMessage = message;
+
+        DateTimeField.IsValid = !_IsValidationErrorsVisible;
+        DateTimeField.ValidationMessage = message;
+
+        DateField.IsValid = !_IsValidationErrorsVisible;
+        DateField.ValidationMessage = message;
+
+        TimeField.IsValid = !_IsValidationErrorsVisible;
+        TimeField.ValidationMessage = message;
+
         LabelField.IsValid = !_IsValidationErrorsVisible;
         LabelField.ValidationMessage = message;
 
@@ -401,6 +460,18 @@ private void ShowSummary()
     builder.Append("Valid: ");
     builder.AppendLine(IntField.IsValid.ToString());
 
+    builder.Append("Amount Field: ");
+    builder.AppendLine(AmountField.Value.ToString());
+    builder.Append("Visible: ");
+    builder.AppendLine(AmountField.IsVisible.ToString());
+    builder.Append("Valid: ");
+    builder.AppendLine(AmountField.IsValid.ToString());
+
+    builder.AppendLine($"Double Field: {DoubleField.Value}");
+    builder.AppendLine($"Date and Time Field: {DateTimeField.Value}");
+    builder.AppendLine($"Date Field: {DateField.Value}");
+    builder.AppendLine($"Time Field: {TimeField.Value}");
+
     SummarizeSingleSelect(builder,
                    SingleSelectField,
                               "Combobox Single Select Field");
@@ -428,7 +499,7 @@ private static void SummarizeSingleSelect(
     }
 
     builder.Append("Visible: ");
-    builder.AppendLine(viewModel.ToString());
+    builder.AppendLine(viewModel.IsVisible.ToString());
     builder.Append("Valid: ");
     builder.AppendLine(viewModel.IsValid.ToString());
 
@@ -443,6 +514,11 @@ public void ToggleVisibility()
     LabelField.IsVisible = AreFieldsVisible;
     NotesField.IsVisible = AreFieldsVisible;
     IntField.IsVisible = AreFieldsVisible;
+    AmountField.IsVisible = AreFieldsVisible;
+    DoubleField.IsVisible = AreFieldsVisible;
+    DateTimeField.IsVisible = AreFieldsVisible;
+    DateField.IsVisible = AreFieldsVisible;
+    TimeField.IsVisible = AreFieldsVisible;
     SingleSelectField.IsVisible = AreFieldsVisible;
     ListboxSingleSelectField.IsVisible = AreFieldsVisible;
     MiscellaneousItems.IsVisible = AreFieldsVisible;
@@ -456,6 +532,11 @@ public void ToggleEnabled()
     LabelField.IsEnabled = AreFieldsEnabled;
     NotesField.IsEnabled = AreFieldsEnabled;
     IntField.IsEnabled = AreFieldsEnabled;
+    AmountField.IsEnabled = AreFieldsEnabled;
+    DoubleField.IsEnabled = AreFieldsEnabled;
+    DateTimeField.IsEnabled = AreFieldsEnabled;
+    DateField.IsEnabled = AreFieldsEnabled;
+    TimeField.IsEnabled = AreFieldsEnabled;
     SingleSelectField.IsEnabled = AreFieldsEnabled;
     ListboxSingleSelectField.IsEnabled = AreFieldsEnabled;
     MiscellaneousItems.IsEnabled = AreFieldsEnabled;

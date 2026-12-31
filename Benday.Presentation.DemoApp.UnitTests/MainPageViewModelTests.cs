@@ -283,4 +283,142 @@ public class MainPageViewModelTests
         // Assert
         AssertThat.IsFalse(viewModel.NotesField.IsVisible, "NotesField should be hidden with the other fields.");
     }
+
+    [Fact]
+    public void IntField_TextThatIsNotANumber_IsAnInputErrorAndKeepsTheValue()
+    {
+        var viewModel = new MainPageViewModel(_MessageManager);
+
+        viewModel.IntField.Text = "123abc";
+
+        Assert.Equal(123, viewModel.IntField.Value);
+        Assert.True(viewModel.IntField.HasInputError);
+        Assert.False(viewModel.IntField.IsValid);
+    }
+
+    [Fact]
+    public void IntField_ValueOutOfRange_IsInvalidUntilItIsBackInRange()
+    {
+        var viewModel = new MainPageViewModel(_MessageManager);
+
+        viewModel.IntField.Text = "5000";
+
+        Assert.Equal(5000, viewModel.IntField.Value);
+        Assert.False(viewModel.IntField.IsValid);
+        Assert.Equal("Enter a value from 0 to 1000.", viewModel.IntField.ValidationMessage);
+
+        viewModel.IntField.Text = "500";
+
+        Assert.True(viewModel.IntField.IsValid);
+    }
+
+    [Fact]
+    public void AmountField_HasItsLabelAndARangeRule()
+    {
+        var viewModel = new MainPageViewModel(_MessageManager);
+
+        Assert.Equal("Amount Field ($0.01 to $500)", viewModel.AmountField.LabelText);
+
+        viewModel.AmountField.Value = 0m;
+
+        Assert.False(viewModel.AmountField.IsValid);
+        Assert.Equal("Enter an amount from $0.01 to $500.", viewModel.AmountField.ValidationMessage);
+    }
+
+    [Fact]
+    public void AmountField_IsACurrencyFieldThatRejectsThreeDecimalPlaces()
+    {
+        var before = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("en-US");
+
+        try
+        {
+            var viewModel = new MainPageViewModel(_MessageManager);
+
+            Assert.Equal("$19.99", viewModel.AmountField.Text);
+
+            viewModel.AmountField.Text = "119.991";
+
+            Assert.True(viewModel.AmountField.HasInputError);
+            Assert.Equal(19.99m, viewModel.AmountField.Value);
+
+            viewModel.AmountField.Text = "25.5";
+            viewModel.AmountField.FormatText();
+
+            Assert.Equal(25.5m, viewModel.AmountField.Value);
+            Assert.Equal("$25.50", viewModel.AmountField.Text);
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = before;
+        }
+    }
+
+    [Fact]
+    public void NumberDateAndTimeFields_ParseTextAndReportBadText()
+    {
+        var before = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("en-US");
+
+        try
+        {
+            var viewModel = new MainPageViewModel(_MessageManager);
+
+            viewModel.DoubleField.Text = "101.25";
+            viewModel.DateTimeField.Text = "2/3/2027 4:05 PM";
+            viewModel.DateField.Text = "2/3/2027";
+            viewModel.TimeField.Text = "4:05 PM";
+
+            Assert.Equal(101.25, viewModel.DoubleField.Value);
+            Assert.Equal(new DateTime(2027, 2, 3, 16, 5, 0), viewModel.DateTimeField.Value);
+            Assert.Equal(new DateOnly(2027, 2, 3), viewModel.DateField.Value);
+            Assert.Equal(new TimeOnly(16, 5), viewModel.TimeField.Value);
+
+            viewModel.DateField.Text = "not a date";
+
+            Assert.True(viewModel.DateField.HasInputError);
+            Assert.Equal(new DateOnly(2027, 2, 3), viewModel.DateField.Value);
+            Assert.Equal("Date Field (in 2027)", viewModel.DateField.LabelText);
+
+            viewModel.DateField.Text = "2/3/2028";
+
+            Assert.False(viewModel.DateField.IsValid);
+            Assert.Equal("Enter a date in 2027.", viewModel.DateField.ValidationMessage);
+
+            viewModel.DoubleField.Text = "250";
+
+            Assert.Equal("Double Field must be from 0 to 200.", viewModel.DoubleField.ValidationMessage);
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = before;
+        }
+    }
+
+    [Fact]
+    public void ShowSummaryCommand_ShowsWhetherEachFieldAndListIsVisible()
+    {
+        var viewModel = new MainPageViewModel(_MessageManager);
+
+        viewModel.ShowSummaryCommand.Execute(null);
+
+        var summary = _MessageManager.ShowMessageStringStringMessageArgument ?? string.Empty;
+
+        // three fields and the two lists
+        Assert.Equal(5, CountOf(summary, "Visible: True"));
+        Assert.DoesNotContain("ViewModel", summary);
+
+        viewModel.ToggleVisibilityCommand.Execute(null);
+        viewModel.ShowSummaryCommand.Execute(null);
+
+        summary = _MessageManager.ShowMessageStringStringMessageArgument ?? string.Empty;
+
+        Assert.Equal(5, CountOf(summary, "Visible: False"));
+        Assert.Equal(0, CountOf(summary, "Visible: True"));
+    }
+
+    private static int CountOf(string text, string value)
+    {
+        return text.Split(value).Length - 1;
+    }
 }

@@ -15,6 +15,8 @@ YouTube: https://www.youtube.com/@_benday
 
 > 📖 **New book:** [*Azure Cosmos DB for .NET Developers: From Document Thinking to Production Patterns*](https://a.co/d/0dYOd6D8) — It's the book on Cosmos DB for .NET developers! Document modeling with aggregate roots, hierarchical partition keys, request unit economics, Change Feed patterns, and a complete production case study — all in C# and ASP.NET Core.
 
+Runs on Windows, macOS, iOS (iPhone and iPad) and Android.
+
 ## Available Controls
 
 - **TextboxField** - Text input with label and validation
@@ -23,7 +25,7 @@ YouTube: https://www.youtube.com/@_benday
 - **ListboxField** - List selection bound to SelectableCollectionViewModel
 - **LabelField** - Display-only field with consistent styling
 
-## Known Issue: ComboboxField and the MAUI Picker
+## Known Issue (with imminent fix): ComboboxField and the MAUI Picker
 
 `ComboboxField` wraps the stock MAUI `Picker`. If the field is
 re-bound to a different view model (a master/detail page, a recycled list row), the `Picker`
@@ -41,6 +43,16 @@ yet. A `ComboboxField` whose `BindingContext` is set once is not affected.
 ## Suggestions, Problems, or Bugs?
 
 *Got ideas for features you'd like to see? Found a bug? Let us know by submitting an issue https://github.com/benday-inc/mvvm-presentation/issues*. *Want to contribute? Submit a pull request.*
+
+## New in 4.1
+
+- **Typed text input.** A `TextboxField` bound to a `ViewModelField<int>` no longer turns
+  "7abc" into `0`. The field keeps its last good value and the control shows "Enter a whole
+  number." `double`, `decimal`, date, time and nullable fields work in a `TextboxField` too.
+- **Labels from the view model.** Set `LabelText` on the `ViewModelField` and leave it off the
+  control; a `LabelText` on the control still wins.
+- **Validation rules** on the field show in the control's validation message. See
+  Benday.Presentation.Core.
 
 ## New in 4.0
 
@@ -104,3 +116,24 @@ Full documentation: https://benday-inc.github.io/mvvm-presentation/
 - **[Benday.Presentation](https://www.nuget.org/packages/Benday.Presentation/)** - MAUI converters, styles and message boxes (required dependency)
 - **[Benday.Presentation.Core](https://www.nuget.org/packages/Benday.Presentation.Core/)** - The view models (comes with Benday.Presentation)
 - **[Benday.Presentation.Wpf](https://www.nuget.org/packages/Benday.Presentation.Wpf/)** - The same controls for WPF
+
+## More from Benday
+
+And by the way, if this is useful, there is a whole family of these. If you are looking
+for good patterns for the service layer, repositories and adapters; if you are doing EF
+Core, Cosmos DB or Azure Storage; if you need a way to attach blobs to your domain model
+objects; if you need passkeys and ASP.NET Core Identity on Cosmos DB; or if you want helpful
+xunit asserts and test data generation: we've got those too.
+
+| If you need | Look at |
+| --- | --- |
+| The repository, adapter and service layer patterns on Entity Framework Core | [Benday.EfCore](https://github.com/benday-inc/Benday.EfCore) |
+| The domain model and repository patterns on Azure Cosmos DB, with hierarchical partition keys | [Benday.CosmosDb](https://github.com/benday-inc/Benday.CosmosDb) |
+| ASP.NET Core Identity on Cosmos DB, with passkeys | [Benday.Identity.CosmosDb](https://www.nuget.org/packages/Benday.Identity.CosmosDb/) |
+| Blobs, tables and queues in Azure Storage, and blobs attached to your domain model objects | [Benday.AzureStorage](https://github.com/benday-inc/Benday.AzureStorage) |
+| Domain model base classes, searching and paging | [Benday.Common](https://github.com/benday-inc/Benday.Common) |
+| xunit asserts that say what went wrong, and test data generation | [Benday.Common.Testing](https://www.nuget.org/packages/Benday.Common.Testing/) |
+| Command-line utilities with typed, validated arguments | [Benday.CommandsFramework](https://github.com/benday-inc/Benday.CommandsFramework) |
+
+Want to learn what an aggregate root is, and how to model one? That is in the book:
+[*Azure Cosmos DB for .NET Developers*](https://a.co/d/0dYOd6D8).
