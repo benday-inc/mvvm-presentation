@@ -190,7 +190,9 @@ change.
 
 - The two macOS screenshots were retaken and show the new card. They are cropped above the
   Label card and the tab bar, because the page no longer fits on the screen in one piece.
-  The iOS and Android screenshots still show the 4.0 demo.
+- The iOS screenshots (light and dark, iPhone 17 Pro simulator) and the Android screenshot
+  (the `demo-phone` emulator) were retaken too. Each is scrolled to the "Numbers, dates and
+  times" card.
 - `ShowSummaryCommand_ShowsWhetherEachFieldAndListIsVisible` now covers the summary's
   "Visible:" lines, so the fix in `f34557f` has a test.
 
