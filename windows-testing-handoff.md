@@ -186,4 +186,12 @@ change.
   The macOS, iOS and Android screenshots still show the 4.0 demo, without the "Numbers,
   dates and times" card; they need a Mac to retake.
 
+### Back on the Mac
+
+- The two macOS screenshots were retaken and show the new card. They are cropped above the
+  Label card and the tab bar, because the page no longer fits on the screen in one piece.
+  The iOS and Android screenshots still show the 4.0 demo.
+- `ShowSummaryCommand_ShowsWhetherEachFieldAndListIsVisible` now covers the summary's
+  "Visible:" lines, so the fix in `f34557f` has a test.
+
 No pull request has been opened.

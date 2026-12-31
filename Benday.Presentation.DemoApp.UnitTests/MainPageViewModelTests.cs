@@ -394,4 +394,31 @@ public class MainPageViewModelTests
             System.Globalization.CultureInfo.CurrentCulture = before;
         }
     }
+
+    [Fact]
+    public void ShowSummaryCommand_ShowsWhetherEachFieldAndListIsVisible()
+    {
+        var viewModel = new MainPageViewModel(_MessageManager);
+
+        viewModel.ShowSummaryCommand.Execute(null);
+
+        var summary = _MessageManager.ShowMessageStringStringMessageArgument ?? string.Empty;
+
+        // three fields and the two lists
+        Assert.Equal(5, CountOf(summary, "Visible: True"));
+        Assert.DoesNotContain("ViewModel", summary);
+
+        viewModel.ToggleVisibilityCommand.Execute(null);
+        viewModel.ShowSummaryCommand.Execute(null);
+
+        summary = _MessageManager.ShowMessageStringStringMessageArgument ?? string.Empty;
+
+        Assert.Equal(5, CountOf(summary, "Visible: False"));
+        Assert.Equal(0, CountOf(summary, "Visible: True"));
+    }
+
+    private static int CountOf(string text, string value)
+    {
+        return text.Split(value).Length - 1;
+    }
 }

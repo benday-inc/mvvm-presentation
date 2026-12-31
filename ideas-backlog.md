@@ -148,6 +148,29 @@ the demo (Light and Dark; WPF cannot follow the system by itself). Design notes:
 `theming-plan.md`. `CLAUDE.md` asks for the two UI layers to stay in step, and this is
 the largest place where they are not.
 
+## Other UI frameworks
+
+### A native WinUI 3 package
+
+A fifth package, `Benday.Presentation.WinUI`, for applications written directly against
+WinUI 3 and the Windows App SDK with no .NET MAUI: the five field controls, the value
+converters, the styles and a `MessageBoxMessageManager`, as the WPF package has them.
+
+Set aside (Ben, 2026-12-31) because:
+
+- A .NET MAUI app on Windows is already a WinUI 3 app, so the MAUI packages run there
+  today. This would only serve applications that do not use MAUI.
+- Core already works in a plain WinUI 3 app. The view models, typed input and validation
+  are plain .NET and bind in WinUI 3 XAML as they are; only the controls are missing.
+- It is a third UI layer to keep in step. Every control change would be made three times.
+- It can only be built and tested on Windows, and WinUI controls are harder to unit test
+  than WPF ones because they need a running application with a UI thread.
+- No application has asked for it.
+
+The cheap version, worth doing first: a README section that shows Core used from a plain
+WinUI 3 app, with the application's own text boxes bound to a field's `Text`, `LabelText`,
+`IsValid` and `ValidationMessage`.
+
 ## Demo apps
 
 - With everything hidden, the MAUI demo's "Text" and "Label" cards stay on screen as
