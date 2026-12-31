@@ -123,3 +123,67 @@ The unit tests cover this with `de-DE` and `ja-JP`; this is only to see it on sc
 
 Open a pull request to `master`. Merging publishes 4.1.0 of all four packages, because
 `<TheVersion>` changed. 4.0.0 is already unlisted on nuget.org.
+
+## Results
+
+Run 2026-12-31 on Ben's Windows machine (Windows 11 ARM64, 200% scaling, English (United
+States)), at commit `9a8c68f`. The hand tests were typed with real keys.
+
+### 1. Build and tests
+
+Everything passes. The WPF solution and the MAUI demo's Windows target build with 0
+warnings and 0 errors.
+
+| Project | Result |
+| --- | --- |
+| `Benday.Presentation.UnitTests` | 444 pass (222 on each of .NET 10 and 11) |
+| `Benday.Presentation.DemoApp.UnitTests` | 19 pass |
+| `Benday.Presentation.Wpf.UnitTests` | 112 pass (56 on each of .NET 10 and 11), the seven new tests among them |
+| `Benday.Presentation.Maui.UnitTests` | 152 pass (76 on each of .NET 10 and 11) |
+
+### 2 and 3. The WPF demo and the .NET MAUI demo on Windows
+
+Every row of the table behaved as written, in both demos:
+
+- The five labels on the "Numbers, dates and times" card, and `$19.99` in Amount.
+- Int Field: `123abc` shows "Enter a whole number." and the summary still says 123; `5000`
+  shows "Enter a value from 0 to 1000."; `007` becomes `7` on Tab.
+- Amount: `25.5` becomes `$25.50` on Tab; `119.991` and `0` show their messages.
+- Double Field: `250` shows "Double Field must be from 0 to 200."; `1.` stays `1.` and the
+  value ends as 1.5.
+- Date Field: `2/3/2028` shows "Enter a date in 2027."; `not a date` shows "Enter a date."
+- Time Field: `4:05 PM` shows no message.
+- Toggle Validation Errors shows the message on every field and takes it away again; Int
+  Field, holding `123x`, kept "Enter a whole number." through both.
+- Toggle Visibility and Toggle Enabled: the new fields follow.
+
+The things that only show by hand:
+
+- **The caret:** typing in the middle of a number (`50`, Left, `1`, `2` gives `5120`) left
+  the caret where it was, in both demos.
+- **The decimal point:** not eaten in either demo.
+- **Binding errors:** not checked. The demos were run without a debugger.
+
+### 4. Culture
+
+Not done. It needs Windows set to German, which is a system setting the session did not
+change.
+
+### Found along the way
+
+- **The summary's "Visible:" line was wrong for the two lists.** It printed
+  `Benday.Presentation.SingleSelectListViewModel`, because `MainPageViewModel` appended
+  `viewModel.ToString()` where it meant `viewModel.IsVisible.ToString()`. Fixed in
+  `f34557f`. No test covers that line.
+- **`End` in a .NET MAUI text field on Windows also scrolls the page to the bottom.** It
+  looks like the page jumping when an error appears, but the error does not move the page.
+  Not checked against 4.0, so it may predate this branch. The WPF demo was not tried.
+
+### Also pushed from Windows
+
+- `4729ca2` adds three Windows screenshots to `assets/images` and a row for them under
+  Demo Applications in `README.md`: the .NET MAUI demo in light and dark, and the WPF demo.
+  The macOS, iOS and Android screenshots still show the 4.0 demo, without the "Numbers,
+  dates and times" card; they need a Mac to retake.
+
+No pull request has been opened.
